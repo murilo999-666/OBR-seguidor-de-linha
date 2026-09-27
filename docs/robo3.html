@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô 3 — Avançado (ESP32-S3, sem câmera) · OBR 2026</title>
+<meta name="description" content="Robô 3 — Avançado (ESP32-S3, sem câmera): projeto completo para a OBR 2026 (Resgate, Nível 2).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='20' width='48' height='26' rx='6' fill='%231baf7a'/%3E%3Ccircle cx='18' cy='48' r='8' fill='%230b0b0b'/%3E%3Ccircle cx='46' cy='48' r='8' fill='%230b0b0b'/%3E%3Cpath d='M22 20V10h20v10' fill='none' stroke='%23eb6834' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="index.html">🤖 OBR 2026 · 4 robôs</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Início</a><a href="robo1.html">Robô 1</a><a href="robo2.html">Robô 2</a><a href="robo3.html" aria-current="page">Robô 3</a><a href="robo4.html">Robô 4</a><a href="regras.html">Regras</a></nav>
+    <a class="gh" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">GitHub</a>
+    <button id="tema" class="tema" type="button">☾ Escuro</button>
+  </div>
+</header>
+<main>
+<section class="heroi" id="inicio" style="--cor: var(--s3)">
+  <div class="olho">Modelo 3 de 4 · para dupla experiente, sem Raspberry Pi</div>
+  <h1>Robô 3 — Avançado (ESP32-S3, sem câmera)</h1>
+  <p class="lead">O robô "muito bom" sem visão computacional, para a dupla que vai competir se o Raspberry Pi não chegar. Usa o que vocês já têm (ESP32-S3, barra QTR-8A, LiPo 2S, ponte H TB6612FNG, step-down, placa ilhada 5 x 7) e fica abaixo do teto de R$ 400 pegando rodas e uma ponte H da escola. Faz tudo o que o Robô 2 faz, com três vantagens que valem ponto: <strong>tração 4x4</strong>, <strong>barra de 8 sensores sem zona morta</strong> e <strong>sabe qual triângulo é o verde</strong>.</p>
+  <p class="botoes">
+    <a class="botao primario" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3" target="_blank" rel="noopener">Arquivos deste robô no GitHub</a>
+    <a class="botao" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/3d/imprimir" target="_blank" rel="noopener">STL para imprimir</a>
+    <a class="botao" href="#montagem">Manual de montagem</a>
+  </p>
+  <div class="v3d" id="v3d">
+    <div class="palco"><img class="fallback" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_iso.png" alt="Robô 3 — Avançado (ESP32-S3, sem câmera) montado"></div>
+    <div class="ctrl">
+      <button type="button" data-acao="girar" class="ativo">⟳ Girar</button>
+      <label>Passo <input type="range" data-acao="passo" min="0" max="9" value="0" aria-label="Passo da montagem"></label>
+      <label>Explodir <input type="range" data-acao="explodir" min="0" max="1.6" step="0.05" value="0" aria-label="Vista explodida"></label>
+    </div>
+    <div class="info3d"><span data-info>Carregando o modelo 3D…</span><span>arraste para girar · role para aproximar</span></div>
+  </div>
+  <div class="tiles"><div class="tile"><div class="rotulo">Massa estimada</div><div class="valor">472 g</div><div class="sub">pelo CAD</div></div><div class="tile"><div class="rotulo">Tamanho</div><div class="valor">157 x 195</div><div class="sub">x 159 mm de altura</div></div><div class="tile"><div class="rotulo">Peças impressas</div><div class="valor">20</div><div class="sub">14 diferentes, ~192 g de PLA</div></div><div class="tile"><div class="rotulo">Raio de giro</div><div class="valor">112,1 mm</div><div class="sub">linha pode estar a 115 mm da parede</div></div><div class="tile"><div class="rotulo">Para comprar</div><div class="valor">R$ 355 a 415</div><div class="sub">o resto vem do kit ou da escola</div></div></div>
+</section>
+<nav class="subnav" aria-label="Seções do robô"><a href="#visao">Visão geral</a><a href="#montagem">Montagem</a><a href="#estrategia">Estratégia</a><a href="#materiais">Materiais</a><a href="#eletrica">Elétrica</a><a href="#pinos">Pinos</a><a href="#calculos">Cálculos</a><a href="#codigo">Código</a><a href="#tresd">Arquivos 3D</a></nav>
+<section id="visao" class="md"><div class="olho">Robô 3</div><h2>Visão geral</h2><h3 id="visao-resumo">Resumo</h3>
+<div class="tabela-wrap"><table>
+
+<tbody>
+<tr>
+<td>Placa</td>
+<td>ESP32-S3-DevKitC-1 (N16R8) numa placa ilhada 5 x 7 cm</td>
+</tr>
+<tr>
+<td>Tração</td>
+<td>4 micromotores N20 300 rpm (4x4), rodas de 43 mm, 2 TB6612FNG (uma por lado, canais em paralelo: 2,4 A por lado)</td>
+</tr>
+<tr>
+<td>Sensores de linha</td>
+<td>barra QTR-8A: 8 sensores a 7 mm</td>
+</tr>
+<tr>
+<td>Sensores de cor</td>
+<td>2 TCS34725 no chão, 18 mm atrás da barra, e 1 TCS34725 na frente (cor do triângulo)</td>
+</tr>
+<tr>
+<td>Distância</td>
+<td>2 lasers VL53L0X (frente baixo, na altura da vítima; lado direito, para seguir parede) e 1 HC-SR04 na frente (vê obstáculo transparente)</td>
+</tr>
+<tr>
+<td>Outros</td>
+<td>MPU6050 sozinho no segundo I2C, multiplexador TCA9548A, medição da bateria pelo GPIO 10</td>
+</tr>
+<tr>
+<td>Garra</td>
+<td>braço em U (MG90S) + pinça com os <strong>dois mordentes móveis</strong> ligados por engrenagens (SG90): a bola fica sempre no centro</td>
+</tr>
+<tr>
+<td>Energia</td>
+<td>LiPo 2S (a de vocês, 1300 mAh no projeto) + step-down 5 V 3 A</td>
+</tr>
+<tr>
+<td>Estrutura</td>
+<td>14 peças diferentes (20 no total), ~192 g de PLA</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>157 x 195 x 159 mm (largura x comprimento x altura, garra recolhida)</td>
+</tr>
+<tr>
+<td>Massa estimada</td>
+<td>~472 g</td>
+</tr>
+<tr>
+<td>Compra</td>
+<td>R$ 414,50 comprando tudo; <strong>R$ 354,50</strong> pegando da escola as 4 rodas e 1 ponte H (teto de vocês: R$ 400)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-o-que-ele-faz-na-arena">O que ele faz na arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Desafio (pontos)</th>
+<th>Como o robô resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seguir linha</td>
+<td>8 sensores a 7 mm: a linha de 10 a 20 mm sempre cobre 1 ou 2 sensores, então a posição nunca "congela" no meio (sem zona morta); P+D</td>
+</tr>
+<tr>
+<td>Curva de 90° e zigue-zague</td>
+<td>a barra de 49 mm vê a curva chegando pelos sensores da ponta</td>
+</tr>
+<tr>
+<td>Interseção e beco sem saída (10)</td>
+<td>os TCS34725 do chão ficam 18 mm atrás da barra: quando a barra vê a faixa do cruzamento, eles estão <strong>em cima da marcação verde</strong> (ela ocupa os 25 mm antes do cruzamento). Decide sem andar mais</td>
+</tr>
+<tr>
+<td>Gap (10 por ladrilho)</td>
+<td>linha some pelo meio: segue reto até ~18 cm</td>
+</tr>
+<tr>
+<td>Lombada (10)</td>
+<td>4x4 e chanfro de 45° na frente do bloco (sobe até 12 mm)</td>
+</tr>
+<tr>
+<td>Rampa (10 por ladrilho) e gangorra (20)</td>
+<td>4 motores: cada um usa ~7 % do torque na rampa de 25°, e a aderência sobra (1,5 vez a força pedida)</td>
+</tr>
+<tr>
+<td>Obstáculo (20)</td>
+<td>HC-SR04 da frente vê até obstáculo transparente (o laser atravessa acrílico); contorna com o giroscópio e o laser do lado</td>
+</tr>
+<tr>
+<td>Sala de resgate</td>
+<td>laser da frente a 18 mm do chão (altura da vítima) acha as bolas girando parado; laser do lado segue a parede</td>
+</tr>
+<tr>
+<td>Resgate (x1,3 por vítima certa)</td>
+<td>a garra pega, o cobre diz se é viva ou morta, e o <strong>TCS34725 da frente lê a parede do triângulo</strong> com o para-choque encostado: cada vítima vai para a área certa</td>
+</tr>
+<tr>
+<td>Chegada (até 60)</td>
+<td>os 2 sensores de cor do chão veem vermelho: para e fica 5 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com as 3 vítimas nas áreas certas, o multiplicador é x1,3³ = <strong>x2,20</strong>. O Robô 2, que não lê a cor do triângulo, fica em x1,72 na média.</p>
+<h3 id="visao-a-garra">A garra</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pegando a vítima</th>
+<th>Soltando a vítima morta no triângulo vermelho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" alt="Garra pegando" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_garra_pegar.png" /></td>
+<td><img loading="lazy" alt="Garra soltando" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_garra_soltar_iso.png" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mesmo cálculo do Robô 2 (<code>resolver_pivo</code>): eixo do braço equidistante da bola no chão e do ponto de soltar acima da parede de 6 cm, braço de 71,5 mm, pegar a −51,6° e soltar a +13,8°. A diferença está na pinça: o servo gira um mordente, e uma engrenagem de 20 dentes passa o movimento para o outro, ao contrário. Os dois fecham juntos e a bola, de 40 ou de 50 mm, fica sempre no meio. Cada mordente tem uma tira de cobre na altura do centro da bola: a vítima prata liga uma na outra.</p>
+<h3 id="visao-arquivos-desta-pasta">Arquivos desta pasta</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que tem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="robo3.html#montagem">MONTAGEM.md</a></td>
+<td>Manual de montagem passo a passo, com imagens</td>
+</tr>
+<tr>
+<td><a href="robo3.html#estrategia">ESTRATEGIA.md</a></td>
+<td>Como vencer cada desafio, ordem de desenvolvimento e testes</td>
+</tr>
+<tr>
+<td><a href="robo3.html#materiais">LISTA_DE_MATERIAIS.md</a> · <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/lista_de_materiais.csv" target="_blank" rel="noopener">.csv</a></td>
+<td>Peças, o que vocês já têm, o que comprar e o orçamento contra os R$ 400</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/eletrica" target="_blank" rel="noopener">eletrica/</a></td>
+<td><a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg">Esquema de ligações</a>, <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg">alimentação</a>, <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg">placa ilhada</a> e <a href="robo3.html#pinos">tabela de pinos</a></td>
+</tr>
+<tr>
+<td><a href="robo3.html#calculos">CALCULOS.md</a></td>
+<td>Contas: rampa, corrente por lado, bateria, servo, tamanho contra a arena</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/3d" target="_blank" rel="noopener">3d/</a></td>
+<td>STL para imprimir, robô montado (.glb e .stl) e o gerador paramétrico (o Robô 4 usa este mesmo gerador)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/imagens" target="_blank" rel="noopener">imagens/</a></td>
+<td>Vistas do robô, explodida, garra e os passos da montagem</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/codigo" target="_blank" rel="noopener">codigo/</a></td>
+<td>Por enquanto, só o roteiro: o código é da equipe (regra da OBR)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/especificacao.py" target="_blank" rel="noopener">especificacao.py</a></td>
+<td>Fonte única de peças e pinos</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md</a></td>
+<td>Contexto para continuar o projeto com o Claude</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-orçamento-teto-de-r-400">Orçamento (teto de R$ 400)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Compra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprar tudo o que falta</td>
+<td>R$ 414,50</td>
+</tr>
+<tr>
+<td>Pegar da escola as 4 rodas de 43 mm e 1 TB6612 (a lista da escola tem 20 rodas e 10 pontes H)</td>
+<td><strong>R$ 354,50</strong></td>
+</tr>
+<tr>
+<td>Idem, e 4 motores de 100 rpm em vez de 300 (vocês já têm 2; compram mais 2)</td>
+<td>R$ 294,50</td>
+</tr>
+<tr>
+<td>Cada TCS34725 que vier da escola</td>
+<td>−R$ 30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os motores são o maior gasto (4 x R$ 30). Os 2 de 100 rpm e os 2 de 1000 rpm que vocês têm não servem juntos: numa 4x4 os dois motores de um lado precisam girar igual. <strong>300 rpm é o recomendado:</strong> 0,68 m/s de máxima, e seguir linha a 30-60 % do PWM dá resolução boa. Com 100 rpm a máxima cai para 0,23 m/s (anda, mas devagar); com 1000 rpm o robô usaria 10-20 % do PWM e perderia controle em baixa velocidade.</p>
+<h3 id="visao-por-onde-começar">Por onde começar</h3>
+<ol>
+<li><strong>Conferir o que vocês têm</strong> contra a <a href="robo3.html#materiais">lista de materiais</a>: capacidade e C da LiPo, versão do ESP32-S3 (onde fica o LED RGB), medidas da barra QTR.</li>
+<li><strong>Imprimir</strong> as peças de <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/3d/imprimir" target="_blank" rel="noopener">3d/imprimir/</a>, começando pela placa base e pelas 4 presilhas (teste do N20 no berço).</li>
+<li><strong>Soldar a placa ilhada</strong> pelo <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg">desenho</a> e testar a alimentação <strong>sem o S3 encaixado</strong>.</li>
+<li><strong>Montar</strong> pelo <a href="robo3.html#montagem">MONTAGEM.md</a> e ligar pelo <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg">esquema</a> e pela <a href="robo3.html#pinos">tabela de pinos</a>.</li>
+<li><strong>Programar</strong> na ordem do <a href="robo3.html#codigo">codigo/LEIA-ME.md</a>.</li>
+</ol>
+<h3 id="visao-decisões-de-projeto-e-o-porquê">Decisões de projeto (e o porquê)</h3>
+<ul>
+<li><strong>ESP32-S3.</strong> É o que vocês têm, e sobra pino: 8 entradas analógicas no ADC1 para a barra, 2 I2C, e ainda o GPIO 10 para medir a bateria. O S3 tem USB nativo, mas este projeto grava pela porta "UART" e deixa os GPIO 19/20 livres.</li>
+<li><strong>Duas TB6612, uma por lado, com os canais em paralelo.</strong> Cada lado tem 2 motores; com os dois canais juntos a ponte dá 2,4 A. O pior caso (2 motores travados) é 3,2 A: o código corta o motor se a roda travar por mais de 1 s.</li>
+<li><strong>Barra QTR-8A com passo de 7 mm.</strong> Mais sensores e mais juntos que os 5 TCRT5000 do Robô 2 (passo de 14,5 mm). A linha sempre cobre algum sensor, então não existe faixa em que a média ponderada fica parada.</li>
+<li><strong>Sensores de cor 18 mm atrás da barra.</strong> É a distância em que eles caem em cima da marcação verde no instante em que a barra vê o cruzamento.</li>
+<li><strong>Um multiplexador para 5 sensores I2C.</strong> Os 3 TCS34725 e os 2 VL53L0X têm o mesmo endereço (0x29). O TCA9548A dá um canal para cada. O MPU6050 fica sozinho no outro I2C, para o giro ser lido rápido.</li>
+<li><strong>Laser baixo e ultrassom alto na frente.</strong> O VL53L0X a 18 mm do chão enxerga a vítima (40 a 50 mm) com feixe estreito; o HC-SR04 a 45 mm vê o obstáculo, mesmo transparente, onde o laser falharia.</li>
+<li><strong>Pinça com engrenagens.</strong> Os dois mordentes fecham juntos: a bola não precisa estar no centro exato para ser pega, e fica centrada para passar por cima da parede.</li>
+<li><strong>Buzzer pelo transistor BC337</strong> (GPIO 45), e resistor e transistor embaixo do S3, no vão da barra fêmea: a placa 5 x 7 não tem outro espaço.</li>
+</ul>
+<h3 id="visao-limitações-conhecidas">Limitações conhecidas</h3>
+<ul>
+<li><strong>Orçamento no limite.</strong> Comprando tudo, passa dos R$ 400; pegando rodas e uma ponte H da escola, cabe.</li>
+<li><strong>Raio de giro de 112 mm.</strong> Cabe no Estadual (linha a 115 mm da parede), não na Nacional (100 mm).</li>
+<li><strong>LiPo pede cuidado:</strong> carregar só com balanceador, nunca abaixo de 3,3 V por célula (o GPIO 10 mede), guardar em saco antichama.</li>
+<li><strong>Pinos da placa N16R8:</strong> GPIO 35, 36 e 37 são da memória PSRAM e não podem ser usados. O LED RGB fica no GPIO 38 (v1.1) ou 48 (v1.0 e clones): se o seu for no 48, o botão muda para o 42.</li>
+<li><strong>Módulos genéricos variam</strong> (QTR, TCS34725, VL53L0X, TB6612): medidas marcadas "CONFERIR" no <a href="robo3.html#tresd">3d/LEIA-ME.md</a>.</li>
+</ul>
+<h3 id="visao-regras-da-obr-que-o-projeto-atende">Regras da OBR que o projeto atende</h3>
+<p>Alça ✓ · um botão de iniciar visível + uma chave de energia ✓ · Wi-Fi e Bluetooth desligados ✓ · lasers VL53L0X são classe 1 (a regra aceita classe 1 e 2: <strong>leve o datasheet</strong>, p. 13) ✓ · cabe na passagem ✓.</p>
+<p><strong>Ponto AMBÍGUO: a barra QTR-8A.</strong> A regra proíbe "componentes, câmeras e sensores especificamente projetados ou comercializados para completar qualquer tarefa principal" da OBR (p. 13). A QTR-8A é um sensor de refletância genérico, que só entrega tensões analógicas (quem segue a linha é o programa de vocês), e muitas equipes usam; mas ela é vendida pensando em seguidor de linha, e o texto não diz onde fica o limite. A pergunta à organização está no rascunho de e-mail de <a href="regras.html#conformidade">../00-regras/CONFORMIDADE.md</a>. Se a resposta for "não pode", dá para trocar a barra por 5 TCRT5000 como no Robô 2: seria preciso refazer o bloco de sensores e religar os pinos da barra; o resto do robô fica igual.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/README.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/README.md</a></p></section><section id="montagem" class="md"><div class="olho">Montagem</div><h2>Manual de montagem do Robô 3 — Avançado</h2><p>Tempo: ~6 h de montagem (com a solda da placa ilhada) + ~11 h de impressão. Em cada imagem, a <strong>peça nova aparece colorida</strong> e o que já foi montado aparece em cinza.</p>
+<h3 id="montagem-antes-de-começar">Antes de começar</h3>
+<p><strong>Ferramentas:</strong> chave Phillips pequena, alicate de corte, ferro de solda, multímetro, paquímetro, fita dupla-face de espuma, velcro, cola quente e abraçadeiras de nylon de 2,5 mm.</p>
+<p><strong>Peças impressas</strong> (PLA, camada 0,2 mm, 4 paredes, 25 % de preenchimento). Arquivos em <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/03-robo3-avancado-esp32s3/3d/imprimir" target="_blank" rel="noopener">3d/imprimir/</a>:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Massa</th>
+<th>Como deitar na mesa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3-01</td>
+<td>Placa base</td>
+<td>1</td>
+<td>58 g</td>
+<td>de cabeça para baixo (berços para cima), sem suporte</td>
+</tr>
+<tr>
+<td>R3-02</td>
+<td>Presilha do N20</td>
+<td>4</td>
+<td>2 g</td>
+<td>face de baixo na mesa</td>
+</tr>
+<tr>
+<td>R3-03</td>
+<td>Bloco de sensores (com para-choque)</td>
+<td>1</td>
+<td>18 g</td>
+<td>fundo na mesa, sem suporte</td>
+</tr>
+<tr>
+<td>R3-04</td>
+<td>Suporte do laser do lado</td>
+<td>1</td>
+<td>3 g</td>
+<td>aba na mesa</td>
+</tr>
+<tr>
+<td>R3-05</td>
+<td>Tampo</td>
+<td>1</td>
+<td>55 g</td>
+<td>face de baixo na mesa</td>
+</tr>
+<tr>
+<td>R3-06</td>
+<td>Suporte do servo de elevação</td>
+<td>1</td>
+<td>3 g</td>
+<td>deitado (placa vertical na mesa)</td>
+</tr>
+<tr>
+<td>R3-07</td>
+<td>Mancal do braço</td>
+<td>1</td>
+<td>2 g</td>
+<td>deitado</td>
+</tr>
+<tr>
+<td>R3-08</td>
+<td>Garra: braço em U</td>
+<td>1</td>
+<td>13 g</td>
+<td>plano do U na mesa; <strong>suporte só embaixo da plataforma do servo</strong></td>
+</tr>
+<tr>
+<td>R3-09</td>
+<td>Garra: mordente esquerdo (com engrenagem)</td>
+<td>1</td>
+<td>5 g</td>
+<td>de ponta-cabeça: engrenagem na mesa, placa em pé</td>
+</tr>
+<tr>
+<td>R3-10</td>
+<td>Garra: mordente direito (com engrenagem)</td>
+<td>1</td>
+<td>5 g</td>
+<td>de ponta-cabeça: engrenagem na mesa, placa em pé</td>
+</tr>
+<tr>
+<td>R3-11</td>
+<td>Suporte do ultrassom</td>
+<td>1</td>
+<td>5 g</td>
+<td>face da frente na mesa</td>
+</tr>
+<tr>
+<td>R3-12</td>
+<td>Coluna</td>
+<td>4</td>
+<td>2 g</td>
+<td>em pé (ou espaçador M3 x 30)</td>
+</tr>
+<tr>
+<td>R3-13</td>
+<td>Alça</td>
+<td>1</td>
+<td>10 g</td>
+<td>deitada</td>
+</tr>
+<tr>
+<td>R3-14</td>
+<td>Suporte do sensor de cor da frente</td>
+<td>1</td>
+<td>2 g</td>
+<td>face da frente na mesa</td>
+</tr>
+</tbody>
+</table></div>
+<p><img loading="lazy" alt="Peças para imprimir" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_pecas_para_imprimir.png" /></p>
+<p><strong>Teste de encaixe:</strong> imprima a placa base e uma presilha e prenda um N20. Ele tem que ficar justo, sem girar no berço. Imprima também os dois mordentes e veja se as engrenagens giram juntas sem pular dente, antes de imprimir o braço.</p>
+<h3 id="montagem-passo-1--4-motores-na-placa-base">Passo 1 — 4 motores na placa base</h3>
+<p><img loading="lazy" alt="Passo 1" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_01.png" /></p>
+<ol>
+<li><strong>Solde os fios nos 4 motores antes</strong>, ~15 cm cada. Marque qual é o + de cada um.</li>
+<li>Deite cada N20 no berço (eixo para fora) e feche com a presilha (R3-02), <strong>2 parafusos M3 x 10</strong> em cada.</li>
+<li>Passe os fios pelos furos perto de cada berço.</li>
+</ol>
+<p><strong>Confira:</strong> os 4 eixos na mesma altura. Numa 4x4, um motor torto faz as rodas brigarem.</p>
+<h3 id="montagem-passo-2--rodas">Passo 2 — Rodas</h3>
+<p><img loading="lazy" alt="Passo 2" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_02.png" /></p>
+<p>Rodas de 43 mm no eixo em D, ~1,5 mm afastadas do berço.</p>
+<h3 id="montagem-passo-3--bloco-de-sensores">Passo 3 — Bloco de sensores</h3>
+<p><img loading="lazy" alt="Passo 3" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_03.png" /></p>
+<ol>
+<li><strong>Barra QTR-8A</strong> no rebaixo do bloco, com a fileira de pinos virada para trás (longe do para-choque), presa com 2 parafusos M2 nos furos das pontas. Os sensores ficam a ~4 mm do chão (o ideal da QTR é 3 mm, o máximo 6).</li>
+<li><strong>2 TCS34725 do chão</strong> nas janelas atrás da barra, LED para baixo.</li>
+<li><strong>VL53L0X da frente</strong> atrás da janela do para-choque, a 18 mm do chão (altura da vítima), com o sensor centralizado na janela. Tire o plástico de proteção do sensor, se tiver.</li>
+<li>Solde e marque os fios de todos antes de fechar.</li>
+<li>Bloco embaixo da placa base com <strong>3 parafusos M3 x 12</strong> vindos de cima (2 na frente, 1 atrás).</li>
+</ol>
+<h3 id="montagem-passo-4--ultrassom-laser-do-lado-e-sensor-de-cor-da-frente">Passo 4 — Ultrassom, laser do lado e sensor de cor da frente</h3>
+<p><img loading="lazy" alt="Passo 4" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_04.png" /></p>
+<ol>
+<li><strong>HC-SR04</strong> no suporte R3-11, na frente da placa base (2 parafusos M3 x 8).</li>
+<li><strong>VL53L0X do lado</strong> no suporte em L (R3-04), na borda direita da placa base, olhando para a direita (2 parafusos M3 x 8 na aba, 2 M2 no sensor).</li>
+<li><strong>TCS34725 da frente</strong> no suporte R3-14, na borda da frente à esquerda do ultrassom, olhando para a frente (2 parafusos M3 x 8). Com o para-choque encostado na parede do triângulo, ele fica a poucos milímetros dela.</li>
+</ol>
+<h3 id="montagem-passo-5--lipo-step-down-giroscópio-e-multiplexador">Passo 5 — LiPo, step-down, giroscópio e multiplexador</h3>
+<p><img loading="lazy" alt="Passo 5" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_05.png" /></p>
+<ol>
+<li><strong>LiPo 2S</strong> no meio, presa com velcro ou abraçadeira pelos 4 rasgos. Deixe o conector e o fio de balanceamento acessíveis: a bateria sai para carregar.</li>
+<li><strong>Step-down</strong> à esquerda, com fita dupla-face. <strong>Ajuste para 5,0 V com o multímetro antes de ligar qualquer coisa nele.</strong></li>
+<li><strong>MPU6050</strong> no meio, na frente da bateria, com fita dupla-face de espuma (seta Y para a frente).</li>
+<li><strong>TCA9548A</strong> à direita, perto dos sensores I2C, com fita dupla-face. Os 5 sensores de mesmo endereço (3 TCS34725 e 2 VL53L0X) ligam nos canais 0 a 4.</li>
+</ol>
+<h3 id="montagem-passo-6--colunas-e-tampo">Passo 6 — Colunas e tampo</h3>
+<p><img loading="lazy" alt="Passo 6" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_06.png" /></p>
+<p>4 colunas de 32 mm presas por baixo da base com M3 x 8; tampo por cima com mais 4 M3 x 8, depois de passar os fios pelos rasgos.</p>
+<h3 id="montagem-passo-7--placa-ilhada-botão-chave-e-buzzer">Passo 7 — Placa ilhada, botão, chave e buzzer</h3>
+<p><img loading="lazy" alt="Passo 7" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_07.png" /></p>
+<ol>
+<li><strong>Solde a placa ilhada 5 x 7</strong> pelo <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg">desenho</a>: barras fêmea do S3 e das duas TB6612, os 4 resistores dos divisores, os bornes e, <strong>embaixo do S3</strong>, o transistor BC337 deitado e o resistor de 1 kΩ do buzzer.</li>
+<li>Nas TB6612, <strong>ligue os dois canais juntos</strong> (AIN1 com BIN1, AIN2 com BIN2, AO1 com BO1, AO2 com BO2): cada ponte comanda um lado com 2,4 A.</li>
+<li>Placa nos 4 ressaltos do tampo com M3 x 8.</li>
+<li>Botão INICIAR (esquerda, atrás), chave liga/desliga (direita, atrás) e buzzer colado no meio, atrás.</li>
+</ol>
+<h3 id="montagem-passo-8--garra">Passo 8 — Garra</h3>
+<p><img loading="lazy" alt="Passo 8" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_08.png" /></p>
+<p><strong>Centralize os servos primeiro:</strong> com o S3 ligado, mande os dois para 90° antes de encaixar os horns.</p>
+<ol>
+<li><strong>Servo de elevação (MG90S)</strong> no suporte R3-06 (2 M2 x 6 nas orelhas); suporte no tampo à esquerda (2 M3 x 8). <strong>Mancal</strong> (R3-07) à direita (2 M3 x 8).</li>
+<li><strong>Braço em U</strong> (R3-08): gira num parafuso M3 no mancal (sem travar) e no horn do servo do outro lado. Com o servo em 90°, o braço aponta para a frente ~25° acima da horizontal: pegar ≈ 14°, soltar ≈ 80°, carregar ≈ 166° (ou o contrário, conforme o lado).</li>
+<li><strong>Servo da pinça (SG90)</strong> de cabeça para baixo na plataforma do braço (2 M2 x 6).</li>
+<li><strong>Mordente esquerdo</strong> (R3-09) no horn do SG90, preso pelo parafuso do centro e um ponto de cola. <strong>Mordente direito</strong> (R3-10) num parafuso M3 que rosqueia no braço, com a engrenagem apoiada no ressalto. Com o servo em 90°, encaixe as engrenagens com os dois mordentes <strong>paralelos</strong> (garra aberta).</li>
+<li><strong>Microchave</strong> colada na barra, entre os mordentes, alavanca para a frente.</li>
+<li><strong>Cobre:</strong> uma tira de 10 mm na face de dentro de cada mordente, na altura do meio da bola. Fio fino e flexível em cada: a do direito no GPIO 9, a do esquerdo no GND. Teste com uma bola embrulhada em papel-alumínio: o multímetro tem que apitar.</li>
+<li>Fios dos servos, da microchave e do cobre com folga para o braço ir de "pegar" a "carregar".</li>
+</ol>
+<h3 id="montagem-passo-9--alça">Passo 9 — Alça</h3>
+<p><img loading="lazy" alt="Passo 9" src="arquivos/03-robo3-avancado-esp32s3/imagens/montagem/robo3_passo_09.png" /></p>
+<p>2 parafusos M3 x 8 vindos de baixo do tampo.</p>
+<p><img loading="lazy" alt="Robô montado, vista explodida" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_explodida.png" /></p>
+<h3 id="montagem-fiação">Fiação</h3>
+<p>Siga o <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg">esquema de ligações</a>, a <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg">alimentação</a> e a <a href="robo3.html#pinos">tabela de pinos</a>.</p>
+<ol>
+<li><strong>Tudo sem bateria e sem o S3 encaixado.</strong></li>
+<li>LiPo → chave → VM das duas TB6612, entrada do step-down e o divisor 22 kΩ/10 kΩ (meio do divisor no GPIO 10).</li>
+<li>Step-down (5,0 V) → pino 5V do S3, HC-SR04 e + do buzzer. <strong>Servos com fio próprio (22 AWG) direto do step-down</strong>: o pico deles não passa pela placa ilhada.</li>
+<li>Motores: os 2 da esquerda em paralelo na TB6612 esquerda, os 2 da direita na direita.</li>
+<li>I2C: TCA9548A no GPIO 15 (SDA) / 16 (SCL); MPU6050 sozinho no 17 / 18. Os 5 sensores de endereço 0x29 nos canais do TCA (0 e 1: cor do chão; 2: cor da frente; 3: laser da frente; 4: laser do lado).</li>
+<li>QTR-8A nos GPIO 1 a 8, com VCC e LEDON no 3,3 V.</li>
+</ol>
+<h3 id="montagem-primeira-vez-que-liga-checklist">Primeira vez que liga (checklist)</h3>
+<ul>
+<li>☐ LiPo carregada no balanceador: <strong>8,2 a 8,4 V</strong>, e as duas células com a mesma tensão (±0,05 V).</li>
+<li>☐ Com a chave desligada, continuidade entre + e − da bateria: <strong>não pode apitar</strong>.</li>
+<li>☐ <strong>Sem o S3</strong>, liga a chave: <strong>5,0 V</strong> no borne do step-down. Acima de 5,3 V, desligue e ajuste.</li>
+<li>☐ Desliga, encaixa o S3, liga: <strong>3,3 V</strong> no pino 3V3 e nada esquenta em 30 s.</li>
+<li>☐ Grave um <strong>scanner de I2C</strong> que passe pelos canais do TCA9548A: tem que achar 0x70 (o TCA) e 0x29 nos canais 0 a 4; no outro barramento, 0x68 (MPU6050).</li>
+<li>☐ Robô <strong>em cima de um apoio</strong>: teste de motores, cada lado para frente e para trás. Lado invertido: troque os fios daquele lado na ponte.</li>
+<li>☐ Servos com o braço solto do horn: confirme os ângulos antes de prender.</li>
+<li>☐ Só depois: robô no chão.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/MONTAGEM.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/MONTAGEM.md</a></p></section><section id="estrategia" class="md"><div class="olho">Estratégia</div><h2>Estratégia do Robô 3 — como pontuar e em que ordem desenvolver</h2><p>Tudo aqui vem do Manual de Regras da OBR 2026 (v1.1, julho/2026) e do Manual de Construção da Arena (v1.2). Pontuação e medidas estão resumidas em <a href="regras.html#resumo">../00-regras/RESUMO_REGRAS_2026.md</a>.</p>
+<h3 id="estrategia-onde-estão-os-pontos">Onde estão os pontos</h3>
+<p><code>(pontos do trajeto + chegada) x multiplicadores do resgate</code>. Este robô foi feito para buscar o multiplicador máximo: <strong>3 vítimas nas áreas certas = x1,3 x 1,3 x 1,3 = x2,20</strong>. Mas o multiplicador só multiplica o que o robô pontuou antes e depois da sala: percurso e chegada continuam sendo a base.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada ladrilho até o checkpoint (1ª / 2ª / 3ª tentativa)</td>
+<td>5 / 3 / 1</td>
+</tr>
+<tr>
+<td>Chegada (parar 5 s na faixa vermelha)</td>
+<td>60 − 5 por falha de progresso</td>
+</tr>
+<tr>
+<td>Interseção / beco com verde</td>
+<td>10 cada</td>
+</tr>
+<tr>
+<td>Gap, lombada, rampa</td>
+<td>10 por ladrilho</td>
+</tr>
+<tr>
+<td>Obstáculo, gangorra</td>
+<td>20 cada</td>
+</tr>
+<tr>
+<td>Vítima na área certa / errada</td>
+<td>x1,3 / x1,1 cada</td>
+</tr>
+<tr>
+<td>Desafio surpresa (só estadual)</td>
+<td>x1,5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exemplo:</strong> trajeto 180 + chegada 60 = 240. Com as 3 vítimas certas: 240 x 2,20 = 527. Com 2 certas e a chegada perdida por falta de tempo: 180 x 1,69 = 304. <strong>Controle o relógio na sala.</strong></p>
+<h3 id="estrategia-ordem-de-desenvolvimento">Ordem de desenvolvimento</h3>
+<p>Critério de "pronto" sempre <strong>com a bateria meio descarregada</strong> (medida pelo GPIO 10).</p>
+<h4 id="estrategia-fase-0--um-teste-por-peça">Fase 0 — um teste por peça</h4>
+<p>Cada motor (os 4, cada lado para frente e ré), os 8 sensores da barra, os 3 TCS34725 (cada canal do TCA9548A), os 2 VL53L0X, o HC-SR04, o MPU6050, o divisor da bateria (compare com o multímetro), botão, buzzer, os 2 servos, microchave e cobre. Roteiro em <a href="robo3.html#codigo">codigo/LEIA-ME.md</a>.</p>
+<h4 id="estrategia-fase-1--seguir-linha">Fase 1 — seguir linha</h4>
+<ul>
+<li>Calibração mínimo/máximo por sensor, normalização 0 a 1000.</li>
+<li><strong>Posição:</strong> média ponderada dos 8 sensores (pesos 0 a 7000). Centro = 3500.</li>
+<li>Controle P+D, começando só com P. Com 8 sensores a 7 mm não há zona morta: o D pode ser mais alto que no Robô 2 sem oscilar.</li>
+<li><strong>4x4 gira derrapando:</strong> num giro no lugar as rodas escorregam de lado, e o giro real é menor que o calculado pela roda. Gire sempre pelo giroscópio.
+<strong>Pronto quando:</strong> 3 voltas seguidas sem sair (reta, curva, 90°, zigue-zague), na velocidade que você quer usar na competição.</li>
+</ul>
+<h4 id="estrategia-fase-2--gap-e-lombada">Fase 2 — gap e lombada</h4>
+<p>Gap: linha some pelo meio da barra → reto até ~18 cm. Lombada: 4x4 e chanfro passam; só não acelere em cima.
+<strong>Pronto quando:</strong> gap de 15 cm e 3 lombadas seguidas sem perder a linha.</p>
+<h4 id="estrategia-fase-3--verde-sem-andar-a-mais">Fase 3 — verde sem andar a mais</h4>
+<p>Os TCS34725 do chão ficam 18 mm atrás da barra. Quando a barra vê o cruzamento (os 8 sensores no preto, ou os de uma ponta junto com os do meio), eles estão <strong>em cima da região da marcação verde</strong> (os 25 mm antes do cruzamento). Leia a cor nesse instante e decida: esquerda, direita, meia-volta (verde nos dois) ou reto.
+- Use a proporção verde / soma dos canais; calibre branco, preto e verde no dia.
+- Para robustez, guarde também o "vi verde" dos últimos ~40 mm, como no Robô 2.
+<strong>Pronto quando:</strong> 10 de 10 cruzamentos de cada tipo.</p>
+<h4 id="estrategia-fase-4--chegada">Fase 4 — chegada</h4>
+<p>Vermelho nos 2 sensores do chão: pare e fique 5 s. Ande devagar quando a cor não for branco nem preto.
+<strong>Pronto quando:</strong> 10 de 10 paradas em cima da faixa.</p>
+<h4 id="estrategia-fase-5--obstáculo">Fase 5 — obstáculo</h4>
+<ul>
+<li>HC-SR04 da frente mede menos de ~10 cm: pare. (O laser não serve aqui: obstáculo pode ser transparente.)</li>
+<li>Gire 90° à esquerda (o laser do lado direito passa a ver o obstáculo), ande até ele sumir do laser, gire de volta e contorne mantendo ~8 cm pelo laser do lado, até achar a <strong>mesma linha</strong> depois dele.
+<strong>Pronto quando:</strong> 5 de 5 com o obstáculo grande e o pequeno, sem encostar.</li>
+</ul>
+<h4 id="estrategia-fase-6--rampa-e-gangorra">Fase 6 — rampa e gangorra</h4>
+<p>4 motores dão folga: sobe a 25° com ~7 % do torque de cada motor. Rampa detectada pelo MPU6050; na descida, reduza. Gangorra: ao mudar o sinal da inclinação, pare 1 s. Sempre seguindo linha (a regra pede).
+<strong>Pronto quando:</strong> 5 de 5 na rampa e na gangorra.</p>
+<h4 id="estrategia-fase-7--sala-entrar-mapear-sair">Fase 7 — sala: entrar, mapear, sair</h4>
+<ul>
+<li>Fita prata na entrada (mais clara que o branco na barra). Entre ~15 cm e siga a parede pela direita com o laser do lado (~8 cm).</li>
+<li><strong>Durante a volta pela parede, anote</strong> (pelo giroscópio e pela distância andada): onde ficam os cantos, onde apareceu parede de 6 cm à frente antes do canto (<strong>triângulo</strong>) e onde fica a faixa preta da saída.</li>
+<li>Relógio: guarde o tempo de entrada; passou do limite, saia.
+<strong>Pronto quando:</strong> entra, dá a volta, marca os triângulos e sai pela fita preta em 5 de 5 salas diferentes.</li>
+</ul>
+<h4 id="estrategia-fase-8--cor-do-triângulo">Fase 8 — cor do triângulo</h4>
+<p>Encoste o para-choque na parede do triângulo (de frente para ela) e leia o TCS34725 da frente: verde ou vermelho. Guarde a cor junto com a posição do triângulo.
+- As áreas podem ser trocadas de canto <strong>depois de uma falha de progresso</strong> (manual, p. 41): nesse caso, apague o que foi anotado e leia de novo.
+<strong>Pronto quando:</strong> acerta a cor dos dois triângulos 10 de 10 vezes, com as luzes do ginásio.</p>
+<h4 id="estrategia-fase-9--pegar-e-entregar">Fase 9 — pegar e entregar</h4>
+<ol>
+<li><strong>Achar a vítima:</strong> gire parado de 5° em 5° lendo o laser da frente (a 18 mm do chão, feixe estreito). Uma leitura bem menor que a parede, na altura baixa, é bola: vá até ~15 cm.</li>
+<li><strong>Pegar:</strong> abaixe a garra aberta, ande devagar até a microchave fechar, feche a pinça, suba para "carregar".</li>
+<li><strong>Viva ou morta:</strong> cobre fechado = prata (viva, vai para o verde); aberto = preta (morta, vai para o vermelho).</li>
+<li><strong>Entregar:</strong> vá até o triângulo da cor certa (posição anotada na fase 7), encoste o para-choque, suba a garra para "soltar", abra, espere 0,5 s, recue e recolha. A vítima só conta se ficar inteira dentro da área, sem contato com o robô, e o robô sair da área sem ela (p. 42).</li>
+<li><strong>Ordem:</strong> pegue a vítima mais perto primeiro. Se a garra fechar vazia, marque o ângulo e siga.
+<strong>Pronto quando:</strong> 3 vítimas certas e a saída em menos de 2 min 30 s, 3 de 5 vezes.</li>
+</ol>
+<h3 id="estrategia-no-dia-da-competição">No dia da competição</h3>
+<ul>
+<li><strong>Calibração</strong> (máximo 2 min, só lendo sensores): segurar o botão ao ligar = modo calibrar (barra, cor do chão, cor da frente num pedaço verde e num vermelho, se houver).</li>
+<li><strong>Bateria:</strong> meça pelo GPIO 10 antes de cada rodada e <strong>não largue abaixo de 7,6 V</strong> (a LiPo de 1300 mAh dá ~50 min, mas a tensão cai no fim e a velocidade junto).</li>
+<li><strong>Falha de progresso:</strong> avise o procedimento ao juiz antes da rodada. Robô parado 10 s ou perdido da linha também é falha. Depois da 3ª tentativa, pode pular para o próximo checkpoint.</li>
+<li><strong>Lasers:</strong> leve impresso o datasheet do VL53L0X mostrando "Class 1" (a inspeção pede, p. 13).</li>
+<li><strong>Wi-Fi e Bluetooth:</strong> leve o código aberto para mostrar que o rádio não é ligado.</li>
+<li><strong>Leve:</strong> LiPo carregada + carregador com balanceador + saco antichama, álcool para os pneus, SG90 e TCS34725 reserva, fita dupla-face, parafusos.</li>
+</ul>
+<h3 id="estrategia-se-outra-equipe-também-montar-este-modelo">Se outra equipe também montar este modelo</h3>
+<p>Semelhança de 50 % ou mais entre robôs ou códigos pode desclassificar (p. 8 e p. 56). Cada equipe escreve o próprio código e muda a mecânica pelo bloco PARÂMETROS de <code>3d/gerar_robo3.py</code>: entre-eixos (<code>ENTRE_EIXOS</code>), posição da barra e dos sensores de cor (<code>Y_QTR</code>, <code>Y_COR</code>), altura do laser da frente (<code>Z_VL_FRENTE</code>), lado do laser de parede, geometria da garra (<code>PEGAR</code>, <code>SOLTAR</code>, <code>Z_PIVO</code>), posição de botão, chave e alça.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/ESTRATEGIA.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/ESTRATEGIA.md</a></p></section><section id="materiais" class="md"><div class="olho">Materiais</div><h2>Lista de materiais do Robô 3 - Avançado</h2><p>Gerada a partir de <code>especificacao.py</code>. Preço é estimativa de set/2026 para planejar: confira no dia da compra. "Origem" diz de onde a peça vem.</p>
+<h3 id="materiais-controle">Controle</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-S3-DevKitC-1 (N16R8)</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>grave pelo conector 'UART'</td>
+</tr>
+<tr>
+<td>Placa ilhada 5 x 7 cm</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Barra de pinos fêmea 1x40</td>
+<td>2</td>
+<td>comprar</td>
+<td>R$ 3,00</td>
+<td>S3 (2x22) e TB6612 (4x8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-tração">Tração</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micromotor N20 6 V 300 rpm</td>
+<td>4</td>
+<td>comprar</td>
+<td>R$ 30,00</td>
+<td>os de 100 e 1000 rpm que vocês têm não formam par</td>
+</tr>
+<tr>
+<td>Roda 43 mm para N20</td>
+<td>4</td>
+<td>comprar</td>
+<td>R$ 10,00</td>
+<td>ou pegar 4 das 20 da lista da escola</td>
+</tr>
+<tr>
+<td>Ponte H TB6612FNG</td>
+<td>2</td>
+<td>vocês têm 1, falta 1</td>
+<td>R$ 20,00</td>
+<td>comprar 1 (ou pegar 1 das 10 da escola)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-sensores">Sensores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra QTR-8A (8 sensores, passo 7 mm)</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>ligar no 3,3 V</td>
+</tr>
+<tr>
+<td>Sensor de cor TCS34725</td>
+<td>3</td>
+<td>comprar</td>
+<td>R$ 30,00</td>
+<td>2 no chão + 1 na frente; pegar da escola o que der</td>
+</tr>
+<tr>
+<td>Laser VL53L0X (GY-VL53L0XV2)</td>
+<td>2</td>
+<td>comprar</td>
+<td>R$ 21,00</td>
+<td>R$ 20,90 na Eletrogate (set/2026); laser classe 1</td>
+</tr>
+<tr>
+<td>Multiplexador I2C TCA9548A</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 25,00</td>
+<td>5 sensores com o mesmo endereço</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>do kit (vê obstáculo transparente)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-garra">Garra</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo MG90S (braço)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 25,00</td>
+<td>engrenagem de metal</td>
+</tr>
+<tr>
+<td>Servo SG90 (pinça)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Microchave com alavanca (KW11)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 3,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Fita de cobre adesiva 10 mm</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 15,00</td>
+<td>1 tira em cada mordente, na altura do centro da bola: a vítima prata liga uma na outra, a preta não</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-energia">Energia</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiPo 2S (a de vocês)</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>&gt;= 1000 mAh; CONFERIR capacidade e C</td>
+</tr>
+<tr>
+<td>Step-down 5 V 3 A</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>ajustar 5,0 V antes de ligar</td>
+</tr>
+<tr>
+<td>Carregador de LiPo com balanceador</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>LiPo só carrega com balanceador</td>
+</tr>
+<tr>
+<td>Saco antichama para LiPo</td>
+<td>1</td>
+<td>opcional</td>
+<td>R$ 20,00</td>
+<td>o manual recomenda saco de segurança no transporte (p. 14); se vocês ainda não têm</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-passivos">Passivos</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistores 1k (2), 2k2, 10k, 22k</td>
+<td>5</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>divisores do ECHO e da bateria; base do transistor</td>
+</tr>
+<tr>
+<td>Transistor NPN BC337 (ou BC547)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 0,50</td>
+<td>liga o buzzer; pinagem C-B-E (o 2N2222 é E-B-C)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-interface">Interface</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botão de pulso 16 mm</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 6,00</td>
+<td>INICIAR</td>
+</tr>
+<tr>
+<td>Chave KCD11</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 2,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-fixação">Fixação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parafusos M3 e M2 (kit)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 20,00</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-impressão">Impressão</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filamento PLA</td>
+<td>200 g</td>
+<td>kit do governo / escola</td>
+<td>R$ 100,00</td>
+<td>~200 g (preço por kg)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-quanto-sai">Quanto sai</h3>
+<ul>
+<li><strong>Para comprar agora:</strong> R$ 414,50 (itens marcados "comprar"; o que vier da escola ou do kit não entra na conta).</li>
+<li><strong>Opcional:</strong> R$ 20,00.</li>
+<li><strong>Teto de vocês:</strong> R$ 400,00: comprando tudo, passa do teto. Pegando da escola o que está marcado "ou pegar" (Roda 43 mm para N20, Ponte H TB6612FNG), a compra cai para R$ 354,50.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/LISTA_DE_MATERIAIS.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/LISTA_DE_MATERIAIS.md</a></p></section><section id="eletrica"><div class="olho">Elétrica</div><h2>Diagramas elétricos</h2><p class="nota">Gerados de <code>especificacao.py</code>. Clique para abrir em tamanho grande. A tabela de pinos está na <a href="#pinos">próxima seção</a>.</p><div class="pilha"><figure class="cartao fig"><a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg" alt="Esquema de ligações: cada pino da placa até o componente"></a><figcaption>Esquema de ligações: cada pino da placa até o componente · <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg" alt="Alimentação: da bateria até cada placa"></a><figcaption>Alimentação: da bateria até cada placa · <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg" alt="Placa ilhada: onde soldar cada coisa"></a><figcaption>Placa ilhada: onde soldar cada coisa · <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/placa_ilhada.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure></div></section><section id="pinos" class="md"><div class="olho">Pinos</div><h2>Pinos do Robô 3 - Avançado</h2><p>Placa: <strong>ESP32-S3-DevKitC-1</strong>. Arquivo gerado a partir de <code>especificacao.py</code> (mude lá e rode <code>05-comum/gerar_documentos.py</code>).</p>
+<p>Desenho: <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/esquema_ligacoes.svg">esquema_ligacoes.svg</a> · alimentação: <a href="arquivos/03-robo3-avancado-esp32s3/eletrica/alimentacao.svg">alimentacao.svg</a></p>
+<h3 id="pinos-por-pino-da-placa">Por pino da placa</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pino da placa</th>
+<th>Componente</th>
+<th>Pino do componente</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO 4</td>
+<td>Barra QTR-8A</td>
+<td>OUT4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 5</td>
+<td>Barra QTR-8A</td>
+<td>OUT5</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 6</td>
+<td>Barra QTR-8A</td>
+<td>OUT6</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 7</td>
+<td>Barra QTR-8A</td>
+<td>OUT7</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 15</td>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>SDA</td>
+<td>I2C0</td>
+</tr>
+<tr>
+<td>GPIO 16</td>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 17</td>
+<td>MPU6050 (GY-521)</td>
+<td>SDA</td>
+<td>I2C1 sozinho, 0x68</td>
+</tr>
+<tr>
+<td>GPIO 18</td>
+<td>MPU6050 (GY-521)</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 8</td>
+<td>Barra QTR-8A</td>
+<td>OUT8</td>
+<td>ponta direita</td>
+</tr>
+<tr>
+<td>GPIO 3</td>
+<td>Barra QTR-8A</td>
+<td>OUT3</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 9</td>
+<td>Contatos de cobre (vítima viva)</td>
+<td>tira do mordente direito</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 10</td>
+<td>Divisor da bateria</td>
+<td>meio do divisor</td>
+<td>22k do BAT, 10k ao GND</td>
+</tr>
+<tr>
+<td>GPIO 11</td>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AIN1+BIN1</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 12</td>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AIN2+BIN2</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 13</td>
+<td>TB6612 direita (canais juntos)</td>
+<td>AIN1+BIN1</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 14</td>
+<td>TB6612 direita (canais juntos)</td>
+<td>AIN2+BIN2</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 1</td>
+<td>Barra QTR-8A</td>
+<td>OUT1</td>
+<td>ponta esquerda</td>
+</tr>
+<tr>
+<td>GPIO 2</td>
+<td>Barra QTR-8A</td>
+<td>OUT2</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 41</td>
+<td>Microchave (bola na garra)</td>
+<td>NA</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 40</td>
+<td>Servo da pinça (SG90)</td>
+<td>sinal</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 39</td>
+<td>Servo do braço (MG90S)</td>
+<td>sinal</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 45</td>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>base do BC337</td>
+<td>1 kΩ em série; fica em 0 no boot</td>
+</tr>
+<tr>
+<td>GPIO 48</td>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 1</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 47</td>
+<td>HC-SR04 frente</td>
+<td>ECHO</td>
+<td>divisor 1k/2k2</td>
+</tr>
+<tr>
+<td>GPIO 21</td>
+<td>HC-SR04 frente</td>
+<td>TRIG</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pinos livres: 46, TX/43, RX/44, 42, 38, 37, 36, 35, 0, 20, 19.</p>
+<h3 id="pinos-alimentação-de-cada-componente">Alimentação de cada componente</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Pino</th>
+<th>Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra QTR-8A</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Barra QTR-8A</td>
+<td>LEDON</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Barra QTR-8A</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>PWMA+PWMB, STBY</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>VM</td>
+<td>BAT (LiPo 2S depois da chave)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AO1+BO1 / AO2+BO2</td>
+<td>2 N20 esquerdos</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>PWMA+PWMB, STBY</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>VM</td>
+<td>BAT (LiPo 2S depois da chave)</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>AO1+BO1 / AO2+BO2</td>
+<td>2 N20 direitos</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>VIN</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 0</td>
+<td>TCS34725 chão esquerdo</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 1</td>
+<td>TCS34725 chão direito</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 2</td>
+<td>TCS34725 frente (triângulo)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 3</td>
+<td>VL53L0X frente (vítima)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 4</td>
+<td>VL53L0X lado (parede)</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>HC-SR04 frente</td>
+<td>VCC</td>
+<td>5V (step-down 5 V (ESP32-S3 e HC-SR04))</td>
+</tr>
+<tr>
+<td>HC-SR04 frente</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Servo do braço (MG90S)</td>
+<td>V+</td>
+<td>5V servos (mesmo step-down, fio grosso até os servos)</td>
+</tr>
+<tr>
+<td>Servo do braço (MG90S)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Servo da pinça (SG90)</td>
+<td>V+</td>
+<td>5V servos (mesmo step-down, fio grosso até os servos)</td>
+</tr>
+<tr>
+<td>Servo da pinça (SG90)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Microchave (bola na garra)</td>
+<td>COM</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Contatos de cobre (vítima viva)</td>
+<td>tira do mordente esquerdo</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 2</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>+ do buzzer</td>
+<td>5V (step-down 5 V (ESP32-S3 e HC-SR04))</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>emissor do BC337</td>
+<td>GND (terra comum)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pinos-cuidados">Cuidados</h3>
+<ul>
+<li>Cada TB6612 comanda um lado com os 2 canais em paralelo (AIN1+BIN1, AIN2+BIN2, AO1+BO1, AO2+BO2): até 2,4 A por lado.</li>
+<li>5 sensores I2C têm o mesmo endereço (0x29): ficam atrás do TCA9548A. O MPU6050 fica sozinho no segundo I2C (giro rápido).</li>
+<li>GPIO 35, 36 e 37 são da PSRAM (placa N16R8): não usar. GPIO 19 e 20 são o USB nativo: grave pelo conector 'UART'.</li>
+<li>LED RGB da placa: GPIO 38 (v1.1) ou 48 (v1.0 e vários clones). Se o seu for no 48, passe o botão para o GPIO 42.</li>
+<li>QTR-8A e sensores no 3,3 V. ECHO com divisor 1 kΩ/2,2 kΩ (5 V vira 3,4 V). Bateria: 22 kΩ/10 kΩ (8,4 V vira 2,6 V).</li>
+<li>GND de tudo junto. Servos com fio próprio até o step-down: o pico deles não pode passar pela placa ilhada.</li>
+<li>Buzzer de 5 V pelo transistor BC337 (base no GPIO 45 por 1 kΩ): direto no pino de 3,3 V ele apita fraco (ou nem apita) e puxa ~20 mA do pino.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/eletrica/PINOS.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/eletrica/PINOS.md</a></p></section><section id="calculos" class="md"><div class="olho">Cálculos</div><h2>Memória de cálculo do Robô 3 - Avançado</h2><p>Contas que decidem o projeto, com fórmula, números e fonte. Refaça com as medidas do robô montado (massa na balança, tensão da bateria no multímetro). Gerado por <code>05-comum/gerar_documentos.py</code>.</p>
+<h3 id="calculos-1-dados-de-entrada">1. Dados de entrada</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Valor</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Massa do robô</td>
+<td>472 g</td>
+<td>estimada pelo CAD (impressas pelo volume, compradas pelo catálogo)</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>N20 300 rpm (6 V): 300 rpm e 1,7 kgf.cm travado a 6 V</td>
+<td>RoboCore, micro motor 6 V 300 rpm (100:1)</td>
+</tr>
+<tr>
+<td>Motores</td>
+<td>4</td>
+<td>projeto</td>
+</tr>
+<tr>
+<td>Roda</td>
+<td>Ø 43 mm</td>
+<td>anúncio / kit</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>TB6612FNG (canais em paralelo)</td>
+<td>Toshiba TB6612FNG: 1,2 A por canal; em paralelo, 2,4 A</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>LiPo 2S: 8,4 V cheia, 7,4 V nominal, 6,6 V vazia</td>
+<td>química Li-ion/LiPo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="calculos-2-tensão-que-chega-no-motor">2. Tensão que chega no motor</h3>
+<p>A TB6612FNG (canais em paralelo) usa MOSFET: perde pouco (0,25 Ω). A bateria passa quase inteira.</p>
+<ul>
+<li>Motor de 6 V com bateria cheia (8,4 V): <strong>PWM máximo 71 %</strong> (= 6 / 8,4). Na nominal (7,4 V), 81 %.</li>
+<li>Acima disso o motor gira mais rápido, mas esquenta e gasta a caixa de redução mais cedo. É um teto no código, não uma peça.</li>
+<li>No fim da bateria (6,6 V) o teto sobe sozinho: a compensação é <code>duty = duty_ref × V_ref / V_bat</code> (proporcional, porque a queda do MOSFET é pequena).</li>
+</ul>
+<h3 id="calculos-3-subir-a-rampa-de-25-a-regra-dá-1-conta-com-26">3. Subir a rampa de 25° (a regra dá ±1°: conta com 26°)</h3>
+<pre><code>F = m·g·(sen θ + Crr·cos θ) = 0,472 × 9,81 × (sen 26° + 0,03 × cos 26°) = 2,15 N
+torque por motor = F × r / n = 2,15 × 21,5 mm / 4 = 11,6 mN.m (0,12 kgf.cm)
+torque travado a 6,0 V = 1,7 × 6,0/6 = 1,70 kgf.cm
+uso = 7 % do torque travado
+velocidade na rampa ≈ 279 rpm × π × 43 mm = 0,63 m/s
+corrente por motor na rampa ≈ 0,22 A
+aderência disponível (μ ≈ 0,8, as 4 rodas tracionando) = 3,33 N  contra 2,15 N pedidos
+</code></pre>
+<p><strong>Resultado:</strong> sobe com folga (7 % do torque travado; bom é ficar abaixo de ~50 %). A aderência sobra (1,5 vezes a força pedida).</p>
+<p>Crr = 0,03 é a resistência ao rolamento de borracha em MDF (estimativa); μ = 0,8 é borracha em MDF limpo (estimativa: meça inclinando o ladrilho até o robô escorregar, μ = tan do ângulo).</p>
+<h3 id="calculos-4-velocidade-no-plano">4. Velocidade no plano</h3>
+<ul>
+<li>Máxima teórica (sem carga, PWM no teto): 300 rpm × π × 43 mm = <strong>0,68 m/s</strong>.</li>
+<li>Seguindo linha, o normal é 30 a 60 % disso. O percurso tem uns 3 a 5 m de linha: com 0,25 m/s são 12 a 20 s andando, e o resto dos 5 minutos vai em verde, obstáculo, rampa e resgate.</li>
+</ul>
+<h3 id="calculos-5-correntes-e-reguladores">5. Correntes e reguladores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Carga no 5 V</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-S3 pelo 5V (inclui o 3,3 V)</td>
+<td>280</td>
+</tr>
+<tr>
+<td>HC-SR04</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2 servos parados</td>
+<td>20</td>
+</tr>
+<tr>
+<td>buzzer (quando apita)</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Total contínuo</strong></td>
+<td><strong>345</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>step-down 5 V 3 A: pico de 1,75 A no 5 V (servos movendo). Um step-down de 3 A aguenta. Na bateria isso vira ~1,39 A (eficiência ~85 %).</li>
+</ul>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Carga no 3,3 V</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-S3 sem Wi-Fi</td>
+<td>100</td>
+</tr>
+<tr>
+<td>QTR-8A a 3,3 V</td>
+<td>60</td>
+</tr>
+<tr>
+<td>3 TCS34725 com LED</td>
+<td>45</td>
+</tr>
+<tr>
+<td>2 VL53L0X medindo</td>
+<td>40</td>
+</tr>
+<tr>
+<td>MPU6050 + TCA9548A</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>251</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>O regulador de 3,3 V da placa dá ~600 mA a 1 A: 251 mA cabem.</p>
+</li>
+<li>
+<p>Motores: ~0,13 A cada andando reto no plano (resistência ao rolamento), ~0,22 A cada na rampa, 1,60 A travado. Arrancada e curva no lugar puxam mais que o plano, por isso a autonomia abaixo usa a corrente da rampa (conta pessimista).</p>
+</li>
+<li>Por canal do driver (2 motor(es)): travado = 3,20 A contra 2,4 A contínuos. Travar é exceção (empurrando parede); o código deve cortar o motor se a roda parar por mais de 1 s.</li>
+</ul>
+<h3 id="calculos-6-quanto-a-bateria-dura">6. Quanto a bateria dura</h3>
+<pre><code>corrente média ≈ 1,24 A (motores com a corrente da rampa + eletrônica)
+autonomia ≈ 1.300 mAh × 0,8 / 1.236 mA = 50 minutos
+</code></pre>
+<p>Uma rodada da OBR tem 5 minutos: dá ~10 rodadas contínuas por carga. Leve bateria carregada para cada rodada e meça a tensão antes (não largue com a bateria perto do vazio).</p>
+<h3 id="calculos-7-servo-do-braço-da-garra">7. Servo do braço da garra</h3>
+<pre><code>momento com o braço na horizontal = vítima 80 g × 7,15 cm + garra ~30 g × 5,5 cm
+= 572 + 165 = 737 gf.cm = 0,74 kgf.cm
+MG90S no braço: 1,8 kgf.cm a 4,8 V -&gt; uso de 41 %
+</code></pre>
+<p>A vítima pesa no máximo 80 g (manual, p. 42). O MG90S e o SG90 têm o mesmo torque a 4,8 V; o MG90S vai no braço porque a engrenagem de metal não espana quando a garra bate em algo.</p>
+<h3 id="calculos-8-divisores-de-tensão-placas-de-33-v">8. Divisores de tensão (placas de 3,3 V)</h3>
+<ul>
+<li>ECHO do HC-SR04 (5 V) no ESP32: <code>5 V × 2,2k / (1k + 2,2k) = 3,44 V</code> (entrada aguenta 3,6 V).</li>
+<li>Bateria no ADC: <code>8,4 V × 10k / (22k + 10k) = 2,62 V</code> com ela cheia; vazia (6,6 V) vira 2,06 V. Fica na faixa em que o ADC do ESP32 é linear (até ~2,9 V com atenuação de 11 dB). Corrente no divisor: 0,26 mA, nada para a bateria.</li>
+</ul>
+<h3 id="calculos-9-tamanho-contra-a-arena">9. Tamanho contra a arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Robô</th>
+<th>Limite</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largura</td>
+<td>157 mm</td>
+<td>passagem ~230 mm livres (meta 190)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Altura</td>
+<td>159 mm</td>
+<td>passagem ~240 mm livres, ponte 250 mm (meta 200)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Comprimento</td>
+<td>195 mm</td>
+<td>sem limite, mas cabe no ladrilho de 300 mm</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Raio de giro</td>
+<td>112 mm (Mancal do braço)</td>
+<td>linha a 115 mm da parede (100 na Nacional)</td>
+<td>ok</td>
+</tr>
+</tbody>
+</table></div>
+<p>O raio de giro é a maior distância de uma peça até o centro do giro no lugar. Se ele passa de 115 mm, fazer curva de 90° girando parado perto de uma parede pode raspar. Saída no código: girar andando (uma roda mais rápida que a outra) quando o ultrassom lateral indicar parede perto.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/CALCULOS.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/CALCULOS.md</a></p></section><section id="codigo" class="md"><div class="olho">Código</div><h2>Código do Robô 3 — roteiro (o programa é da equipe)</h2><p>Esta pasta ainda não tem código, de propósito: o manual da OBR diz que a programação deve ser <strong>fruto do trabalho dos estudantes da equipe</strong> (p. 8 e p. 56) e que códigos parecidos entre equipes podem ser desclassificados. Aqui está o caminho.</p>
+<h3 id="codigo-preparar-a-arduino-ide">Preparar a Arduino IDE</h3>
+<ol>
+<li>Placas ESP32 da Espressif, versão 3.x (URL <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code> em Preferências, depois o Gerenciador de placas).</li>
+<li>Placa: <strong>ESP32S3 Dev Module</strong>, com:
+   - Flash Size: <strong>16MB</strong>; PSRAM: <strong>OPI PSRAM</strong> (a placa é N16R8);
+   - USB CDC On Boot: <strong>Disabled</strong> (vocês gravam e usam o Serial pelo conector <strong>"UART"</strong>);
+   - porta: a COM do conector UART (se o Windows não achar, instale o driver do chip USB-serial da placa: CP210x ou CH343).</li>
+<li>Bibliotecas:
+   - <code>Adafruit TCS34725</code>;
+   - <code>VL53L0X</code> da Pololu (leve) ou <code>Adafruit_VL53L0X</code>;
+   - uma de MPU6050 que aceite outro barramento (ex.: <code>MPU6050_light</code> com <code>Wire1</code>);
+   - <code>ESP32Servo</code>;
+   - <code>QTRSensors</code> da Pololu (modo analógico) ou a sua própria leitura com <code>analogRead</code>;
+   - o TCA9548A não precisa de biblioteca: para escolher o canal, <code>Wire.beginTransmission(0x70); Wire.write(1 &lt;&lt; canal); Wire.endTransmission();</code>.</li>
+</ol>
+<h3 id="codigo-um-programa-de-teste-por-peça-fase-0">Um programa de teste por peça (fase 0)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>O que mostrar</th>
+<th>O que anotar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>teste_motores</code></td>
+<td>cada lado para frente e para trás</td>
+<td>menor PWM que tira o robô do lugar no chão</td>
+</tr>
+<tr>
+<td><code>teste_qtr</code></td>
+<td>8 leituras (0 a 4095)</td>
+<td>branco, preto e fita prata</td>
+</tr>
+<tr>
+<td><code>teste_i2c</code></td>
+<td>varredura dos canais 0 a 7 do TCA e do segundo barramento</td>
+<td>0x29 nos canais 0 a 4, 0x68 no Wire1</td>
+</tr>
+<tr>
+<td><code>teste_cor</code></td>
+<td>R, G, B, C dos 3 TCS34725</td>
+<td>chão: branco, preto, verde, vermelho, prata; frente: parede verde e vermelha</td>
+</tr>
+<tr>
+<td><code>teste_laser</code></td>
+<td>distância dos 2 VL53L0X</td>
+<td>leitura numa parede e numa bola a 10, 20 e 40 cm</td>
+</tr>
+<tr>
+<td><code>teste_ultrassom</code></td>
+<td>distância do HC-SR04</td>
+<td>obstáculo de acrílico a 10 cm</td>
+</tr>
+<tr>
+<td><code>teste_mpu</code></td>
+<td>inclinação e giro</td>
+<td>deriva do giro parado em 1 min</td>
+</tr>
+<tr>
+<td><code>teste_bateria</code></td>
+<td>tensão calculada pelo GPIO 10</td>
+<td>comparar com o multímetro e ajustar o fator</td>
+</tr>
+<tr>
+<td><code>teste_servos</code> e <code>teste_garra</code></td>
+<td>ângulo digitado vai para o servo; microchave e cobre</td>
+<td>ângulos de pegar, soltar, carregar, abrir e fechar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="codigo-estrutura-sugerida">Estrutura sugerida</h3>
+<ul>
+<li><strong>Laço de tempo fixo</strong> (5 ms) sem <code>delay()</code>. Sensores lentos (cor, laser, ultrassom) em ritmo próprio: o TCS34725 leva o tempo de integração escolhido (de 2,4 a 700 ms; 24 ms é um bom começo: 2,4 ms tem pouca resolução), o VL53L0X ~20 a 33 ms, o HC-SR04 até vários ms esperando o eco. Leia um por vez, alternando, e guarde o último valor.</li>
+<li>O ESP32-S3 tem <strong>2 núcleos</strong>: dá para deixar os sensores lentos numa tarefa do FreeRTOS (<code>xTaskCreatePinnedToCore</code>) e o controle de linha na outra. Só faça isso depois que o programa simples funcionar.</li>
+<li><strong>Máquina de estados</strong> (mesma ideia do Robô 2) e funções pequenas: <code>andar</code>, <code>girarGraus</code>, <code>lerCorChao(lado)</code>, <code>lerCorFrente()</code>, <code>laserFrente()</code>, <code>garra(POSICAO)</code>, <code>apitar(n)</code>.</li>
+<li><strong>Mapa da sala</strong> em variáveis simples: posição (pelo giroscópio e pela distância andada) dos cantos, dos triângulos e da cor de cada um. Apague depois de uma falha de progresso (as áreas podem mudar de canto).</li>
+<li>Calibração na <code>Preferences</code>.</li>
+</ul>
+<h3 id="codigo-detalhes-deste-hardware">Detalhes deste hardware</h3>
+<ul>
+<li><strong>Motores:</strong> cada TB6612 comanda um lado com os canais juntos. Esquerda: GPIO 11 (AIN1+BIN1) e 12 (AIN2+BIN2); direita: 13 e 14. PWM com <code>ledcAttach(pino, 20000, 10)</code> e <code>ledcWrite(pino, duty)</code>. Teto de ~71 % com a LiPo cheia (N20 de 6 V).</li>
+<li><strong>Corte por travamento:</strong> se o duty está alto e o giroscópio diz que o robô não gira nem anda por ~1 s, corte o motor (2 motores travados = 3,2 A contra 2,4 A da ponte).</li>
+<li><strong>QTR-8A</strong> nos GPIO 1 a 8 (ADC1). <code>analogRead</code> dá 0 a 4095.</li>
+<li><strong>I2C:</strong> <code>Wire.begin(15, 16)</code> para o TCA9548A (e os 5 sensores atrás dele); <code>Wire1.begin(17, 18)</code> só para o MPU6050.</li>
+<li><strong>VL53L0X atrás do TCA:</strong> selecione o canal antes de cada leitura. Os dois lasers têm o mesmo endereço, então nunca leia com o canal errado aberto.</li>
+<li><strong>Bateria no GPIO 10</strong> (22 kΩ / 10 kΩ): <code>analogReadMilliVolts(10) * 3.2 / 1000.0</code> dá a tensão da LiPo em volts. Pare de usar a bateria abaixo de 6,6 V (3,3 V por célula).</li>
+<li><strong>Pinos que não podem ser usados:</strong> 35, 36, 37 (PSRAM da N16R8), 19 e 20 (USB nativo), 43 e 44 (Serial pelo conector UART).</li>
+<li><strong>Pinos de boot:</strong> GPIO 0 e 46 livres de propósito. GPIO 45 (buzzer, pelo BC337) precisa estar em 0 ao ligar: o transistor não força nada no pino, então está ok. GPIO 3 (QTR OUT3) só é pino de boot se um eFuse for gravado, o que não acontece nesta placa.</li>
+<li><strong>LED RGB da placa:</strong> GPIO 38 (v1.1) ou 48 (v1.0 e clones). O botão está no 48: se o LED da sua placa for no 48, mude o botão para o 42.</li>
+<li><strong>Servos:</strong> <code>ESP32Servo</code>, braço no GPIO 39 e pinça no 40. Um servo por vez, devagar.</li>
+<li><strong>Wi-Fi e Bluetooth desligados:</strong> não inclua <code>WiFi.h</code>, <code>BluetoothSerial.h</code> nem <code>BLEDevice.h</code>. O rádio só liga se o programa mandar. Mostre o código ao juiz se ele pedir.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/codigo/LEIA-ME.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/codigo/LEIA-ME.md</a></p></section><section id="tresd" class="md"><div class="olho">Arquivos 3D</div><h2>3D do Robô 3</h2><div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pasta / arquivo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imprimir/</code></td>
+<td>as 14 peças em STL, já deitadas na posição de impressão (<code>_x4</code> = quantas imprimir)</td>
+</tr>
+<tr>
+<td><code>montagem/robo3_montado.glb</code></td>
+<td>robô inteiro colorido (abre no Visualizador 3D do Windows e no site)</td>
+</tr>
+<tr>
+<td><code>montagem/robo3_montado.stl</code></td>
+<td>robô inteiro num STL só</td>
+</tr>
+<tr>
+<td><code>montagem/robo3_pecas.json</code></td>
+<td>lista das peças com passo da montagem (usada pelo site)</td>
+</tr>
+<tr>
+<td><code>conferencia.json</code></td>
+<td>tamanho, massa, centro de massa, raio de giro, peças fechadas e interferências</td>
+</tr>
+<tr>
+<td><code>gerar_robo3.py</code></td>
+<td>o gerador (o Robô 4 importa este arquivo e acrescenta o andar do Pi e a câmera)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-como-imprimir">Como imprimir</h3>
+<p>PLA, bico 0,4 mm, camada 0,2 mm, <strong>4 paredes</strong>, 25 % de preenchimento (giroide), mesa a 60 °C.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Tamanho na mesa (mm)</th>
+<th>Massa</th>
+<th>Orientação</th>
+<th>Suporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3-01 Placa base</td>
+<td>1</td>
+<td>118 x 185 x 8</td>
+<td>58 g</td>
+<td>de cabeça para baixo</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-02 Presilha do N20</td>
+<td>4</td>
+<td>29 x 23 x 2</td>
+<td>2 g</td>
+<td>face de baixo na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-03 Bloco de sensores</td>
+<td>1</td>
+<td>82 x 44 x 24</td>
+<td>18 g</td>
+<td>fundo na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-04 Suporte do laser do lado</td>
+<td>1</td>
+<td>14 x 26 x 22</td>
+<td>3 g</td>
+<td>aba na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-05 Tampo</td>
+<td>1</td>
+<td>114 x 195 x 8</td>
+<td>55 g</td>
+<td>face de baixo na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-06 Suporte do servo de elevação</td>
+<td>1</td>
+<td>20 x 40 x 14</td>
+<td>3 g</td>
+<td>deitado</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-07 Mancal do braço</td>
+<td>1</td>
+<td>22 x 26 x 10</td>
+<td>2 g</td>
+<td>deitado</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-08 Garra: braço em U</td>
+<td>1</td>
+<td>94 x 53 x 32</td>
+<td>13 g</td>
+<td>plano do U na mesa</td>
+<td><strong>só embaixo da plataforma do servo</strong></td>
+</tr>
+<tr>
+<td>R3-09 Mordente esquerdo</td>
+<td>1</td>
+<td>30 x 58 x 26</td>
+<td>5 g</td>
+<td>engrenagem na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-10 Mordente direito</td>
+<td>1</td>
+<td>30 x 58 x 26</td>
+<td>5 g</td>
+<td>engrenagem na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-11 Suporte do ultrassom</td>
+<td>1</td>
+<td>52 x 28 x 14</td>
+<td>5 g</td>
+<td>face da frente na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-12 Coluna</td>
+<td>4</td>
+<td>9 x 9 x 32</td>
+<td>2 g</td>
+<td>em pé</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-13 Alça</td>
+<td>1</td>
+<td>106 x 48 x 12</td>
+<td>10 g</td>
+<td>deitada</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R3-14 Suporte do sensor de cor da frente</td>
+<td>1</td>
+<td>24 x 26 x 14</td>
+<td>2 g</td>
+<td>face da frente na mesa</td>
+<td>não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total ~192 g de PLA. As engrenagens (módulo 1, 20 dentes) saem bem com 0,2 mm; se pularem dente, imprima os mordentes com 0,12 mm.</p>
+<h3 id="tresd-cotas-para-conferir-com-paquímetro">Cotas para CONFERIR com paquímetro</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Valor no projeto</th>
+<th>Onde muda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiPo 2S de vocês</td>
+<td>72 x 35 x 18 mm, 85 g (1300 mAh típica)</td>
+<td><code>LIPO</code></td>
+</tr>
+<tr>
+<td>Barra QTR-8A (clone)</td>
+<td>passo de 7 mm; furos M2 a ±29 mm</td>
+<td><code>componentes.qtr8a_clone</code> e furos em <code>bloco_sensores()</code></td>
+</tr>
+<tr>
+<td>ESP32-S3-DevKitC-1</td>
+<td>fileiras a 22,86 mm (desenho oficial da Espressif)</td>
+<td><code>componentes.esp32_s3_devkitc1</code></td>
+</tr>
+<tr>
+<td>Módulo VL53L0X</td>
+<td>furos M2 a 19 mm</td>
+<td><code>suporte_laser_lado()</code></td>
+</tr>
+<tr>
+<td>Módulo TCS34725</td>
+<td>20,4 x 20,4 mm</td>
+<td><code>suporte_cor_frente()</code></td>
+</tr>
+<tr>
+<td>Roda de 43 mm</td>
+<td>19 mm de largura</td>
+<td><code>L_RODA</code></td>
+</tr>
+<tr>
+<td>Folga do berço do N20</td>
+<td>0,3 mm</td>
+<td><code>FOLGA</code> em <code>05-comum/cad/pecas_comuns.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-gerar-de-novo">Gerar de novo</h3>
+<pre><code>cd 03-robo3-avancado-esp32s3/3d
+python gerar_robo3.py            (tudo: STL, GLB, conferências e imagens)
+python gerar_robo3.py --rapido   (sem imagens)
+</code></pre>
+<p>Mudou algo aqui? <strong>Rode também o gerador do Robô 4</strong>, que usa esta base. Depois, <code>python ../../05-comum/gerar_documentos.py 3</code> (e 4) para os cálculos pegarem a massa nova.</p>
+<h3 id="tresd-coordenadas">Coordenadas</h3>
+<p>X para a direita, Y para a frente, Z para cima, chão em Z = 0, origem no centro (eixos em Y = ±45). Cadeia de alturas: eixo (21,5) → topo do N20 → placa base (26,8 a 29,8) → colunas de 32 → tampo (61,8 a 64,8) → placa ilhada e garra (eixo do braço a 78). O para-choque fica na frente do bloco (Y = 92); o laser da frente a 18 mm do chão.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/03-robo3-avancado-esp32s3/3d/LEIA-ME.md" target="_blank" rel="noopener">03-robo3-avancado-esp32s3/3d/LEIA-ME.md</a></p></section><script type="module">
+import { iniciarRobo } from "./assets/visualizador3d.js";
+iniciarRobo(document.getElementById("v3d"), { glb: "arquivos/03-robo3-avancado-esp32s3/3d/montagem/robo3_montado.glb", pecas: "arquivos/03-robo3-avancado-esp32s3/3d/montagem/robo3_pecas.json" })
+  .catch((e) => { console.warn(e); document.getElementById("v3d").classList.add("sem3d"); });
+</script>
+</main>
+<footer>
+  <p>Todos os arquivos (STL, 3D montado, esquemas, listas e geradores) estão no repositório:
+  <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">github.com/murilo999-666/OBR-seguidor-de-linha</a>.</p>
+  <p class="pequeno">Página gerada por <code>05-comum/gerar_site.py</code> a partir dos Markdown do repositório.
+  Regras: Manual de Regras OBR 2026 v1.1 (julho/2026).</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

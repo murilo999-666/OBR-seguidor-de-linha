@@ -1,0 +1,1041 @@
+{
+ "robo": "Robô 3 - Avançado (ESP32-S3)",
+ "etapas": {
+  "1": "4 motores N20 nos berços e presilhas",
+  "2": "Rodas de 43 mm",
+  "3": "Barra QTR, sensores de cor e laser no bloco; bloco embaixo da base",
+  "4": "Ultrassom da frente e laser do lado",
+  "5": "LiPo 2S, step-down, MPU6050 e multiplexador TCA9548A",
+  "6": "Colunas e tampo",
+  "7": "Placa ilhada (ESP32-S3 e 2x TB6612), botão, chave e buzzer",
+  "8": "Servo de elevação, mancal e garra",
+  "9": "Alça"
+ },
+ "itens": [
+  {
+   "nome": "Placa base",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R3-01",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i000_0"
+   ],
+   "centro": [
+    0.0,
+    -2.5,
+    25.725
+   ]
+  },
+  {
+   "nome": "Motor N20 dianteiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    -30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i001_0",
+    "i001_1",
+    "i001_2",
+    "i001_3"
+   ],
+   "centro": [
+    -49.75,
+    45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda dianteiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i002_0",
+    "i002_1"
+   ],
+   "centro": [
+    -69.0,
+    45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Motor N20 dianteiro direito",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i003_0",
+    "i003_1",
+    "i003_2",
+    "i003_3"
+   ],
+   "centro": [
+    49.75,
+    45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda dianteiro direito",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i004_0",
+    "i004_1"
+   ],
+   "centro": [
+    69.0,
+    45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Motor N20 traseiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    -30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i005_0",
+    "i005_1",
+    "i005_2",
+    "i005_3"
+   ],
+   "centro": [
+    -49.75,
+    -45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda traseiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i006_0",
+    "i006_1"
+   ],
+   "centro": [
+    -69.0,
+    -45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Motor N20 traseiro direito",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i007_0",
+    "i007_1",
+    "i007_2",
+    "i007_3"
+   ],
+   "centro": [
+    49.75,
+    -45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda traseiro direito",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i008_0",
+    "i008_1"
+   ],
+   "centro": [
+    69.0,
+    -45.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Presilha do N20 1",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R3-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i009_0"
+   ],
+   "centro": [
+    -44.75,
+    45.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Presilha do N20 2",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R3-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i010_0"
+   ],
+   "centro": [
+    44.75,
+    45.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Presilha do N20 3",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R3-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i011_0"
+   ],
+   "centro": [
+    -44.75,
+    -45.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Presilha do N20 4",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R3-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i012_0"
+   ],
+   "centro": [
+    44.75,
+    -45.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Bloco de sensores",
+   "tipo": "impressa",
+   "etapa": 3,
+   "codigo": "R3-03",
+   "explode": [
+    0.0,
+    25.0,
+    -60.0
+   ],
+   "nos": [
+    "i013_0"
+   ],
+   "centro": [
+    0.0,
+    70.0,
+    14.9
+   ]
+  },
+  {
+   "nome": "Barra QTR-8A",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i014_0",
+    "i014_1",
+    "i014_2",
+    "i014_3"
+   ],
+   "centro": [
+    0.0,
+    78.5,
+    9.9
+   ]
+  },
+  {
+   "nome": "TCS34725 chão esquerdo",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i015_0",
+    "i015_1",
+    "i015_2",
+    "i015_3"
+   ],
+   "centro": [
+    -18.5,
+    61.99999999999999,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "TCS34725 chão direito",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i016_0",
+    "i016_1",
+    "i016_2",
+    "i016_3"
+   ],
+   "centro": [
+    18.5,
+    61.99999999999999,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "VL53L0X frente",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    45.0,
+    -20.0
+   ],
+   "nos": [
+    "i017_0",
+    "i017_1"
+   ],
+   "centro": [
+    0.0,
+    84.5,
+    18.0
+   ]
+  },
+  {
+   "nome": "Suporte do ultrassom",
+   "tipo": "impressa",
+   "etapa": 4,
+   "codigo": "R3-11",
+   "explode": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "nos": [
+    "i018_0"
+   ],
+   "centro": [
+    0.0,
+    77.6,
+    43.9
+   ]
+  },
+  {
+   "nome": "HC-SR04 frente",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "nos": [
+    "i019_0",
+    "i019_1",
+    "i019_2",
+    "i019_3"
+   ],
+   "centro": [
+    0.0,
+    82.8,
+    45.0
+   ]
+  },
+  {
+   "nome": "Suporte do laser do lado",
+   "tipo": "impressa",
+   "etapa": 4,
+   "codigo": "R3-04",
+   "explode": [
+    35.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i020_0"
+   ],
+   "centro": [
+    48.0,
+    0.0,
+    40.8
+   ]
+  },
+  {
+   "nome": "VL53L0X lado",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i021_0",
+    "i021_1"
+   ],
+   "centro": [
+    56.3,
+    0.0,
+    44.8
+   ]
+  },
+  {
+   "nome": "Suporte do sensor de cor da frente",
+   "tipo": "impressa",
+   "etapa": 4,
+   "codigo": "R3-14",
+   "explode": [
+    -10.0,
+    35.0,
+    0.0
+   ],
+   "nos": [
+    "i022_0"
+   ],
+   "centro": [
+    -39.0,
+    83.5,
+    42.65
+   ]
+  },
+  {
+   "nome": "TCS34725 frente",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    -10.0,
+    30.0,
+    0.0
+   ],
+   "nos": [
+    "i023_0",
+    "i023_1",
+    "i023_2",
+    "i023_3"
+   ],
+   "centro": [
+    -39.0,
+    81.65,
+    43.5
+   ]
+  },
+  {
+   "nome": "LiPo 2S",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    -10.0,
+    30.0
+   ],
+   "nos": [
+    "i024_0",
+    "i024_1",
+    "i024_2",
+    "i024_3",
+    "i024_4"
+   ],
+   "centro": [
+    0.0,
+    -10.0,
+    38.9
+   ]
+  },
+  {
+   "nome": "Step-down 5 V (servos e ESP32)",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i025_0",
+    "i025_1",
+    "i025_2"
+   ],
+   "centro": [
+    -37.0,
+    -30.0,
+    39.099999999999994
+   ]
+  },
+  {
+   "nome": "MPU6050",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i026_0",
+    "i026_1",
+    "i026_2"
+   ],
+   "centro": [
+    0.0,
+    40.0,
+    35.85
+   ]
+  },
+  {
+   "nome": "Coluna 1",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R3-12",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i027_0"
+   ],
+   "centro": [
+    -50.0,
+    62.0,
+    45.8
+   ]
+  },
+  {
+   "nome": "Coluna 2",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R3-12",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i028_0"
+   ],
+   "centro": [
+    -50.0,
+    -86.0,
+    45.8
+   ]
+  },
+  {
+   "nome": "Coluna 3",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R3-12",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i029_0"
+   ],
+   "centro": [
+    50.0,
+    62.0,
+    45.8
+   ]
+  },
+  {
+   "nome": "Coluna 4",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R3-12",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i030_0"
+   ],
+   "centro": [
+    50.0,
+    -86.0,
+    45.8
+   ]
+  },
+  {
+   "nome": "Tampo",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R3-05",
+   "explode": [
+    0.0,
+    0.0,
+    65.0
+   ],
+   "nos": [
+    "i031_0"
+   ],
+   "centro": [
+    0.0,
+    2.5,
+    65.8
+   ]
+  },
+  {
+   "nome": "Placa ilhada 5x7",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "nos": [
+    "i032_0"
+   ],
+   "centro": [
+    0.0,
+    -44.0,
+    70.6
+   ]
+  },
+  {
+   "nome": "ESP32-S3-DevKitC-1",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i033_0",
+    "i033_1",
+    "i033_2",
+    "i033_3"
+   ],
+   "centro": [
+    -11.0,
+    -45.325,
+    78.04999999999998
+   ]
+  },
+  {
+   "nome": "Ponte H TB6612FNG esquerda",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i034_0",
+    "i034_1",
+    "i034_2"
+   ],
+   "centro": [
+    13.5,
+    -30.999999999999996,
+    77.19999999999999
+   ]
+  },
+  {
+   "nome": "Ponte H TB6612FNG direita",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i035_0",
+    "i035_1",
+    "i035_2"
+   ],
+   "centro": [
+    13.5,
+    -57.0,
+    77.19999999999999
+   ]
+  },
+  {
+   "nome": "Multiplexador TCA9548A",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i036_0",
+    "i036_1",
+    "i036_2"
+   ],
+   "centro": [
+    37.0,
+    36.0,
+    37.849999999999994
+   ]
+  },
+  {
+   "nome": "Botão INICIAR 16 mm",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "nos": [
+    "i037_0",
+    "i037_1",
+    "i037_2"
+   ],
+   "centro": [
+    -36.0,
+    -78.0,
+    59.699999999999996
+   ]
+  },
+  {
+   "nome": "Chave liga/desliga",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "nos": [
+    "i038_0",
+    "i038_1"
+   ],
+   "centro": [
+    36.0,
+    -78.0,
+    61.3
+   ]
+  },
+  {
+   "nome": "Buzzer",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "nos": [
+    "i039_0"
+   ],
+   "centro": [
+    0.0,
+    -88.0,
+    69.55
+   ]
+  },
+  {
+   "nome": "Suporte do servo de elevação",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R3-06",
+   "explode": [
+    -20.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i040_0"
+   ],
+   "centro": [
+    -19.7,
+    78.36,
+    74.9
+   ]
+  },
+  {
+   "nome": "Servo de elevação (MG90S)",
+   "tipo": "comprada",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    -30.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i041_0",
+    "i041_1"
+   ],
+   "centro": [
+    -26.0,
+    78.36,
+    78.0
+   ]
+  },
+  {
+   "nome": "Mancal do braço",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R3-07",
+   "explode": [
+    20.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i042_0"
+   ],
+   "centro": [
+    52.25,
+    83.56,
+    75.9
+   ]
+  },
+  {
+   "nome": "Garra: braço em U",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R3-08",
+   "explode": [
+    0.0,
+    30.0,
+    75.0
+   ],
+   "nos": [
+    "i043_0"
+   ],
+   "centro": [
+    0.0,
+    70.82840710804942,
+    95.08944399819799
+   ]
+  },
+  {
+   "nome": "Garra: mordente esquerdo",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R3-09",
+   "explode": [
+    -20.0,
+    35.0,
+    85.0
+   ],
+   "nos": [
+    "i044_0"
+   ],
+   "centro": [
+    -14.127769405394792,
+    74.2719424969751,
+    129.35410977939742
+   ]
+  },
+  {
+   "nome": "Garra: mordente direito",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R3-10",
+   "explode": [
+    20.0,
+    35.0,
+    85.0
+   ],
+   "nos": [
+    "i045_0"
+   ],
+   "centro": [
+    14.10879147309128,
+    74.2719424969751,
+    129.33542016452878
+   ]
+  },
+  {
+   "nome": "Servo da pinça (SG90)",
+   "tipo": "comprada",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    -15.0,
+    30.0,
+    100.0
+   ],
+   "nos": [
+    "i046_0",
+    "i046_1"
+   ],
+   "centro": [
+    -9.999999999999998,
+    49.692259402453075,
+    102.32212805739054
+   ]
+  },
+  {
+   "nome": "Microchave (bola na garra)",
+   "tipo": "comprada",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    85.0
+   ],
+   "nos": [
+    "i047_0",
+    "i047_1"
+   ],
+   "centro": [
+    1.0499999999999998,
+    79.2662347686634,
+    120.23868789077528
+   ]
+  },
+  {
+   "nome": "Contato de cobre (mordente direito)",
+   "tipo": "fixacao",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    85.0
+   ],
+   "nos": [
+    "i048_0"
+   ],
+   "centro": [
+    25.85,
+    72.18766729003718,
+    142.495703744656
+   ]
+  },
+  {
+   "nome": "Contato de cobre (mordente esquerdo)",
+   "tipo": "fixacao",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    85.0
+   ],
+   "nos": [
+    "i049_0"
+   ],
+   "centro": [
+    -25.85,
+    72.18766729003718,
+    142.495703744656
+   ]
+  },
+  {
+   "nome": "Alça",
+   "tipo": "impressa",
+   "etapa": 9,
+   "codigo": "R3-13",
+   "explode": [
+    0.0,
+    0.0,
+    110.0
+   ],
+   "nos": [
+    "i050_0"
+   ],
+   "centro": [
+    0.0,
+    4.0,
+    88.8
+   ]
+  }
+ ]
+}

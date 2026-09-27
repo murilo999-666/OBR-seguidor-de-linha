@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regras da OBR 2026 e conformidade dos 4 robôs</title>
+<meta name="description" content="Resumo do Manual de Regras da OBR 2026 (Resgate, Nível 2) e a análise de cada robô.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='20' width='48' height='26' rx='6' fill='%231baf7a'/%3E%3Ccircle cx='18' cy='48' r='8' fill='%230b0b0b'/%3E%3Ccircle cx='46' cy='48' r='8' fill='%230b0b0b'/%3E%3Cpath d='M22 20V10h20v10' fill='none' stroke='%23eb6834' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="index.html">🤖 OBR 2026 · 4 robôs</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Início</a><a href="robo1.html">Robô 1</a><a href="robo2.html">Robô 2</a><a href="robo3.html">Robô 3</a><a href="robo4.html">Robô 4</a><a href="regras.html" aria-current="page">Regras</a></nav>
+    <a class="gh" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">GitHub</a>
+    <button id="tema" class="tema" type="button">☾ Escuro</button>
+  </div>
+</header>
+<main>
+<section id="resumo" class="md"><h1>Resumo das regras da OBR 2026 — Resgate (Modalidade Prática), Nível 2</h1><p>Resumo para consulta rápida. <strong>Não substitui o manual</strong>: em caso de dúvida vale o texto oficial, e a regra pode mudar até o evento (p. 19). Páginas citadas:</p>
+<ul>
+<li><strong>Regras:</strong> <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/00-regras/OBR2026_Manual-de-Regras-Resgate_v1.1-julho2026.pdf" target="_blank" rel="noopener">Manual de Regras v1.1, julho/2026</a> (o arquivo baixado do site chama-se <code>..._v1.2.pdf</code>, mas a capa diz 1.1). Da v1.0 (março) para a v1.1 mudaram só o texto do obstáculo ("de mesmo sentido") e uma página de premiação. A v1.0 está em <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/00-regras/versoes-antigas" target="_blank" rel="noopener">versoes-antigas/</a>.</li>
+<li><strong>Arena:</strong> <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/00-regras/OBR2026_Manual-Construcao-Arena_v1.2-marco2026.pdf" target="_blank" rel="noopener">Manual de Construção da Arena v1.2, março/2026</a> (desenhos com cotas).</li>
+<li><strong>Números de página:</strong> os que vêm impressos no rodapé. Até a p. 66 são iguais aos do leitor de PDF; do "Caderno Cinza" em diante o impresso é 3 a mais (a p. 71 impressa é a 68 do PDF).</li>
+</ul>
+<h3 id="resumo-quem-compete-no-nível-2-p-55">Quem compete no Nível 2 (p. 55)</h3>
+<ul>
+<li>8º e 9º ano do Fundamental e Ensino Médio/Técnico, até 19 anos em 1º/7/2026.</li>
+<li>Equipes de 2 a 4 estudantes + 1 professor ou técnico. Cada estudante em uma única equipe.</li>
+<li><strong>Cada equipe tem o próprio robô</strong> (p. 14). Robôs ou programas iguais a outros (semelhança de 50 % ou mais) podem ser desclassificados (p. 8, p. 63, p. 71). Adultos não podem programar nem montar (p. 8, p. 56).</li>
+</ul>
+<h3 id="resumo-o-robô-p-12-a-14">O robô (p. 12 a 14)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Página</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autônomo; iniciado manualmente pelo capitão; sem controle remoto nem informação passada ao robô</td>
+<td>12, 60</td>
+</tr>
+<tr>
+<td>Sem fio só <strong>Bluetooth classe 2/3 ou ZigBee</strong>, e só entre controladores do próprio robô. Outros rádios <strong>removidos ou desativados, e a equipe precisa provar</strong></td>
+<td>12</td>
+</tr>
+<tr>
+<td>Proibido pré-mapeamento (movimentos pré-definidos por posições conhecidas da arena)</td>
+<td>12, 58</td>
+</tr>
+<tr>
+<td>Kits comerciais de "seguidor de linha" ou "robô de resgate" proibidos, e também <strong>componentes, câmeras e sensores especificamente projetados ou comercializados</strong> para uma tarefa principal (ex.: câmera com identificação pronta)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Lasers só classe 1 ou 2, com <strong>datasheet para mostrar</strong> na inspeção</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Qualquer tamanho (mas tem que passar na arena), qualquer número de sensores e motores; drones e hovercrafts proibidos</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Circuitos protegidos contra toque; baterias em saco de segurança recomendado</td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>Alça obrigatória</strong></td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>Um único botão/interruptor binário</strong> visível para iniciar e reiniciar, e <strong>no máximo mais uma chave</strong> de energia</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resumo-a-arena-p-18-a-43-desenhos-no-manual-da-arena">A arena (p. 18 a 43; desenhos no manual da arena)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Medida</th>
+<th>Pontos</th>
+<th>Página</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ladrilho</td>
+<td>300 x 300 mm (±20); piso branco em MDF, plástico, papel ou pintado, liso ou texturizado</td>
+<td>—</td>
+<td>20, 22</td>
+</tr>
+<tr>
+<td>Degrau entre ladrilhos</td>
+<td>até 3 mm</td>
+<td>—</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Linha</td>
+<td>preta, 10 a 20 mm; pode ficar a <strong>115 mm</strong> de parede ou borda (100 mm na Nacional)</td>
+<td>—</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Ponte (ladrilho sobre ladrilho)</td>
+<td>vão de 250 mm entre pilares, altura livre de 250 mm</td>
+<td>—</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Obstáculo</td>
+<td>de 30 x 50 x 150 mm a 100 x 120 x 250 mm, qualquer cor (até transparente), <strong>fixo</strong>; só em reta com 100 mm de linha antes e depois; a 250 mm da borda</td>
+<td>20</td>
+<td>27-28; arena p. 15-16</td>
+</tr>
+<tr>
+<td>Lombada</td>
+<td>até 10 mm de altura, branca, fixa</td>
+<td>10 por ladrilho</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Gap</td>
+<td>até <strong>150 mm</strong> no Nível 2, só em reta, com 50 mm de linha antes</td>
+<td>10 por ladrilho</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Rampa</td>
+<td>até <strong>25° (±1°)</strong>, ~300 mm de largura, pode ter paredes de até 200 mm</td>
+<td>10 por ladrilho</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Interseção com verde</td>
+<td>marcação verde de 25 x 25 mm antes do cruzamento, do lado de dentro</td>
+<td>10</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Interseção sem verde</td>
+<td>seguir reto (mesmo com verde logo depois do cruzamento)</td>
+<td>10</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Beco sem saída</td>
+<td>verde dos dois lados antes do cruzamento: meia-volta</td>
+<td>10</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Passagem</td>
+<td>3 tábuas laranja, 250 x 250 mm por fora, madeira de 10 mm: <strong>vão livre ~230 x 240 mm</strong></td>
+<td>0 (não passar é falha)</td>
+<td>35; arena p. 8</td>
+</tr>
+<tr>
+<td>Gangorra</td>
+<td>~20° (±2°), gira no meio do ladrilho</td>
+<td>20</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Chegada</td>
+<td>faixa vermelha de 25 x 300 mm atravessando o meio do ladrilho; <strong>parar 5 s em cima dela</strong></td>
+<td>60 − 5 por falha</td>
+<td>24, 37</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resumo-a-sala-de-resgate-p-38-a-43">A sala de resgate (p. 38 a 43)</h3>
+<ul>
+<li>Sala de 900 x 900 ou 1200 x 900 mm, paredes brancas de <strong>pelo menos 100 mm</strong>. Entrada marcada por <strong>fita prata de 25 mm</strong>, saída por <strong>fita preta de 25 mm</strong>; abertura de 250 a 300 mm, em qualquer parede (p. 38, p. 41, p. 71).</li>
+<li><strong>Áreas de resgate:</strong> triângulos de 300 x 300 mm nos cantos sem entrada/saída, colocados pelo árbitro ao acaso, e podem mudar de canto depois de uma falha de progresso. No <strong>Nível 2</strong> o triângulo tem <strong>parede de 60 mm</strong> (9 mm de espessura) e centro oco: a vítima tem que ser levantada por cima. Um triângulo é <strong>verde</strong> e o outro <strong>vermelho</strong> (p. 40-41; arena p. 13).</li>
+<li><strong>Vítimas:</strong> esferas de 40 a 50 mm, até 80 g, centro de massa deslocado. <strong>2 vivas</strong> (prateadas e <strong>condutoras</strong>) e <strong>1 morta</strong> (preta e <strong>isolante</strong>). Colocadas depois que o robô larga, em qualquer lugar da sala, até encostadas na parede. Não precisam ser levadas uma a uma (p. 42).</li>
+<li><strong>Conta só</strong> se a vítima ficar inteira dentro da área, sem contato com o robô, e o robô sair da área sem ela (p. 42-43).</li>
+</ul>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Resgate</th>
+<th>Multiplicador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vítima viva na área verde, ou morta na vermelha</td>
+<td><strong>x1,3</strong> cada</td>
+</tr>
+<tr>
+<td>Vítima na área trocada</td>
+<td>x1,1 cada</td>
+</tr>
+<tr>
+<td>Desafio surpresa demonstrado (só na fase estadual)</td>
+<td>x1,5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resumo-pontuação-e-rodada-p-44-a-51-p-58-a-61">Pontuação e rodada (p. 44 a 51, p. 58 a 61)</h3>
+<pre><code>Pontuação = (pontos do trajeto + ladrilho de chegada) x (todos os multiplicadores)
+</code></pre>
+<p>arredondada para cima (p. 51).</p>
+<ul>
+<li><strong>Checkpoints</strong> (marcadores laranja): ao chegar num checkpoint, cada ladrilho desde o anterior vale <strong>5 pontos</strong> na 1ª tentativa, <strong>3</strong> na 2ª, <strong>1</strong> na 3ª e <strong>0</strong> a partir da 4ª. O ladrilho de partida vale 5 (p. 47). Depois da 3ª tentativa a equipe pode pular para o próximo checkpoint (p. 45, p. 71).</li>
+<li><strong>Falha de progresso</strong> (p. 44): o capitão declara; o robô perde a linha ou <strong>fica parado 10 s</strong>; sobe ou desce a rampa sem seguir linha; pega uma linha fora da sequência; erra um verde; tira o obstáculo do lugar; não passa a passagem; passa da faixa vermelha.</li>
+<li><strong>Depois da falha</strong> (p. 45, p. 59): robô volta ao último checkpoint e <strong>o programa recomeça</strong>, pelo procedimento que a equipe <strong>informou ao árbitro antes da rodada</strong> (só o botão e, no máximo, a chave de energia). Não pode mudar o programa nem consertar o robô.</li>
+<li><strong>Tempo:</strong> até <strong>2 min de calibração</strong> (só lendo sensores, sem rodar o percurso) e <strong>5 min de rodada</strong>, que não para (p. 58). Mudar ou escolher programa depois que a rodada começou é proibido (p. 59). Modificar o robô durante a rodada (inclusive levantar/abaixar a garra à mão) é proibido (p. 60).</li>
+<li><strong>Rodadas:</strong> sugestão de 3 rodadas em 3 arenas, descartando a pior (p. 61).</li>
+<li><strong>Desafio surpresa</strong> (só estadual, p. 48-49): sorteado 30 min antes da 2ª e da 3ª rodadas; a equipe reprograma o robô e demonstra durante a rodada.</li>
+<li><strong>Ambiente</strong> (p. 53): luz e campo magnético do local diferem do treino; medidas do manual têm tolerância de ±10 % quando não indicado.</li>
+</ul>
+<h3 id="resumo-o-que-isso-muda-nos-4-robôs">O que isso muda nos 4 robôs</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Consequência no projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triângulo com parede de 60 mm</td>
+<td>garra que levanta a vítima (Robôs 2, 3 e 4); o Robô 1 deixa a garra para a fase 8</td>
+</tr>
+<tr>
+<td>Linha a 115 mm da parede</td>
+<td>raio de giro de cada robô conferido pelo gerador 3D (Robô 1: 123 mm, ver o README dele)</td>
+</tr>
+<tr>
+<td>Passagem de ~230 x 240 mm</td>
+<td>todos os robôs com largura até 166 mm e altura até 160 mm</td>
+</tr>
+<tr>
+<td>Rampa de 25° (±1)</td>
+<td>contas de torque e aderência com 26° em cada CALCULOS.md</td>
+</tr>
+<tr>
+<td>Rádio desligado e comprovado</td>
+<td>ESP32 sem <code>WiFi.h</code>/<code>BluetoothSerial.h</code>; Pi com <code>disable-wifi</code> e <code>disable-bt</code></td>
+</tr>
+<tr>
+<td>Vítima viva condutora</td>
+<td>tiras de cobre nos mordentes</td>
+</tr>
+<tr>
+<td>Obstáculo transparente</td>
+<td>ultrassom na frente de todos os robôs (laser atravessa acrílico)</td>
+</tr>
+<tr>
+<td>Um botão + uma chave</td>
+<td>botão INICIAR de 16 mm e chave KCD11 em todos</td>
+</tr>
+<tr>
+<td>Semelhança de 50 %</td>
+<td>cada equipe escreve o próprio código e muda a mecânica (lista em cada ESTRATEGIA.md)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A análise regra por regra, com o que está <strong>PERMITIDO</strong>, <strong>PROIBIDO</strong>, <strong>AMBÍGUO</strong> e o que <strong>PRECISA CONFIRMAR</strong> com a organização, está em <a href="regras.html#conformidade">CONFORMIDADE.md</a>.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/00-regras/RESUMO_REGRAS_2026.md" target="_blank" rel="noopener">00-regras/RESUMO_REGRAS_2026.md</a></p></section><section id="conformidade" class="md"><h1>Conformidade dos 4 robôs com as regras da OBR 2026</h1><pre><code>MODALIDADE:   Prática — Robótica de Resgate, Nível 2 (etapa regional/estadual)
+REGULAMENTO:  Manual de Regras v1.1 (julho/2026) + Manual de Construção da Arena v1.2 (março/2026)
+PÁGINAS:      as impressas no rodapé do manual (ver RESUMO_REGRAS_2026.md)
+</code></pre>
+<p>Cada decisão de projeto que toca uma regra recebe um rótulo:</p>
+<ul>
+<li><strong>PERMITIDO</strong>: o texto autoriza (com a página).</li>
+<li><strong>PROIBIDO</strong>: o texto veda.</li>
+<li><strong>AMBÍGUO</strong>: o texto é omisso ou comporta duas leituras (as duas estão descritas).</li>
+<li><strong>PRECISA CONFIRMAR</strong>: só a organização resolve; a pergunta está no e-mail do fim.</li>
+</ul>
+<h3 id="conformidade-1-controle-e-comunicação">1. Controle e comunicação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Robôs</th>
+<th>Rótulo</th>
+<th>Base</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robô autônomo, iniciado pelo capitão com o botão</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 12</td>
+<td>nenhum controle remoto, nenhuma informação passada durante a rodada</td>
+</tr>
+<tr>
+<td>Rádio do ESP32 (Wi-Fi e Bluetooth) <strong>desligado</strong></td>
+<td>2, 3, 4</td>
+<td>PERMITIDO, com prova</td>
+<td>p. 12</td>
+<td>"Robôs que possuem hardware que contém possibilidade de comunicações sem fio devem ter estas removidas ou desabilitadas... a equipe deverá provar". O programa não inclui <code>WiFi.h</code>, <code>BluetoothSerial.h</code> nem <code>BLEDevice.h</code>. <strong>Que prova o juiz aceita: PRECISA CONFIRMAR (pergunta 3)</strong></td>
+</tr>
+<tr>
+<td>Rádio do Raspberry Pi desligado por <code>dtoverlay=disable-wifi</code> e <code>disable-bt</code></td>
+<td>4</td>
+<td>PERMITIDO, com prova</td>
+<td>p. 12</td>
+<td>mostrar o <code>config.txt</code> e <code>ip link</code> / <code>rfkill list</code>. Mesma pergunta 3</td>
+</tr>
+<tr>
+<td>Cabo USB entre o Pi e o ESP32 (serial)</td>
+<td>4</td>
+<td>PERMITIDO</td>
+<td>p. 12, p. 13</td>
+<td>a regra limita a comunicação <strong>sem fio</strong> entre controladores do robô e proíbe transmitir informação <strong>para</strong> o robô; fiação interna não é restrita ("não há limite de sensores, motores, atuadores ou qualquer outro instrumento dentro do robô", p. 13)</td>
+</tr>
+<tr>
+<td>Uno sem rádio</td>
+<td>1</td>
+<td>PERMITIDO</td>
+<td>p. 12</td>
+<td>nada a desligar</td>
+</tr>
+<tr>
+<td>Rotina de calibração acionada segurando o botão ao ligar, usada <strong>só nos 2 min de calibração</strong></td>
+<td>1-4</td>
+<td>AMBÍGUO</td>
+<td>p. 58, p. 59, p. 60</td>
+<td>Leitura 1: calibração é "posicionar o robô e modificar a programação para acomodar os valores" (p. 58), então pode. Leitura 2: "é proibido fornecer informações ao robô por meio de botões" (p. 60) e não pode haver "seleção de programação" depois do início (p. 59). <strong>Durante a rodada o botão só inicia e reinicia.</strong> Pergunta 5</td>
+</tr>
+<tr>
+<td>Pré-mapeamento</td>
+<td>1-4</td>
+<td>PERMITIDO (não há)</td>
+<td>p. 12, p. 58</td>
+<td>nenhum trajeto gravado. Anotar posições dos triângulos <strong>durante a rodada, pelos sensores</strong> (Robôs 3 e 4) não é pré-mapeamento: a regra define pré-mapeamento como humanos passando informação antes do jogo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conformidade-2-componentes">2. Componentes</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Robôs</th>
+<th>Rótulo</th>
+<th>Base</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Uno, ESP32, ESP32-S3, Raspberry Pi, pontes H, módulos genéricos</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>"qualquer kit de robô ou blocos de construção, disponíveis no mercado... podem ser usados, contanto que o projeto, a construção e a programação sejam fruto do trabalho dos alunos"</td>
+</tr>
+<tr>
+<td>Kit comercial de seguidor de linha ou de robô de resgate</td>
+<td>—</td>
+<td>PROIBIDO</td>
+<td>p. 13</td>
+<td>nenhum robô usa kit pronto; os chassis são projetos próprios impressos em 3D</td>
+</tr>
+<tr>
+<td>Módulos TCRT5000 (saída analógica)</td>
+<td>1, 2</td>
+<td>AMBÍGUO</td>
+<td>p. 13</td>
+<td>Proíbe "sensores especificamente projetados ou comercializados para completar qualquer tarefa principal". O TCRT5000 é um sensor óptico genérico (também usado como sensor de obstáculo) e só entrega tensão; mas o módulo é vendido como "seguidor de linha". Leitura provável: permitido, porque quem segue a linha é o programa. Pergunta 2</td>
+</tr>
+<tr>
+<td>Barra QTR-8A (8 sensores analógicos)</td>
+<td>3, 4</td>
+<td>AMBÍGUO</td>
+<td>p. 13</td>
+<td>mesma dúvida, um pouco mais forte, porque a barra é feita pensando em seguidor de linha. No Robô 4 ela é reserva da câmera. Plano B no Robô 3: 5 TCRT5000. Pergunta 2</td>
+</tr>
+<tr>
+<td>Sensor de cor TCS34725</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>sensor RGB de uso geral, não feito para uma tarefa da OBR</td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>genérico</td>
+</tr>
+<tr>
+<td>Laser VL53L0X</td>
+<td>3, 4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>"são permitidos apenas lasers de classe 1 e 2"; o VL53L0X é produto laser <strong>classe 1</strong> (datasheet da ST). <strong>Levar o datasheet impresso</strong></td>
+</tr>
+<tr>
+<td>Câmera OV5647 (só entrega imagem) com reconhecimento em OpenCV escrito pela equipe</td>
+<td>4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>a regra proíbe "câmeras que já possuem soluções pré-programadas para identificação" (Pixy, HuskyLens e similares)</td>
+</tr>
+<tr>
+<td>Modelo de reconhecimento treinado por outras pessoas</td>
+<td>4</td>
+<td>AMBÍGUO → <strong>não usar</strong></td>
+<td>p. 8, p. 13, p. 56</td>
+<td>a programação tem que ser trabalho dos alunos; um modelo pronto de terceiros pode ser visto como solução pré-programada ou trabalho de outros</td>
+</tr>
+<tr>
+<td>Bateria LiPo 2S e 18650</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 14</td>
+<td>o manual trata de "pilhas ou baterias" sem restringir o tipo e recomenda saco de segurança no transporte</td>
+</tr>
+<tr>
+<td>Sem limite de tensão, massa ou tamanho</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 13</td>
+<td>"o robô pode ter qualquer tamanho"; o limite prático é a arena (abaixo)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conformidade-3-construção">3. Construção</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Robôs</th>
+<th>Rótulo</th>
+<th>Base</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alça</td>
+<td>1-4</td>
+<td>PERMITIDO (obrigatória, atendida)</td>
+<td>p. 14</td>
+<td>alça impressa em arco em todos</td>
+</tr>
+<tr>
+<td>Um botão de iniciar + no máximo uma chave de energia, visíveis</td>
+<td>1-4</td>
+<td>PERMITIDO (atendido)</td>
+<td>p. 14</td>
+<td>botão de 16 mm + chave KCD11. No Robô 4 os dois ficam no andar de cima</td>
+</tr>
+<tr>
+<td>Circuitos protegidos de contato humano, de outros robôs e da arena</td>
+<td>1-4</td>
+<td><strong>AMBÍGUO</strong></td>
+<td>p. 14</td>
+<td>Pontes H, bateria e sensores ficam entre as placas, mas <strong>a placa de controle (Uno, placa ilhada, Pi) fica em cima do tampo, sem tampa</strong>, protegida só pela alça por cima. Leitura 1: basta não haver fio ou placa solta; leitura 2: precisa de cobertura. Saída barata se o juiz pedir: uma tampa de acrílico ou impressa sobre a placa. Pergunta 4</td>
+</tr>
+<tr>
+<td>Cabe na arena</td>
+<td>1-4</td>
+<td>PERMITIDO (atendido)</td>
+<td>p. 23, p. 35; arena p. 8</td>
+<td>passagem com vão de ~230 x 240 mm e ponte com 250 mm de altura: maior robô 166 mm de largura e 160 mm de altura</td>
+</tr>
+<tr>
+<td>Linha a 115 mm da parede (100 na Nacional)</td>
+<td>1-4</td>
+<td>ATENÇÃO</td>
+<td>p. 24</td>
+<td>raio de giro: Robô 1 123 mm (<strong>passa de 115</strong>: girar em arco perto de parede), Robô 2 115, Robô 3 112, Robô 4 113. Nenhum cabe nos 100 mm da Nacional girando parado</td>
+</tr>
+<tr>
+<td>Não danificar a arena</td>
+<td>1-4</td>
+<td>PERMITIDO (atendido)</td>
+<td>p. 12, p. 74</td>
+<td>sem pontas metálicas expostas; a garra é de PLA</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conformidade-4-autoria-e-semelhança">4. Autoria e semelhança</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Robôs</th>
+<th>Rótulo</th>
+<th>Base</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada equipe com o próprio robô</td>
+<td>1-4</td>
+<td>PERMITIDO (atendido)</td>
+<td>p. 14</td>
+<td>4 modelos diferentes para 4 equipes. <strong>Robôs 3 e 4 são alternativas para a mesma dupla</strong> (sem ou com Raspberry Pi), não para duas equipes</td>
+</tr>
+<tr>
+<td>Duas equipes montando o mesmo modelo</td>
+<td>1, 2</td>
+<td><strong>PROIBIDO se ≥ 50 % parecido</strong></td>
+<td>p. 8, p. 56, p. 63, p. 71</td>
+<td>"os códigos dos robôs devem ser diferentes, bem como a estrutura e os componentes da montagem" (p. 56). Cada ESTRATEGIA.md lista o que mudar sem estragar o projeto</td>
+</tr>
+<tr>
+<td>Equipe montar um robô cujo projeto mecânico foi feito por outro estudante do colégio (compartilhado para ajudar iniciantes)</td>
+<td>1, 2</td>
+<td><strong>PRECISA CONFIRMAR</strong></td>
+<td>p. 13, p. 56, p. 63</td>
+<td>p. 56 incentiva "o compartilhamento de projetos de robôs... auxiliar equipes iniciantes", mas p. 13 pede que "o projeto, a construção e a programação" sejam fruto do trabalho dos alunos, e p. 63 que cada aluno explique o robô. Mitigação: a equipe adapta o projeto, monta, escreve <strong>todo</strong> o código e sabe explicar cada peça. Pergunta 1</td>
+</tr>
+<tr>
+<td>Adulto programando ou montando</td>
+<td>1-4</td>
+<td>PROIBIDO</td>
+<td>p. 8, p. 56</td>
+<td>por isso esta documentação <strong>não traz código de competição</strong>, só roteiros e testes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conformidade-5-durante-a-rodada">5. Durante a rodada</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Robôs</th>
+<th>Rótulo</th>
+<th>Base</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedimento de falha de progresso = "apertar o botão" (programa volta ao começo)</td>
+<td>1-4</td>
+<td>PERMITIDO</td>
+<td>p. 14, p. 45, p. 59</td>
+<td>declarar ao árbitro <strong>antes</strong> da rodada. No Robô 4, <strong>não</strong> usar "desligar e ligar": o Pi leva ~30 s para iniciar. Pergunta 6</td>
+</tr>
+<tr>
+<td>Subir e descer a rampa seguindo a linha</td>
+<td>1-4</td>
+<td>PERMITIDO (obrigatório)</td>
+<td>p. 44</td>
+<td>rampa sem seguir linha é falha de progresso</td>
+</tr>
+<tr>
+<td>Não mexer no obstáculo</td>
+<td>1-4</td>
+<td>PERMITIDO (atendido)</td>
+<td>p. 27</td>
+<td>todos param a ~10 cm e contornam</td>
+</tr>
+<tr>
+<td>Garra levantada/abaixada à mão durante a rodada</td>
+<td>2, 3, 4</td>
+<td>PROIBIDO</td>
+<td>p. 60</td>
+<td>a garra só se move pelo programa</td>
+</tr>
+<tr>
+<td>Mudar ou escolher programa depois do início</td>
+<td>1-4</td>
+<td>PROIBIDO</td>
+<td>p. 59, p. 60</td>
+<td>um programa só, que decide tudo pelos sensores</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conformidade-pendências-para-a-organização">Pendências para a organização</h3>
+<ol>
+<li><strong>Projeto compartilhado:</strong> uma equipe iniciante pode montar um robô cujo projeto mecânico foi feito por outro estudante do mesmo colégio e compartilhado (p. 56), desde que a equipe adapte a estrutura, monte e escreva todo o código? Qual diferença mínima é esperada entre dois robôs do mesmo colégio (regra dos 50 %)?</li>
+<li><strong>Sensores de refletância:</strong> módulos TCRT5000 e a barra QTR-8A, que só entregam tensões analógicas (a interpretação é do programa), estão fora da proibição de "sensores especificamente projetados ou comercializados" (p. 13)?</li>
+<li><strong>Prova de rádio desligado:</strong> para ESP32 (programa sem bibliotecas de rádio) e Raspberry Pi (<code>dtoverlay=disable-wifi</code> e <code>disable-bt</code>), que prova a inspeção aceita (código-fonte, arquivo de configuração, varredura com celular)?</li>
+<li><strong>Circuitos protegidos (p. 14):</strong> placa de controle montada em cima do robô, embaixo da alça, sem tampa, é aceita, ou é preciso cobrir?</li>
+<li><strong>Botão na calibração:</strong> o botão de iniciar pode acionar uma rotina de calibração nos 2 minutos de calibração (segurando ao ligar), desde que na rodada só inicie e reinicie o programa?</li>
+<li><strong>Reinício sem desligar:</strong> o procedimento de falha "apertar o botão, e o programa volta ao início" atende "o robô e a sua programação serão reiniciadas" (p. 45), sem desligar a energia?</li>
+</ol>
+<h3 id="conformidade-rascunho-de-e-mail">Rascunho de e-mail</h3>
+<p>Para: <strong>obr.pratica@robocup.org.br</strong> (endereço do manual, p. 76) · Antes de enviar, veja se o <a href="https://obr.robocup.org.br/perguntas-frequentes" target="_blank" rel="noopener">FAQ da OBR</a> já responde.</p>
+<pre><code>Assunto: Dúvidas de regra — Resgate Presencial Nível 2 (etapa estadual 2026)
+
+Prezada Coordenação da OBR,
+
+Somos estudantes do [NOME DA ESCOLA], de [CIDADE]/PR, e vamos inscrever
+equipes no Nível 2 da Modalidade Prática – Resgate Presencial. Lemos o
+Manual de Regras v1.1 (julho/2026) e ficamos com as dúvidas abaixo:
+
+1. Projeto compartilhado (p. 13 e p. 56): uma equipe iniciante pode montar
+   um robô cujo projeto mecânico foi feito por outro estudante do mesmo
+   colégio e compartilhado para ajudar, desde que a equipe adapte a
+   estrutura, monte o robô e escreva todo o código? Qual diferença mínima
+   é esperada entre robôs de equipes do mesmo colégio?
+
+2. Sensores (p. 13): módulos TCRT5000 e a barra QTR-8A, que apenas
+   fornecem tensões analógicas interpretadas pelo nosso programa, podem
+   ser usados?
+
+3. Comunicação sem fio (p. 12): usamos ESP32 com o rádio nunca iniciado
+   pelo programa e um Raspberry Pi com Wi-Fi e Bluetooth desativados por
+   &quot;dtoverlay=disable-wifi&quot; e &quot;dtoverlay=disable-bt&quot;. Que forma de prova
+   a inspeção aceita?
+
+4. Proteção dos circuitos (p. 14): uma placa de controle montada em cima
+   do robô, sob a alça, sem tampa, é aceita?
+
+5. Calibração (p. 58 a 60): o botão de iniciar pode acionar uma rotina de
+   calibração durante os 2 minutos de calibração (segurando o botão ao
+   ligar), se durante a rodada ele apenas iniciar e reiniciar o programa?
+
+6. Falha de progresso (p. 45 e p. 59): podemos declarar como procedimento
+   apenas apertar o botão, fazendo o programa recomeçar do início, sem
+   desligar a energia (o Raspberry Pi leva cerca de 30 s para ligar)?
+
+Agradecemos a atenção.
+
+[NOME DO ESTUDANTE], pela equipe [NOME DA EQUIPE]
+</code></pre>
+<h3 id="conformidade-risco-de-reprovação-na-inspeção">Risco de reprovação na inspeção</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Robô</th>
+<th>Risco</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>baixo</td>
+<td>sem rádio, sem laser, sensores genéricos; pontos abertos: TCRT5000 (pergunta 2), placa sem tampa (4), projeto compartilhado (1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>baixo a médio</td>
+<td>provar o rádio desligado (3), mais as perguntas 1, 2 e 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>médio</td>
+<td>QTR-8A (2) e rádio (3); lasers ok com datasheet</td>
+</tr>
+<tr>
+<td>4</td>
+<td>médio</td>
+<td>rádio do Pi e do ESP32 (3), QTR-8A (2), procedimento de reinício (6); câmera ok se o reconhecimento for da equipe</td>
+</tr>
+</tbody>
+</table></div><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/00-regras/CONFORMIDADE.md" target="_blank" rel="noopener">00-regras/CONFORMIDADE.md</a></p></section></main>
+<footer>
+  <p>Todos os arquivos (STL, 3D montado, esquemas, listas e geradores) estão no repositório:
+  <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">github.com/murilo999-666/OBR-seguidor-de-linha</a>.</p>
+  <p class="pequeno">Página gerada por <code>05-comum/gerar_site.py</code> a partir dos Markdown do repositório.
+  Regras: Manual de Regras OBR 2026 v1.1 (julho/2026).</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

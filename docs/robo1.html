@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô 1 — Garantia (Arduino Uno + kit do governo) · OBR 2026</title>
+<meta name="description" content="Robô 1 — Garantia (Arduino Uno + kit do governo): projeto completo para a OBR 2026 (Resgate, Nível 2).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='20' width='48' height='26' rx='6' fill='%231baf7a'/%3E%3Ccircle cx='18' cy='48' r='8' fill='%230b0b0b'/%3E%3Ccircle cx='46' cy='48' r='8' fill='%230b0b0b'/%3E%3Cpath d='M22 20V10h20v10' fill='none' stroke='%23eb6834' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="index.html">🤖 OBR 2026 · 4 robôs</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Início</a><a href="robo1.html" aria-current="page">Robô 1</a><a href="robo2.html">Robô 2</a><a href="robo3.html">Robô 3</a><a href="robo4.html">Robô 4</a><a href="regras.html">Regras</a></nav>
+    <a class="gh" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">GitHub</a>
+    <button id="tema" class="tema" type="button">☾ Escuro</button>
+  </div>
+</header>
+<main>
+<section class="heroi" id="inicio" style="--cor: var(--s2)">
+  <div class="olho">Modelo 1 de 4 · para equipe começando agora</div>
+  <h1>Robô 1 — Garantia (Arduino Uno + kit do governo)</h1>
+  <p class="lead">O robô para a equipe que está começando. Usa só o que a escola já tem (Arduino Uno, ponte H L298N, motores amarelos TT, sensores do kit) e uma estrutura impressa em 3D. A meta dele é <strong>pontuar no percurso com segurança</strong>: seguir a linha, obedecer o verde, passar gap, lombada, rampa e gangorra, desviar do obstáculo e parar na faixa vermelha da chegada.</p>
+<p>O resgate das vítimas no Nível 2 exige levantar a bolinha por cima de uma parede de 6 cm, e isso fica para a fase 8, opcional, depois que o percurso estiver pronto. Os pinos D9 e D10 estão reservados para essa garra, e o caminho está descrito em <a href="robo1.html#estrategia">ESTRATEGIA.md</a>.</p>
+  <p class="botoes">
+    <a class="botao primario" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino" target="_blank" rel="noopener">Arquivos deste robô no GitHub</a>
+    <a class="botao" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/3d/imprimir" target="_blank" rel="noopener">STL para imprimir</a>
+    <a class="botao" href="#montagem">Manual de montagem</a>
+  </p>
+  <div class="v3d" id="v3d">
+    <div class="palco"><img class="fallback" src="arquivos/01-robo1-garantia-arduino/imagens/robo1_iso.png" alt="Robô 1 — Garantia (Arduino Uno + kit do governo) montado"></div>
+    <div class="ctrl">
+      <button type="button" data-acao="girar" class="ativo">⟳ Girar</button>
+      <label>Passo <input type="range" data-acao="passo" min="0" max="9" value="0" aria-label="Passo da montagem"></label>
+      <label>Explodir <input type="range" data-acao="explodir" min="0" max="1.6" step="0.05" value="0" aria-label="Vista explodida"></label>
+    </div>
+    <div class="info3d"><span data-info>Carregando o modelo 3D…</span><span>arraste para girar · role para aproximar</span></div>
+  </div>
+  <div class="tiles"><div class="tile"><div class="rotulo">Massa estimada</div><div class="valor">607 g</div><div class="sub">pelo CAD</div></div><div class="tile"><div class="rotulo">Tamanho</div><div class="valor">166 x 192</div><div class="sub">x 134 mm de altura</div></div><div class="tile"><div class="rotulo">Peças impressas</div><div class="valor">9</div><div class="sub">6 diferentes, ~163 g de PLA</div></div><div class="tile"><div class="rotulo">Raio de giro</div><div class="valor">122,8 mm</div><div class="sub">linha pode estar a 115 mm da parede</div></div><div class="tile"><div class="rotulo">Para comprar</div><div class="valor">R$ 52,65</div><div class="sub">o resto vem do kit ou da escola</div></div></div>
+</section>
+<nav class="subnav" aria-label="Seções do robô"><a href="#visao">Visão geral</a><a href="#montagem">Montagem</a><a href="#estrategia">Estratégia</a><a href="#materiais">Materiais</a><a href="#eletrica">Elétrica</a><a href="#pinos">Pinos</a><a href="#calculos">Cálculos</a><a href="#codigo">Código</a><a href="#tresd">Arquivos 3D</a></nav>
+<section id="visao" class="md"><div class="olho">Robô 1</div><h2>Visão geral</h2><h3 id="visao-resumo">Resumo</h3>
+<div class="tabela-wrap"><table>
+
+<tbody>
+<tr>
+<td>Placa</td>
+<td>Arduino Uno R3</td>
+</tr>
+<tr>
+<td>Tração</td>
+<td>4 motores TT 1:48 (4x4), rodas de 65 mm, ponte H L298N</td>
+</tr>
+<tr>
+<td>Sensores de linha</td>
+<td>4 módulos TCRT5000 (saída analógica), passo de 14,5 mm</td>
+</tr>
+<tr>
+<td>Sensores de cor</td>
+<td>2 TCS34725, 39 mm atrás da linha de sensores IR</td>
+</tr>
+<tr>
+<td>Outros</td>
+<td>MPU6050 (rampa e giros), HC-SR04 (obstáculo)</td>
+</tr>
+<tr>
+<td>Energia</td>
+<td>2 baterias 18650 em série (7,4 V), chave liga/desliga</td>
+</tr>
+<tr>
+<td>Estrutura</td>
+<td>6 peças em PLA, ~163 g de filamento, mesa de 25 x 25 cm</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>166 x 192 x 134 mm (largura x comprimento x altura)</td>
+</tr>
+<tr>
+<td>Massa estimada</td>
+<td>~607 g</td>
+</tr>
+<tr>
+<td>Compra</td>
+<td>~R$ 53 (botão, chave, parafusos e carregador); o resto vem do kit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-o-que-ele-faz-na-arena">O que ele faz na arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Desafio (pontos)</th>
+<th>Como o robô resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seguir linha</td>
+<td>4 TCRT5000 lidos em analógico, posição por média ponderada, controle P+D</td>
+</tr>
+<tr>
+<td>Curva de 90°</td>
+<td>sensor da ponta vê a linha sumir para o lado: gira pelo giroscópio até a linha voltar ao meio</td>
+</tr>
+<tr>
+<td>Interseção e beco sem saída (10)</td>
+<td>os 2 TCS34725 marcam se passaram por verde à esquerda, à direita ou nos dois; quando os 4 IR veem o cruzamento, o robô anda ~40 mm para os sensores de cor passarem a marcação e decide</td>
+</tr>
+<tr>
+<td>Gap (10 por ladrilho)</td>
+<td>linha some no meio (não na ponta): segue reto até ~18 cm (no Nível 2 o gap tem até 15 cm), depois procura</td>
+</tr>
+<tr>
+<td>Lombada (10)</td>
+<td>tração 4x4 e patim chanfrado na frente: passa sem código especial, só mais devagar</td>
+</tr>
+<tr>
+<td>Rampa (10 por ladrilho) e gangorra (20)</td>
+<td>MPU6050 mede a inclinação: sobe com mais força, desce devagar, espera a gangorra baixar</td>
+</tr>
+<tr>
+<td>Obstáculo (20)</td>
+<td>HC-SR04 vê o bloco a ~10 cm: contorna em "U" guiado pelo giroscópio e volta na linha logo depois</td>
+</tr>
+<tr>
+<td>Sala de resgate</td>
+<td>fita prata na entrada: segue a parede até achar a fita preta da saída (fase 7)</td>
+</tr>
+<tr>
+<td>Chegada (até 60)</td>
+<td>os 2 sensores de cor veem vermelho: para em cima da faixa e fica 5 s parado</td>
+</tr>
+</tbody>
+</table></div>
+<p>A chegada vale mais que qualquer desafio: 60 pontos, menos 5 por falha de progresso. Parar certo na faixa vermelha é prioridade, logo depois de seguir linha.</p>
+<h3 id="visao-arquivos-desta-pasta">Arquivos desta pasta</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que tem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="robo1.html#montagem">MONTAGEM.md</a></td>
+<td>Manual de montagem passo a passo, com imagens</td>
+</tr>
+<tr>
+<td><a href="robo1.html#estrategia">ESTRATEGIA.md</a></td>
+<td>Como vencer cada desafio, ordem de desenvolvimento e testes</td>
+</tr>
+<tr>
+<td><a href="robo1.html#materiais">LISTA_DE_MATERIAIS.md</a> · <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/lista_de_materiais.csv" target="_blank" rel="noopener">.csv</a></td>
+<td>Peças, quantidades, de onde vêm e quanto custa o que falta</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/eletrica" target="_blank" rel="noopener">eletrica/</a></td>
+<td><a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg">Esquema de ligações</a>, <a href="arquivos/01-robo1-garantia-arduino/eletrica/alimentacao.svg">alimentação</a> e <a href="robo1.html#pinos">tabela de pinos</a></td>
+</tr>
+<tr>
+<td><a href="robo1.html#calculos">CALCULOS.md</a></td>
+<td>Contas: rampa, corrente, bateria, velocidade, tamanho contra a arena</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/3d" target="_blank" rel="noopener">3d/</a></td>
+<td>STL para imprimir, robô montado (.glb e .stl) e o gerador paramétrico</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/imagens" target="_blank" rel="noopener">imagens/</a></td>
+<td>Vistas do robô, explodida e os passos da montagem</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/codigo" target="_blank" rel="noopener">codigo/</a></td>
+<td>Por enquanto, só o roteiro: o código é da equipe (regra da OBR)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/especificacao.py" target="_blank" rel="noopener">especificacao.py</a></td>
+<td>Fonte única de peças e pinos (gera a elétrica e as listas)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md</a></td>
+<td>Contexto para continuar o projeto com o Claude</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-por-onde-começar">Por onde começar</h3>
+<ol>
+<li><strong>Separar as peças</strong> da <a href="robo1.html#materiais">lista de materiais</a> e conferir com paquímetro as medidas marcadas "CONFERIR" (lista no <a href="robo1.html#tresd">3d/LEIA-ME.md</a>).</li>
+<li><strong>Imprimir</strong> as 6 peças de <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/3d/imprimir" target="_blank" rel="noopener">3d/imprimir/</a> (PLA, 0,2 mm, 4 paredes, 25 %). Comece pela placa base: é nela que os motores entram, e se o berço não encaixar você descobre cedo.</li>
+<li><strong>Montar</strong> seguindo o <a href="robo1.html#montagem">MONTAGEM.md</a>.</li>
+<li><strong>Ligar</strong> pelo <a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg">esquema</a> e pela <a href="robo1.html#pinos">tabela de pinos</a>. Antes de ligar a bateria pela primeira vez, faça o checklist do fim do manual.</li>
+<li><strong>Programar</strong> na ordem do <a href="robo1.html#codigo">codigo/LEIA-ME.md</a>: um teste por peça, depois seguir linha, depois o resto.</li>
+</ol>
+<h3 id="visao-decisões-de-projeto-e-o-porquê">Decisões de projeto (e o porquê)</h3>
+<ul>
+<li><strong>4 motores, não 2.</strong> Numa rampa de 25° (com a tolerância de ±1°, conta-se 26°) cada motor TT usa ~31 % do torque travado (ver <a href="robo1.html#calculos">CALCULOS.md</a>). Com 2 motores seria o dobro, ~60 %: sobe a menos da metade da velocidade e esquenta. A 4x4 também dispensa a roda boba, que enrosca em lombada de 1 cm.</li>
+<li><strong>4 sensores IR, não 5.</strong> O Uno tem só 6 entradas analógicas, e A4/A5 são o I2C do giroscópio e de um sensor de cor. Sobram 4 analógicas (A0 a A3). Com passo de 14,5 mm elas cobrem 58 mm, o bastante para a linha de 10 a 20 mm e para ver a curva de 90° chegando.</li>
+<li><strong>Velocidade pelos pinos IN da L298N (jumpers ENA/ENB no lugar).</strong> Economiza 2 pinos e deixa D9/D10 livres para os servos da garra.</li>
+<li><strong>Sensores de cor atrás dos IR.</strong> Os módulos TCRT5000 têm 32 mm de comprimento e ocupam a frente do bloco. Os TCS34725 ficam 39 mm atrás, e o robô anda esse tanto depois de achar o cruzamento para ler a marcação.</li>
+<li><strong>Placa base com o topo liso</strong>, para imprimir de cabeça para baixo sem suporte. O que vai em cima dela (colunas, suporte do ultrassom) é peça separada.</li>
+<li><strong>Tudo na mesa de 25 x 25 cm.</strong> A maior peça (placa base) tem 112 x 185 mm.</li>
+</ul>
+<h3 id="visao-limitações-conhecidas">Limitações conhecidas</h3>
+<ul>
+<li><strong>Raio de giro de 123 mm.</strong> Girando parado, o canto da roda descreve um círculo de 123 mm de raio, e a regra permite linha a 115 mm de uma parede. Perto de parede, gire andando (arco) em vez de girar parado. O <a href="robo1.html#calculos">CALCULOS.md</a> explica.</li>
+<li><strong>Uno sem folga de pinos.</strong> Estão todos em uso, e a garra (fase 8) já tem D9/D10 reservados. Um sensor novo exige tirar outro ou trocar a placa.</li>
+<li><strong>Motor TT tem folga na caixa de redução.</strong> Curvas de 90° pelo giroscópio saem melhores que por tempo.</li>
+<li><strong>Medidas de módulos genéricos variam.</strong> L298N, suporte de 18650 e TCRT5000 estão marcados "CONFERIR"; o gerador 3D tem essas cotas no topo, para mudar e imprimir de novo.</li>
+</ul>
+<h3 id="visao-regras-da-obr-que-o-projeto-atende">Regras da OBR que o projeto atende</h3>
+<p>Alça ✓ · um botão de iniciar visível + uma chave de energia ✓ · sem comunicação sem fio ✓ · ponte H e bateria protegidas entre as placas ✓ · cabe na passagem (230 x 240 mm livres) ✓. O Uno fica em cima do tampo, embaixo da alça e sem tampa: a regra pede circuitos protegidos de toque (p. 14) e não diz se isso basta (<strong>AMBÍGUO</strong>; se o juiz pedir, uma tampa de acrílico ou impressa resolve). A análise completa, regra por regra, está em <a href="regras.html#conformidade">../00-regras/CONFORMIDADE.md</a>.</p>
+<p><strong>Se duas equipes forem montar este modelo:</strong> o manual diz que robôs ou códigos com 50 % ou mais de semelhança podem ser desclassificados. Cada equipe escreve o próprio código e muda pelo menos a estrutura (formato do chassi, posição dos sensores, tipo de apoio). O gerador 3D deixa isso fácil, e a lista do que dá para mudar está no <a href="robo1.html#estrategia">ESTRATEGIA.md</a>.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/README.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/README.md</a></p></section><section id="montagem" class="md"><div class="olho">Montagem</div><h2>Manual de montagem do Robô 1 — Garantia</h2><p>Tempo: ~3 h de montagem + ~9 h de impressão. Em cada imagem, a <strong>peça nova aparece colorida</strong> e o que já foi montado aparece em cinza.</p>
+<h3 id="montagem-antes-de-começar">Antes de começar</h3>
+<p><strong>Ferramentas:</strong> chave Phillips pequena, alicate de corte, ferro de solda, multímetro, paquímetro, tesoura, fita dupla-face de espuma e abraçadeiras de nylon de 2,5 mm.</p>
+<p><strong>Peças impressas</strong> (PLA, camada 0,2 mm, 4 paredes, 25 % de preenchimento). Os arquivos estão em <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/01-robo1-garantia-arduino/3d/imprimir" target="_blank" rel="noopener">3d/imprimir/</a>:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Massa</th>
+<th>Como deitar na mesa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1-01</td>
+<td>Placa base</td>
+<td>1</td>
+<td>67 g</td>
+<td>de cabeça para baixo (berços para cima), sem suporte</td>
+</tr>
+<tr>
+<td>R1-02</td>
+<td>Bloco de sensores</td>
+<td>1</td>
+<td>30 g</td>
+<td>fundo (patim) na mesa, sem suporte</td>
+</tr>
+<tr>
+<td>R1-03</td>
+<td>Tampo</td>
+<td>1</td>
+<td>44 g</td>
+<td>face de baixo na mesa</td>
+</tr>
+<tr>
+<td>R1-04</td>
+<td>Alça</td>
+<td>1</td>
+<td>10 g</td>
+<td>deitada (o arco na mesa), sem suporte</td>
+</tr>
+<tr>
+<td>R1-05</td>
+<td>Suporte do ultrassom</td>
+<td>1</td>
+<td>5 g</td>
+<td>face da frente na mesa</td>
+</tr>
+<tr>
+<td>R1-06</td>
+<td>Coluna</td>
+<td>4</td>
+<td>2 g</td>
+<td>em pé (ou use espaçador M3 x 30 de latão ou nylon)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img loading="lazy" alt="Peças para imprimir" src="arquivos/01-robo1-garantia-arduino/imagens/robo1_pecas_para_imprimir.png" /></p>
+<p><strong>Teste de encaixe antes de tudo:</strong> imprima só a placa base e encaixe um motor TT num dos berços. A caixa amarela tem que entrar justa entre a parede e o batente. Se ficar frouxa ou apertada, mude a folga no topo de <code>3d/gerar_robo1.py</code> e gere de novo. Isso custa uma impressão, e não quatro.</p>
+<h3 id="montagem-passo-1--motores-na-placa-base">Passo 1 — Motores na placa base</h3>
+<p><img loading="lazy" alt="Passo 1" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_01.png" /></p>
+<ol>
+<li>Vire a placa base com os berços para cima.</li>
+<li>Encaixe cada motor TT com a caixa amarela encostada na parede de dentro e na ponta do batente. O eixo branco fica para fora; a ponta de dentro do eixo passa pelo furo da parede.</li>
+<li>Passe <strong>2 abraçadeiras por motor</strong>, as duas em volta da lata do motor: uma entra pelo rasgo ao lado da parede e dá a volta pelo entalhe da borda da placa. Aperte até o motor não girar, mas sem amassar a lata.</li>
+<li>Solde os fios nos motores antes de apertar tudo: um vermelho e um preto em cada. Passe os fios pelos furos redondos perto do meio da placa.</li>
+</ol>
+<p><strong>Confira:</strong> os dois motores de cada lado precisam girar para o mesmo sentido com a mesma polaridade. Teste cada um com a bateria (encostando os fios) e anote qual fio é qual.</p>
+<h3 id="montagem-passo-2--rodas">Passo 2 — Rodas</h3>
+<p><img loading="lazy" alt="Passo 2" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_02.png" /></p>
+<p>Empurre as rodas no eixo até sobrar ~2 mm entre a roda e a caixa do motor. Se a roda da escola for de 68 mm e não de 65, mude <code>R_RODA</code> no gerador e imprima o bloco de sensores de novo (a altura dos sensores depende da roda).</p>
+<h3 id="montagem-passo-3--sensores-de-chão">Passo 3 — Sensores de chão</h3>
+<p><img loading="lazy" alt="Passo 3" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_03.png" /></p>
+<ol>
+<li>Encaixe os 4 módulos TCRT5000 no bloco de sensores com o sensor preto passando pelos furos retangulares da frente. Prenda cada um com um parafuso M3 no furo do módulo, ou com fita dupla-face se o furo do seu módulo não bater (módulo genérico varia: CONFERIR).</li>
+<li>Encaixe os 2 TCS34725 nas janelas de trás, com o LED virado para dentro da janela. A janela é a "saia" que tapa a luz do ginásio.</li>
+<li>Ligue os fios nos módulos antes de fechar (4 TCRT5000 + 2 TCS34725 = muitos jumpers: agrupe com fita).</li>
+<li>Prenda o bloco embaixo da placa base com <strong>3 parafusos M3 x 12</strong> vindos de cima da placa (2 na frente, 1 atrás, no meio). Os fios sobem pelo rasgo da frente.</li>
+</ol>
+<p><strong>Confira:</strong> com o robô no chão, a face do TCRT5000 fica a ~5 mm do chão e o fundo do bloco a ~4 mm. Se estiver encostando, a roda é menor do que a do projeto.</p>
+<h3 id="montagem-passo-4--ultrassom">Passo 4 — Ultrassom</h3>
+<p><img loading="lazy" alt="Passo 4" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_04.png" /></p>
+<p>Encaixe o HC-SR04 por trás do suporte (os dois "olhos" passam pelos furos; o cristal passa pela janela do meio) e prenda o suporte na aba da frente da placa base com 2 parafusos M3 x 8. Se o sensor ficar frouxo nos furos, um ponto de cola quente segura.</p>
+<h3 id="montagem-passo-5--ponte-h-bateria-e-giroscópio">Passo 5 — Ponte H, bateria e giroscópio</h3>
+<p><img loading="lazy" alt="Passo 5" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_05.png" /></p>
+<ol>
+<li><strong>L298N:</strong> 4 parafusos M3 x 12 com 2 porcas em cada como espaçador (a cabeça do parafuso do bloco de sensores fica embaixo dela). Furos a 37 mm: CONFERIR no seu módulo; se não baterem, fure a placa de novo ou use fita dupla-face.</li>
+<li><strong>Bateria:</strong> suporte 2x 18650 atrás, preso com 2 abraçadeiras pelos rasgos. Os fios saem pelo rasgo lateral e sobem até a chave.</li>
+<li><strong>MPU6050:</strong> no meio, entre a bateria e a L298N, com fita dupla-face de espuma (ela também amortece a vibração dos motores). A seta Y da plaquinha aponta para a frente do robô.</li>
+</ol>
+<h3 id="montagem-passo-6--colunas">Passo 6 — Colunas</h3>
+<p><img loading="lazy" alt="Passo 6" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_06.png" /></p>
+<p>4 colunas de 32 mm, presas por baixo da placa base com parafuso M3 x 8.</p>
+<h3 id="montagem-passo-7--tampo">Passo 7 — Tampo</h3>
+<p><img loading="lazy" alt="Passo 7" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_07.png" /></p>
+<ol>
+<li>Arduino Uno nos 4 ressaltos, com parafusos M3 x 8 (o USB fica virado para trás, fácil de alcançar).</li>
+<li>Mini protoboard na frente (fita adesiva do fundo dela): vira o barramento de 5 V e GND.</li>
+<li>Botão INICIAR no furo de 16 mm (esquerda) e chave liga/desliga no furo retangular (direita). Os dois ficam visíveis de cima, como a regra pede.</li>
+<li>Buzzer colado na frente.</li>
+<li>Tampo nas colunas com 4 parafusos M3 x 8. Os fios passam pelos rasgos.</li>
+</ol>
+<h3 id="montagem-passo-8--alça">Passo 8 — Alça</h3>
+<p><img loading="lazy" alt="Passo 8" src="arquivos/01-robo1-garantia-arduino/imagens/montagem/robo1_passo_08.png" /></p>
+<p>A alça é obrigatória pela regra (o juiz pega o robô por ela). Prenda com 2 parafusos M3 x 8 vindos de baixo do tampo. Ela passa por cima do Uno e também protege a placa.</p>
+<p><img loading="lazy" alt="Robô montado, vista explodida" src="arquivos/01-robo1-garantia-arduino/imagens/robo1_explodida.png" /></p>
+<h3 id="montagem-fiação">Fiação</h3>
+<p>Siga o <a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg">esquema de ligações</a> e a <a href="robo1.html#pinos">tabela de pinos</a>. Ordem que evita queimar coisa:</p>
+<ol>
+<li><strong>Tudo sem bateria.</strong></li>
+<li>Motores na L298N: os 2 esquerdos juntos em OUT1/OUT2, os 2 direitos em OUT3/OUT4.</li>
+<li>Bateria -&gt; chave -&gt; borne 12V da L298N e -&gt; VIN do Uno. GND da bateria no GND da L298N e no GND do Uno. <strong>Jumpers ENA, ENB e 5V da L298N no lugar.</strong></li>
+<li>Pinos IN da L298N no Uno (D5, D6, D3, D11).</li>
+<li>5 V e GND do Uno nas trilhas da mini protoboard; dali para todos os sensores.</li>
+<li>Sinais dos sensores um por um, conferindo com a tabela.</li>
+</ol>
+<h3 id="montagem-primeira-vez-que-liga-checklist">Primeira vez que liga (checklist)</h3>
+<ul>
+<li>☐ Bateria carregada: meça, <strong>7,4 a 8,4 V</strong> entre + e − do suporte.</li>
+<li>☐ Com a chave desligada, meça continuidade entre + e − da bateria: <strong>não pode apitar</strong> (curto).</li>
+<li>☐ Robô <strong>em cima de um apoio, rodas no ar</strong>.</li>
+<li>☐ Liga a chave: o LED do Uno acende, a L298N acende o LED vermelho, nada esquenta em 30 s.</li>
+<li>☐ Meça 5 V na protoboard (entre 4,8 e 5,2 V).</li>
+<li>☐ Grave o teste de motores (roteiro em <a href="robo1.html#codigo">codigo/LEIA-ME.md</a>): cada lado para frente e para trás. Se um lado girar ao contrário, troque os fios daquele lado na L298N (não no código).</li>
+<li>☐ Só depois disso: robô no chão.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/MONTAGEM.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/MONTAGEM.md</a></p></section><section id="estrategia" class="md"><div class="olho">Estratégia</div><h2>Estratégia do Robô 1 — como pontuar e em que ordem desenvolver</h2><p>Tudo aqui vem do Manual de Regras da OBR 2026 (v1.1, julho/2026) e do Manual de Construção da Arena (v1.2). Pontuação e medidas estão resumidas em <a href="regras.html#resumo">../00-regras/RESUMO_REGRAS_2026.md</a>.</p>
+<h3 id="estrategia-onde-estão-os-pontos">Onde estão os pontos</h3>
+<p>A conta final é <code>(pontos do trajeto + chegada) x multiplicadores do resgate</code>. Para quem está começando, o trajeto é tudo:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Pontos</th>
+<th>Dificuldade para este robô</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada ladrilho até o checkpoint, na 1ª tentativa</td>
+<td>5</td>
+<td>baixa: é seguir linha</td>
+</tr>
+<tr>
+<td>Chegada (parar 5 s na faixa vermelha)</td>
+<td>até 60 (−5 por falha)</td>
+<td>baixa, e vale mais que tudo</td>
+</tr>
+<tr>
+<td>Interseção / beco com verde</td>
+<td>10 cada</td>
+<td>média</td>
+</tr>
+<tr>
+<td>Gap, lombada, rampa</td>
+<td>10 por ladrilho</td>
+<td>baixa a média</td>
+</tr>
+<tr>
+<td>Obstáculo, gangorra</td>
+<td>20 cada</td>
+<td>média</td>
+</tr>
+<tr>
+<td>Resgatar vítima (Nível 2)</td>
+<td>x1,3 cada</td>
+<td>alta: fica para a fase 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Um robô que só segue linha, obedece o verde e para na chegada já faz uma pontuação respeitável. <strong>Cada falha de progresso custa 5 da chegada e reduz os pontos por ladrilho</strong> (5 → 3 → 1 → 0 conforme a tentativa). Não chutar é melhor que arriscar.</p>
+<h3 id="estrategia-ordem-de-desenvolvimento">Ordem de desenvolvimento</h3>
+<p>Cada fase tem um critério para dar como pronta. Só passe para a próxima quando a atual cumprir o critério <strong>com a bateria meio descarregada</strong> (é assim que a rodada termina).</p>
+<h4 id="estrategia-fase-0--um-teste-por-peça-1-a-2-aulas">Fase 0 — um teste por peça (1 a 2 aulas)</h4>
+<p>Motores (cada lado, frente e ré), cada TCRT5000 (valor no branco e no preto), cada TCS34725 (cor no branco, preto, verde, vermelho e prata), MPU6050 (ângulo parado e inclinado), HC-SR04 (distância de uma parede), botão e buzzer. O roteiro está em <a href="robo1.html#codigo">codigo/LEIA-ME.md</a>.
+<strong>Pronto quando:</strong> cada peça responde como esperado e o resultado está anotado (valores reais, não os da internet).</p>
+<h4 id="estrategia-fase-1--seguir-linha">Fase 1 — seguir linha</h4>
+<ul>
+<li><strong>Calibração:</strong> passe a barra sobre o branco e o preto e guarde mínimo e máximo de cada sensor. Normalize cada leitura para 0 a 1000.</li>
+<li><strong>Posição:</strong> média ponderada dos 4 sensores (pesos 0, 1000, 2000, 3000). Centro = 1500.</li>
+<li><strong>Controle:</strong> comece só com P (sem D, sem I), velocidade baixa. Suba o P até o robô oscilar e volte ~40 %. Depois o D para amortecer. <strong>I quase nunca ajuda em seguidor de linha</strong> (acumula nas curvas e joga o robô para fora).</li>
+<li><strong>Curva de 90°:</strong> o sensor da ponta vê a linha e o do meio perde: pare, gire para aquele lado pelo giroscópio até o sensor do meio achar a linha.</li>
+<li><strong>Linha perdida:</strong> guarde de qual lado ela sumiu. Sumiu pela ponta = curva (gire para lá). Sumiu pelo meio = gap (siga reto).
+<strong>Pronto quando:</strong> dá 3 voltas seguidas sem sair numa pista com reta, curva aberta, curva de 90° e zigue-zague.</li>
+</ul>
+<h4 id="estrategia-fase-2--gap-e-lombada">Fase 2 — gap e lombada</h4>
+<ul>
+<li>Gap: a linha some com os sensores do meio por último. Siga reto por até ~18 cm (no Nível 2 o gap tem até 15 cm e sempre fica em trecho reto, com 5 cm de linha reta antes). Achou a linha: volta ao controle normal.</li>
+<li>Lombada (até 1 cm, branca): a 4x4 e o chanfro do bloco de sensores passam. Só não acelere em cima dela.
+<strong>Pronto quando:</strong> passa gap de 15 cm e 3 lombadas seguidas sem perder a linha.</li>
+</ul>
+<h4 id="estrategia-fase-3--verde-interseção-e-beco-sem-saída">Fase 3 — verde (interseção e beco sem saída)</h4>
+<p>A marcação verde tem 25 x 25 mm e fica <strong>antes</strong> do cruzamento, do lado de dentro da curva. Verde depois do cruzamento é para quem vem do outro lado e deve ser ignorado.
+1. Enquanto segue linha, os 2 TCS34725 leem cor o tempo todo e guardam "vi verde à esquerda" e "vi verde à direita" nos últimos ~60 mm andados.
+2. Quando os 4 IR veem preto ao mesmo tempo (cruzamento), ande mais ~40 mm reto: os sensores de cor, que ficam 39 mm atrás, passam por cima da região da marcação.
+3. Decida: verde só à esquerda = vira 90° à esquerda; só à direita = 90° à direita; nos dois = meia-volta (beco sem saída, 180°); nenhum = segue reto.
+4. Limpe a memória de verde depois de decidir.
+- <strong>Verde com o TCS34725:</strong> use a proporção entre os canais (verde / soma), não o valor bruto, que muda com a altura e a luz. Calibre branco, preto e verde no dia.
+<strong>Pronto quando:</strong> acerta 10 de 10 cruzamentos de cada tipo (sem verde, esquerda, direita, beco).</p>
+<h4 id="estrategia-fase-4--chegada-60-pontos">Fase 4 — chegada (60 pontos)</h4>
+<p>A faixa vermelha tem 25 mm e atravessa o ladrilho de chegada. Os 2 sensores de cor veem vermelho: pare imediatamente e <strong>fique parado 5 s</strong>. Se passar da faixa, é falha de progresso. Ande devagar quando os sensores de cor virem algo diferente de branco e preto.
+<strong>Pronto quando:</strong> para em cima da faixa em 10 de 10 tentativas, vindo em velocidade normal.</p>
+<h4 id="estrategia-fase-5--obstáculo-20">Fase 5 — obstáculo (20)</h4>
+<p>A base do obstáculo vai de 3 x 5 cm a 10 x 12 cm, e a altura de 15 a 25 cm (manual da arena, p. 15 e 16). Pode ser transparente: por isso ultrassom, e não laser. Fica preso no ladrilho, num trecho reto com 10 cm de linha antes e depois; se o robô tirar ele do lugar, é falha de progresso.
+1. HC-SR04 mede menos de ~10 cm: pare.
+2. Contorno em "U" pelo giroscópio: gire 90° para um lado, ande o bastante para passar a largura do maior obstáculo (~15 cm), gire 90° de volta, ande até passar o comprimento, gire 90°, volte até achar a linha, gire para seguir.
+3. <strong>Volte na mesma linha, logo depois do obstáculo.</strong> Se pegar outra linha, é falha de progresso.
+<strong>Pronto quando:</strong> contorna o obstáculo grande (10 x 12 cm) e o pequeno (3 x 5 cm) sem encostar, 5 de 5.</p>
+<h4 id="estrategia-fase-6--rampa-e-gangorra">Fase 6 — rampa e gangorra</h4>
+<ul>
+<li>MPU6050: inclinação para cima &gt; ~10° = rampa subindo: aumente a velocidade base. Para baixo = desça devagar (o robô tende a disparar).</li>
+<li>Gangorra (inclinação de ~20° que vira no meio): ao sentir a inclinação mudar de sinal, pare 1 s para ela baixar, depois continue.</li>
+<li>A regra não deixa subir ou descer a rampa sem seguir linha: continue o controle de linha o tempo todo.
+<strong>Pronto quando:</strong> sobe e desce uma rampa de 25° e passa a gangorra sem sair da linha.</li>
+</ul>
+<h4 id="estrategia-fase-7--sala-de-resgate-entrar-e-sair">Fase 7 — sala de resgate: entrar e sair</h4>
+<p>A entrada tem uma fita prata de 25 mm (brilha mais que o branco, nos IR e no sensor de cor); a saída, uma fita preta de 25 mm. A sala tem 90 x 90 ou 120 x 90 cm com paredes de 10 cm.
+- Com só um ultrassom na frente, a saída mais simples é contornar a sala: ande até a parede ficar a ~8 cm, gire 90°, repita, sempre olhando o chão. Quando os IR cruzarem uma faixa preta larga, é a saída: siga a linha dali.
+- <strong>Plano B garantido pela regra:</strong> depois da 3ª tentativa num checkpoint, a equipe pode avançar para o próximo. Se a sala não sair, desista dela e garanta o trajeto final e a chegada.</p>
+<h4 id="estrategia-fase-8-opcional--garra-para-o-nível-2">Fase 8 (opcional) — garra para o Nível 2</h4>
+<p>A área de resgate do Nível 2 tem <strong>parede de 6 cm</strong>: a vítima precisa ser levantada. O caminho mais curto é adaptar a garra do Robô 2 (braço em U + pinça, 2 servos) na frente do tampo, nos pinos D9 e D10 já reservados, com um step-down de 5 V só para os servos (o 5 V do Uno não aguenta servo). As contas de geometria da garra estão no gerador do Robô 2 (<code>resolver_pivo</code>).</p>
+<h3 id="estrategia-no-dia-da-competição">No dia da competição</h3>
+<ul>
+<li><strong>Calibração:</strong> a equipe tem <strong>no máximo 2 minutos</strong>, e só pode colocar o robô na arena para ler sensores; não pode rodar o percurso. Deixe uma rotina de calibração pronta: segurar o botão ao ligar = modo calibrar (passa o robô sobre branco, preto, verde, vermelho, prata; bipa a cada cor).</li>
+<li><strong>Falha de progresso:</strong> avise o juiz antes da rodada qual é o procedimento, e só ele pode ser usado. Sugestão: "desligo a chave, ligo, aperto o botão". O programa tem que recomeçar do zero sozinho.</li>
+<li><strong>Desafio surpresa (x1,5, só na fase estadual):</strong> 30 minutos para mudar o programa e cumprir uma tarefa pequena (piscar, apitar, parar em algo). Código organizado em funções (andar, girar, ler cor, apitar) é o que deixa fazer isso em 30 minutos.</li>
+<li><strong>Leve:</strong> bateria carregada extra, cabo USB, abraçadeiras, fita dupla-face, parafusos, um TCRT5000 e um TCS34725 de reserva.</li>
+</ul>
+<h3 id="estrategia-se-outra-equipe-também-for-montar-este-modelo">Se outra equipe também for montar este modelo</h3>
+<p>O manual diz que robôs com 50 % ou mais de semelhança, ou códigos parecidos, podem ser desclassificados (p. 8 e p. 56). Então cada equipe <strong>escreve o próprio código</strong> e muda a mecânica. O que dá para mudar sem estragar o projeto (tudo no bloco PARÂMETROS de <code>3d/gerar_robo1.py</code>):</p>
+<ul>
+<li>entre-eixos (<code>ENTRE_EIXOS</code>), largura das placas e altura das colunas;</li>
+<li>posição e passo dos sensores de linha (<code>Y_IR</code>, <code>PASSO_IR</code>), distância até os sensores de cor (<code>Y_COR</code>);</li>
+<li>posição da alça, do botão e da chave; formato do tampo;</li>
+<li>tração 2x4 com patim, no lugar da 4x4 (menos motores, outra estratégia de rampa);</li>
+<li>trocar o contorno do obstáculo por outro caminho (outro lado, outra sequência).</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/ESTRATEGIA.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/ESTRATEGIA.md</a></p></section><section id="materiais" class="md"><div class="olho">Materiais</div><h2>Lista de materiais do Robô 1 - Garantia</h2><p>Gerada a partir de <code>especificacao.py</code>. Preço é estimativa de set/2026 para planejar: confira no dia da compra. "Origem" diz de onde a peça vem.</p>
+<h3 id="materiais-controle">Controle</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Uno R3</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>com cabo USB</td>
+</tr>
+<tr>
+<td>Mini protoboard 170 furos</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>barramento de 5 V e GND no tampo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-tração">Tração</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor TT amarelo 1:48 (3-6 V)</td>
+<td>4</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>200 rpm a 6 V, 0,8 kgf.cm travado (Adafruit 3777)</td>
+</tr>
+<tr>
+<td>Roda 65 mm para motor TT</td>
+<td>4</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>se a da escola for 68 mm, mude R_RODA no gerador 3D</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>jumpers ENA/ENB e 5V no lugar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-sensores">Sensores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo TCRT5000 com saída AO (4 pinos)</td>
+<td>4</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>o de 3 pinos (só DO) não serve para PID</td>
+</tr>
+<tr>
+<td>Sensor de cor TCS34725</td>
+<td>2</td>
+<td>kit do governo / escola</td>
+<td>R$ 30,00</td>
+<td>se a escola tiver só 1, comprar outro (~R$ 30)</td>
+</tr>
+<tr>
+<td>Acelerômetro/giroscópio MPU6050 (GY-521)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>rampa, gangorra e giros de 90°</td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>enxerga obstáculo transparente (laser não)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-energia">Energia</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bateria 18650 Li-ion</td>
+<td>2</td>
+<td>lista de compras da escola</td>
+<td>-</td>
+<td>de marca; as de '9900 mAh' do anúncio são falsas</td>
+</tr>
+<tr>
+<td>Suporte 2x 18650 (2S)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>lado a lado (77 x 41 mm): CONFERIR</td>
+</tr>
+<tr>
+<td>Carregador de 18650 (2 canais)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 35,00</td>
+<td>se a escola ainda não tiver</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-interface">Interface</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botão de pulso de painel 16 mm</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 6,00</td>
+<td>o botão INICIAR, bem visível (regra)</td>
+</tr>
+<tr>
+<td>Chave liga/desliga gangorra KCD11</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 2,00</td>
+<td>furo 13 x 8,5 mm</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V (12 mm)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>ativo: apita com digitalWrite</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-fiação">Fiação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumpers macho-fêmea e fêmea-fêmea 20 cm</td>
+<td>30</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-fixação">Fixação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parafuso M3 x 8 mm</td>
+<td>20</td>
+<td>comprar</td>
+<td>R$ 0,30</td>
+<td>kit de 100 sai ~R$ 15</td>
+</tr>
+<tr>
+<td>Parafuso M3 x 12 mm (bloco de sensores e L298N)</td>
+<td>7</td>
+<td>comprar</td>
+<td>R$ 0,35</td>
+<td></td>
+</tr>
+<tr>
+<td>Porca M3 (espaçador da L298N: 2 por furo)</td>
+<td>8</td>
+<td>comprar</td>
+<td>R$ 0,15</td>
+<td></td>
+</tr>
+<tr>
+<td>Abraçadeira de nylon 2,5 mm</td>
+<td>10</td>
+<td>lista de compras da escola</td>
+<td>-</td>
+<td>8 nos motores, 2 na bateria</td>
+</tr>
+<tr>
+<td>Fita dupla-face de espuma</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>MPU6050 e protoboard</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-impressão">Impressão</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filamento PLA</td>
+<td>170 g</td>
+<td>kit do governo / escola</td>
+<td>R$ 100,00</td>
+<td>~170 g das peças (preço por kg)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-opcional-fase-8-garra">Opcional (fase 8, garra)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo SG90 (ou MG90S no braço)</td>
+<td>2</td>
+<td>opcional</td>
+<td>R$ 15,00</td>
+<td>garra do Nível 2</td>
+</tr>
+<tr>
+<td>Step-down 5 V (LM2596 ou similar)</td>
+<td>1</td>
+<td>lista de compras da escola</td>
+<td>-</td>
+<td>alimenta só os servos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-quanto-sai">Quanto sai</h3>
+<ul>
+<li><strong>Para comprar agora:</strong> R$ 52,65 (itens marcados "comprar"; o que vier da escola ou do kit não entra na conta).</li>
+<li><strong>Opcional:</strong> R$ 30,00.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/LISTA_DE_MATERIAIS.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/LISTA_DE_MATERIAIS.md</a></p></section><section id="eletrica"><div class="olho">Elétrica</div><h2>Diagramas elétricos</h2><p class="nota">Gerados de <code>especificacao.py</code>. Clique para abrir em tamanho grande. A tabela de pinos está na <a href="#pinos">próxima seção</a>.</p><div class="pilha"><figure class="cartao fig"><a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg" alt="Esquema de ligações: cada pino da placa até o componente"></a><figcaption>Esquema de ligações: cada pino da placa até o componente · <a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/01-robo1-garantia-arduino/eletrica/alimentacao.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/01-robo1-garantia-arduino/eletrica/alimentacao.svg" alt="Alimentação: da bateria até cada placa"></a><figcaption>Alimentação: da bateria até cada placa · <a href="arquivos/01-robo1-garantia-arduino/eletrica/alimentacao.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure></div></section><section id="pinos" class="md"><div class="olho">Pinos</div><h2>Pinos do Robô 1 - Garantia</h2><p>Placa: <strong>Arduino Uno R3</strong>. Arquivo gerado a partir de <code>especificacao.py</code> (mude lá e rode <code>05-comum/gerar_documentos.py</code>).</p>
+<p>Desenho: <a href="arquivos/01-robo1-garantia-arduino/eletrica/esquema_ligacoes.svg">esquema_ligacoes.svg</a> · alimentação: <a href="arquivos/01-robo1-garantia-arduino/eletrica/alimentacao.svg">alimentacao.svg</a></p>
+<h3 id="pinos-por-pino-da-placa">Por pino da placa</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pino da placa</th>
+<th>Componente</th>
+<th>Pino do componente</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0</td>
+<td>4x TCRT5000 (saída AO)</td>
+<td>AO 1</td>
+<td>ponta esquerda</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>4x TCRT5000 (saída AO)</td>
+<td>AO 2</td>
+<td>meio esquerda</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>4x TCRT5000 (saída AO)</td>
+<td>AO 3</td>
+<td>meio direita</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>4x TCRT5000 (saída AO)</td>
+<td>AO 4</td>
+<td>ponta direita</td>
+</tr>
+<tr>
+<td>A4/SDA</td>
+<td>MPU6050 (GY-521)</td>
+<td>SDA</td>
+<td>I2C 0x68</td>
+</tr>
+<tr>
+<td>A5/SCL</td>
+<td>MPU6050 (GY-521)</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>SCL</td>
+<td>TCS34725 esquerdo</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>SDA</td>
+<td>TCS34725 esquerdo</td>
+<td>SDA</td>
+<td>I2C do Uno, 0x29</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>Ultrassom HC-SR04</td>
+<td>TRIG</td>
+<td></td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Ultrassom HC-SR04</td>
+<td>ECHO</td>
+<td></td>
+</tr>
+<tr>
+<td>D11~</td>
+<td>Ponte H L298N</td>
+<td>IN4</td>
+<td>motor dir. ré</td>
+</tr>
+<tr>
+<td>D10~</td>
+<td>Garra (fase 8, opcional)</td>
+<td>servo pinça</td>
+<td></td>
+</tr>
+<tr>
+<td>D9~</td>
+<td>Garra (fase 8, opcional)</td>
+<td>servo braço</td>
+<td>Servo.h (Timer1)</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>TCS34725 direito</td>
+<td>SCL</td>
+<td>(mesmo endereço 0x29)</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>TCS34725 direito</td>
+<td>SDA</td>
+<td>I2C por software</td>
+</tr>
+<tr>
+<td>D6~</td>
+<td>Ponte H L298N</td>
+<td>IN2</td>
+<td>motor esq. ré</td>
+</tr>
+<tr>
+<td>D5~</td>
+<td>Ponte H L298N</td>
+<td>IN1</td>
+<td>motor esq. frente</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Buzzer ativo 5 V</td>
+<td>+</td>
+<td>digitalWrite (sem tone)</td>
+</tr>
+<tr>
+<td>D3~</td>
+<td>Ponte H L298N</td>
+<td>IN3</td>
+<td>motor dir. frente</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 1</td>
+<td>INPUT_PULLUP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pinos livres: D1/TX, D0/RX.</p>
+<h3 id="pinos-alimentação-de-cada-componente">Alimentação de cada componente</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Pino</th>
+<th>Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ponte H L298N</td>
+<td>ENA / ENB</td>
+<td>jumpers no lugar</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>12V</td>
+<td>BAT (bateria 2S depois da chave)</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>5V</td>
+<td>não ligar (jumper 5V no lugar)</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>OUT1 / OUT2</td>
+<td>2 motores esquerdos</td>
+</tr>
+<tr>
+<td>Ponte H L298N</td>
+<td>OUT3 / OUT4</td>
+<td>2 motores direitos</td>
+</tr>
+<tr>
+<td>4x TCRT5000 (saída AO)</td>
+<td>VCC (x4)</td>
+<td>5V (5 V do Uno (mini protoboard))</td>
+</tr>
+<tr>
+<td>4x TCRT5000 (saída AO)</td>
+<td>GND (x4)</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>VCC</td>
+<td>5V (5 V do Uno (mini protoboard))</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>TCS34725 esquerdo</td>
+<td>VIN</td>
+<td>5V (5 V do Uno (mini protoboard))</td>
+</tr>
+<tr>
+<td>TCS34725 esquerdo</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>TCS34725 esquerdo</td>
+<td>LED</td>
+<td>solto = LED aceso</td>
+</tr>
+<tr>
+<td>TCS34725 direito</td>
+<td>VIN</td>
+<td>5V (5 V do Uno (mini protoboard))</td>
+</tr>
+<tr>
+<td>TCS34725 direito</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>TCS34725 direito</td>
+<td>LED</td>
+<td>solto = LED aceso</td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>VCC</td>
+<td>5V (5 V do Uno (mini protoboard))</td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 2</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V</td>
+<td>-</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+<tr>
+<td>Garra (fase 8, opcional)</td>
+<td>V+ dos servos</td>
+<td>5V servos (step-down 5 V só dos servos)</td>
+</tr>
+<tr>
+<td>Garra (fase 8, opcional)</td>
+<td>GND</td>
+<td>GND (terra comum de tudo)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pinos-cuidados">Cuidados</h3>
+<ul>
+<li>L298N com os jumpers ENA e ENB NO LUGAR: a velocidade vem do PWM nos pinos IN (economiza 2 pinos do Uno).</li>
+<li>D5/D6 (Timer0) e D3/D11 (Timer2) têm PWM de 976 e 490 Hz: no código, ajuste o Timer2 para 976 Hz (os dois lados iguais).</li>
+<li>Não use tone(): ele usa o Timer2 e bagunça o PWM do motor direito. O buzzer é ativo, liga com digitalWrite.</li>
+<li>A biblioteca Servo usa o Timer1: D9 e D10 perdem o PWM, por isso os motores não estão neles.</li>
+<li>Os 2 TCS34725 têm o mesmo endereço (0x29): um no I2C do Uno, outro em I2C por software (D7/D8).</li>
+<li>TCRT5000: use a saída AO (analógica). A DO depende do trimpot e muda com a luz do ginásio.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/eletrica/PINOS.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/eletrica/PINOS.md</a></p></section><section id="calculos" class="md"><div class="olho">Cálculos</div><h2>Memória de cálculo do Robô 1 - Garantia</h2><p>Contas que decidem o projeto, com fórmula, números e fonte. Refaça com as medidas do robô montado (massa na balança, tensão da bateria no multímetro). Gerado por <code>05-comum/gerar_documentos.py</code>.</p>
+<h3 id="calculos-1-dados-de-entrada">1. Dados de entrada</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Valor</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Massa do robô</td>
+<td>607 g</td>
+<td>estimada pelo CAD (impressas pelo volume, compradas pelo catálogo)</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>TT 1:48: 200 rpm e 0,8 kgf.cm travado a 6 V</td>
+<td>Adafruit 3777 / DAGU: 200 rpm e 0,8 kgf.cm a 6 V; 1,0 a 1,5 A travado</td>
+</tr>
+<tr>
+<td>Motores</td>
+<td>4</td>
+<td>projeto</td>
+</tr>
+<tr>
+<td>Roda</td>
+<td>Ø 65 mm</td>
+<td>anúncio / kit</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>L298N</td>
+<td>ST L298: queda total típica ~1,8 V a 1 A (VCEsat alto + baixo)</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>2x 18650 (2S): 8,4 V cheia, 7,4 V nominal, 6,0 V vazia</td>
+<td>química Li-ion/LiPo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="calculos-2-tensão-que-chega-no-motor">2. Tensão que chega no motor</h3>
+<p>A L298N é bipolar: come uma tensão quase fixa (~1,8 V), não uma fração.</p>
+<ul>
+<li>Bateria nominal: 7,4 − 1,8 = <strong>5,6 V</strong> no motor (PWM 100 %).</li>
+<li>Bateria no fim: 6,0 − 1,8 = <strong>4,2 V</strong>.</li>
+<li>O motor é de 6 V: a queda da ponte deixa ele abaixo do nominal, então aqui o PWM pode ir a 100 %.</li>
+<li>Compensação de bateria certa para este driver: <code>duty = duty_ref × (V_ref − V_queda) / (V_bat − V_queda)</code> (a forma <code>V_ref / V_bat</code> erra justamente quando a bateria cai).</li>
+</ul>
+<h3 id="calculos-3-subir-a-rampa-de-25-a-regra-dá-1-conta-com-26">3. Subir a rampa de 25° (a regra dá ±1°: conta com 26°)</h3>
+<pre><code>F = m·g·(sen θ + Crr·cos θ) = 0,607 × 9,81 × (sen 26° + 0,03 × cos 26°) = 2,77 N
+torque por motor = F × r / n = 2,77 × 32,5 mm / 4 = 22,5 mN.m (0,23 kgf.cm)
+torque travado a 5,6 V = 0,8 × 5,6/6 = 0,75 kgf.cm
+uso = 31 % do torque travado
+velocidade na rampa ≈ 129 rpm × π × 65 mm = 0,44 m/s
+corrente por motor na rampa ≈ 0,45 A
+aderência disponível (μ ≈ 0,8, as 4 rodas tracionando) = 4,28 N  contra 2,77 N pedidos
+</code></pre>
+<p><strong>Resultado:</strong> sobe com folga (31 % do torque travado; bom é ficar abaixo de ~50 %). A aderência sobra (1,5 vezes a força pedida).</p>
+<p>Crr = 0,03 é a resistência ao rolamento de borracha em MDF (estimativa); μ = 0,8 é borracha em MDF limpo (estimativa: meça inclinando o ladrilho até o robô escorregar, μ = tan do ângulo).</p>
+<h3 id="calculos-4-velocidade-no-plano">4. Velocidade no plano</h3>
+<ul>
+<li>Máxima teórica (sem carga, PWM no teto): 187 rpm × π × 65 mm = <strong>0,64 m/s</strong>.</li>
+<li>Seguindo linha, o normal é 30 a 60 % disso. O percurso tem uns 3 a 5 m de linha: com 0,25 m/s são 12 a 20 s andando, e o resto dos 5 minutos vai em verde, obstáculo, rampa e resgate.</li>
+</ul>
+<h3 id="calculos-5-correntes-e-reguladores">5. Correntes e reguladores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Carga no 5 V</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Uno</td>
+<td>50</td>
+</tr>
+<tr>
+<td>4x TCRT5000 (LED IR + comparador)</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2x TCS34725 (com LED)</td>
+<td>40</td>
+</tr>
+<tr>
+<td>HC-SR04</td>
+<td>15</td>
+</tr>
+<tr>
+<td>MPU6050</td>
+<td>4</td>
+</tr>
+<tr>
+<td>buzzer (quando apita)</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Total contínuo</strong></td>
+<td><strong>219</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>regulador do Uno (NCP1117, linear): dissipa (V_bat − 5) × I = (8,4 − 5) × 0,219 = <strong>0,74 W</strong> com a bateria cheia. Esquenta (fica quente ao toque), mas está dentro do que o Uno aguenta. Não ligue servo nesse 5 V: o pico de ~0,7 A de um SG90 derruba o Uno.</p>
+</li>
+<li>
+<p>Motores: ~0,17 A cada andando reto no plano (resistência ao rolamento), ~0,45 A cada na rampa, 1,12 A travado. Arrancada e curva no lugar puxam mais que o plano, por isso a autonomia abaixo usa a corrente da rampa (conta pessimista).</p>
+</li>
+<li>Por canal do driver (2 motor(es)): travado = 2,24 A contra 2,0 A contínuos. Travar é exceção (empurrando parede); o código deve cortar o motor se a roda parar por mais de 1 s.</li>
+</ul>
+<h3 id="calculos-6-quanto-a-bateria-dura">6. Quanto a bateria dura</h3>
+<pre><code>corrente média ≈ 2,01 A (motores com a corrente da rampa + eletrônica)
+autonomia ≈ 2.000 mAh × 0,8 / 2.012 mA = 48 minutos
+</code></pre>
+<p>Uma rodada da OBR tem 5 minutos: dá ~10 rodadas contínuas por carga. Leve bateria carregada para cada rodada e meça a tensão antes (não largue com a bateria perto do vazio).</p>
+<p><strong>Atenção às 18650 da lista:</strong> o anúncio fala em "9900 mAh". Não existe 18650 com isso: as boas têm 2000 a 3500 mAh. Célula com rótulo falso costuma ter 800 a 1200 mAh e aguenta pouca corrente. A conta acima usou 2000 mAh; com as falsas, divida o tempo por 2.</p>
+<h3 id="calculos-8-divisores-de-tensão-placas-de-33-v">8. Divisores de tensão (placas de 3,3 V)</h3>
+<ul>
+<li>O Uno trabalha em 5 V: nenhum divisor é necessário.</li>
+</ul>
+<h3 id="calculos-9-tamanho-contra-a-arena">9. Tamanho contra a arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Robô</th>
+<th>Limite</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largura</td>
+<td>166 mm</td>
+<td>passagem ~230 mm livres (meta 190)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Altura</td>
+<td>134 mm</td>
+<td>passagem ~240 mm livres, ponte 250 mm (meta 200)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Comprimento</td>
+<td>192 mm</td>
+<td>sem limite, mas cabe no ladrilho de 300 mm</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Raio de giro</td>
+<td>123 mm (Roda dianteiro esquerdo)</td>
+<td>linha a 115 mm da parede (100 na Nacional)</td>
+<td>girar parado perto de parede raspa</td>
+</tr>
+</tbody>
+</table></div>
+<p>O raio de giro é a maior distância de uma peça até o centro do giro no lugar. Se ele passa de 115 mm, fazer curva de 90° girando parado perto de uma parede pode raspar. Saída no código: girar andando (uma roda mais rápida que a outra) quando o ultrassom lateral indicar parede perto.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/CALCULOS.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/CALCULOS.md</a></p></section><section id="codigo" class="md"><div class="olho">Código</div><h2>Código do Robô 1 — roteiro (o programa é da equipe)</h2><p>Esta pasta ainda não tem código, de propósito. O manual da OBR diz que o robô e a programação devem ser <strong>fruto do trabalho dos estudantes da equipe</strong> (p. 8 e p. 56), que códigos parecidos entre equipes podem ser desclassificados, e que professor ou tutor não pode programar. Aqui está o caminho; o código é de vocês.</p>
+<h3 id="codigo-preparar-a-arduino-ide">Preparar a Arduino IDE</h3>
+<ol>
+<li>Placa: <strong>Arduino Uno</strong>. Porta: a COM que aparece ao plugar o cabo.</li>
+<li>Bibliotecas (Ferramentas &gt; Gerenciar bibliotecas, ou copie de <code>../../06-codigo-2026/bibliotecas/</code>, que já tem as usadas em 2026):
+   - <code>Adafruit TCS34725</code> (sensor de cor no I2C do Uno);
+   - <code>Adafruit_TCS34725_Soft_i2c</code> (o segundo sensor de cor, no I2C por software em D7/D8; está na pasta de bibliotecas de 2026);
+   - uma biblioteca de MPU6050 (ex.: <code>MPU6050_light</code>);
+   - <code>Servo</code> (já vem na IDE), só na fase 8.</li>
+</ol>
+<h3 id="codigo-um-programa-de-teste-por-peça-fase-0">Um programa de teste por peça (fase 0)</h3>
+<p>Faça cada um num sketch separado e anote os valores num caderno ou planilha:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>O que mostrar no Serial Monitor</th>
+<th>O que anotar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>teste_motores</code></td>
+<td>cada lado para frente e para trás, 2 s cada</td>
+<td>o menor PWM que faz o robô sair do lugar <strong>no chão</strong></td>
+</tr>
+<tr>
+<td><code>teste_ir</code></td>
+<td>as 4 leituras (0 a 1023)</td>
+<td>valor no branco, no preto e na fita prata</td>
+</tr>
+<tr>
+<td><code>teste_cor</code></td>
+<td>R, G, B, C dos 2 sensores</td>
+<td>as 4 cores do piso: branco, preto, verde, vermelho, prata</td>
+</tr>
+<tr>
+<td><code>teste_mpu</code></td>
+<td>ângulo de inclinação e ângulo de giro</td>
+<td>quantos graus o giro "anda" parado em 1 minuto</td>
+</tr>
+<tr>
+<td><code>teste_ultrassom</code></td>
+<td>distância em cm</td>
+<td>a menor distância que ele mede certo</td>
+</tr>
+<tr>
+<td><code>teste_botao_buzzer</code></td>
+<td>botão apertado ou não; bipa ao apertar</td>
+<td>nada</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="codigo-estrutura-sugerida-do-programa-de-competição">Estrutura sugerida do programa de competição</h3>
+<ul>
+<li><strong>Laço de tempo fixo</strong>, sem <code>delay()</code>: ler sensores, decidir, mandar para os motores, a cada 5 ms. Com tempo variável, o termo D do controle mente.</li>
+<li><strong>Máquina de estados</strong>, uma função por estado: <code>SEGUINDO</code>, <code>CRUZAMENTO</code>, <code>GIRANDO</code>, <code>GAP</code>, <code>OBSTACULO</code>, <code>RAMPA</code>, <code>SALA</code>, <code>CHEGADA</code>, <code>PARADO</code>. Cada estado diz quando passa para o outro.</li>
+<li><strong>Funções pequenas e com nome claro</strong> (<code>andar(esq, dir)</code>, <code>girarGraus(g)</code>, <code>lerCor(lado)</code>, <code>apitar(n)</code>). É isso que faz o desafio surpresa caber em 30 minutos.</li>
+<li><strong>Valores de calibração</strong> gravados na EEPROM (sobrevivem ao desligar), com uma assinatura para saber se a memória já foi gravada.</li>
+</ul>
+<h3 id="codigo-detalhes-deste-hardware">Detalhes deste hardware</h3>
+<ul>
+<li><strong>Motores pelos pinos IN da L298N</strong> (jumpers ENA/ENB no lugar): para frente, PWM no IN1 e IN2 em 0; para trás, o contrário.</li>
+<li><strong>Os dois lados com o mesmo PWM:</strong> D5/D6 usam o Timer0 (976 Hz) e D3/D11 o Timer2 (490 Hz). No <code>setup()</code>, ponha o Timer2 no mesmo modo do Timer0 com <code>TCCR2A |= _BV(WGM21) | _BV(WGM20);</code> (fast PWM, 976 Hz).</li>
+<li><strong>Não use <code>tone()</code></strong>: ele usa o Timer2 e mexe no PWM do motor direito. O buzzer é ativo: <code>digitalWrite</code>.</li>
+<li><strong>Servo</strong> (fase 8) usa o Timer1: D9 e D10 perdem o PWM, por isso os motores não estão neles.</li>
+<li><strong>Os dois TCS34725 têm o mesmo endereço (0x29):</strong> o esquerdo no I2C do Uno (A4/A5, junto com o MPU6050) e o direito no I2C por software (D7/D8).</li>
+<li><strong>Uno tem 2 KB de RAM:</strong> evite <code>String</code> e vetores grandes.</li>
+<li><strong>Wi-Fi e Bluetooth:</strong> o Uno não tem, então não há nada a desligar.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/codigo/LEIA-ME.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/codigo/LEIA-ME.md</a></p></section><section id="tresd" class="md"><div class="olho">Arquivos 3D</div><h2>3D do Robô 1</h2><div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pasta / arquivo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imprimir/</code></td>
+<td>as 6 peças em STL, já deitadas na posição de impressão</td>
+</tr>
+<tr>
+<td><code>montagem/robo1_montado.glb</code></td>
+<td>robô inteiro colorido (abre no Visualizador 3D do Windows e no site)</td>
+</tr>
+<tr>
+<td><code>montagem/robo1_montado.stl</code></td>
+<td>robô inteiro num STL só</td>
+</tr>
+<tr>
+<td><code>montagem/robo1_pecas.json</code></td>
+<td>lista das peças com passo da montagem (usada pelo site)</td>
+</tr>
+<tr>
+<td><code>conferencia.json</code></td>
+<td>tamanho, massa estimada, raio de giro, peças fechadas e interferências</td>
+</tr>
+<tr>
+<td><code>gerar_robo1.py</code></td>
+<td>o gerador: todas as cotas no bloco PARÂMETROS do topo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-como-imprimir">Como imprimir</h3>
+<p>PLA, bico 0,4 mm, camada 0,2 mm, <strong>4 paredes</strong>, 25 % de preenchimento (giroide), mesa a 60 °C. A impressora da escola tem mesa de 25 x 25 cm: a maior peça (placa base, 112 x 185 mm) cabe.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Tamanho na mesa (mm)</th>
+<th>Massa</th>
+<th>Orientação</th>
+<th>Suporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1-01 Placa base</td>
+<td>1</td>
+<td>112 x 185 x 23</td>
+<td>67 g</td>
+<td>de cabeça para baixo, berços para cima</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R1-02 Bloco de sensores</td>
+<td>1</td>
+<td>66 x 74 x 40</td>
+<td>30 g</td>
+<td>fundo (patim) na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R1-03 Tampo</td>
+<td>1</td>
+<td>112 x 160 x 7</td>
+<td>44 g</td>
+<td>face de baixo na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R1-04 Alça</td>
+<td>1</td>
+<td>106 x 52 x 12</td>
+<td>10 g</td>
+<td>deitada</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R1-05 Suporte do ultrassom</td>
+<td>1</td>
+<td>52 x 28 x 14</td>
+<td>5 g</td>
+<td>face da frente na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R1-06 Coluna</td>
+<td>4</td>
+<td>9 x 9 x 32</td>
+<td>2 g</td>
+<td>em pé</td>
+<td>não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total ~163 g de PLA. Massas estimadas pelo volume (4 paredes + 25 %); a balança dá a real.</p>
+<p><strong>Imprima primeiro a placa base e teste um motor no berço.</strong> O resto só depois que o encaixe estiver bom.</p>
+<h3 id="tresd-cotas-para-conferir-com-paquímetro">Cotas para CONFERIR com paquímetro</h3>
+<p>O projeto usa datasheet quando existe e marca "CONFERIR" o que é módulo genérico (varia entre lotes). Meça e, se for diferente, mude no topo do <code>gerar_robo1.py</code>:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Valor no projeto</th>
+<th>Onde muda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diâmetro da roda do kit</td>
+<td>65 mm (há kits com 68 mm)</td>
+<td><code>R_RODA</code></td>
+</tr>
+<tr>
+<td>Largura da caixa do motor TT</td>
+<td>18,8 mm</td>
+<td><code>MEIA_ESP_TT</code> (metade)</td>
+</tr>
+<tr>
+<td>Módulo TCRT5000</td>
+<td>14 x 32 mm, furo a 13 mm do sensor</td>
+<td><code>PASSO_IR</code> e furos em <code>bloco_sensores()</code></td>
+</tr>
+<tr>
+<td>Furos da L298N</td>
+<td>37 mm entre centros</td>
+<td>furos em <code>placa_base()</code></td>
+</tr>
+<tr>
+<td>Suporte 2x 18650</td>
+<td>77 x 41 mm, células lado a lado</td>
+<td>rasgos da bateria em <code>placa_base()</code></td>
+</tr>
+<tr>
+<td>Folga do berço do motor</td>
+<td>0,3 mm</td>
+<td><code>FOLGA</code> em <code>05-comum/cad/pecas_comuns.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-gerar-de-novo">Gerar de novo</h3>
+<pre><code>cd 01-robo1-garantia-arduino/3d
+python gerar_robo1.py            (tudo: STL, GLB, conferências e imagens)
+python gerar_robo1.py --rapido   (sem imagens)
+</code></pre>
+<p>Precisa de Python 3.11 com <code>manifold3d</code>, <code>trimesh</code>, <code>numpy</code> e <code>pyvista</code> (<code>pip install manifold3d trimesh numpy pyvista</code>). A cada execução o gerador confere se cada peça é um sólido fechado e de um corpo só, se cabe na mesa e se alguma peça atravessa outra (roda no eixo é de propósito e não conta). O resultado vai para <code>conferencia.json</code> e para a tela.</p>
+<h3 id="tresd-coordenadas">Coordenadas</h3>
+<p>X para a direita, Y para a frente, Z para cima, chão em Z = 0, origem no centro entre os eixos. A cadeia de alturas sai do raio da roda: eixo (32,5) → topo da caixa do motor → placa base (44,1 a 47,1) → colunas de 32 → tampo (79,1 a 82,1) → alça.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/01-robo1-garantia-arduino/3d/LEIA-ME.md" target="_blank" rel="noopener">01-robo1-garantia-arduino/3d/LEIA-ME.md</a></p></section><script type="module">
+import { iniciarRobo } from "./assets/visualizador3d.js";
+iniciarRobo(document.getElementById("v3d"), { glb: "arquivos/01-robo1-garantia-arduino/3d/montagem/robo1_montado.glb", pecas: "arquivos/01-robo1-garantia-arduino/3d/montagem/robo1_pecas.json" })
+  .catch((e) => { console.warn(e); document.getElementById("v3d").classList.add("sem3d"); });
+</script>
+</main>
+<footer>
+  <p>Todos os arquivos (STL, 3D montado, esquemas, listas e geradores) estão no repositório:
+  <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">github.com/murilo999-666/OBR-seguidor-de-linha</a>.</p>
+  <p class="pequeno">Página gerada por <code>05-comum/gerar_site.py</code> a partir dos Markdown do repositório.
+  Regras: Manual de Regras OBR 2026 v1.1 (julho/2026).</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

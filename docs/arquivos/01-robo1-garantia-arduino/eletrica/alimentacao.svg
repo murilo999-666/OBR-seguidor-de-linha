@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 510" width="1500" height="510">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<text x="40.0" y="40.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:22px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Robô 1 - Garantia: alimentação</text>
+<text x="40.0" y="70.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">Da bateria até cada componente. Tensões nominais; correntes típicas.</text>
+<path d="M290.0,160.0 H326.0 V151.0 H398.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="392.0" y="141.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">BAT</text>
+<path d="M650.0,143.0 H686.0 V160.0 H758.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="752.0" y="150.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">7,4 V</text>
+<path d="M650.0,151.0 H694.0 V286.0 H758.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="752.0" y="276.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">VIN</text>
+<path d="M650.0,159.0 H702.0 V403.0 H758.0" fill="none" stroke="#c2255c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="752.0" y="393.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#c2255c" text-anchor="end" dominant-baseline="middle">7,4 V</text>
+<path d="M1010.0,160.0 H1046.0 V160.0 H1118.0" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="150.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e8590c" text-anchor="end" dominant-baseline="middle">~5,6 V</text>
+<path d="M1010.0,286.0 H1046.0 V286.0 H1118.0" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="276.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e03131" text-anchor="end" dominant-baseline="middle">5 V</text>
+<path d="M1010.0,403.0 H1046.0 V403.0 H1118.0" fill="none" stroke="#c2255c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="393.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#c2255c" text-anchor="end" dominant-baseline="middle">5 V</text>
+<rect x="40" y="110.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="40" y="110.0" width="8" height="100.0" rx="4" fill="#7b2cbf"/>
+<text x="58.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2x 18650 em série (2S)</text>
+<text x="58.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">7,4 V nominal · 8,4 V cheia</text>
+<text x="58.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">6,0 V vazia (3,0 V por célula)</text>
+<text x="58.0" y="188.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">suporte 2S + 2 abraçadeiras</text>
+<rect x="400" y="110.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="400" y="110.0" width="8" height="82.0" rx="4" fill="#7b2cbf"/>
+<text x="418.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Chave liga/desliga</text>
+<text x="418.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">no fio + da bateria</text>
+<text x="418.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">a única chave de energia</text>
+<rect x="760" y="110.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="760" y="110.0" width="8" height="100.0" rx="4" fill="#7b2cbf"/>
+<text x="778.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Ponte H L298N (entrada 12V)</text>
+<text x="778.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">perde ~1,8 V na ponte</text>
+<text x="778.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">motor vê ~5,6 V com bateria cheia</text>
+<text x="778.0" y="188.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">jumper 5V no lugar</text>
+<rect x="1120" y="110.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#e8590c" stroke-width="2"/>
+<rect x="1120" y="110.0" width="8" height="100.0" rx="4" fill="#e8590c"/>
+<text x="1138.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">4 motores TT</text>
+<text x="1138.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">2 em paralelo em cada canal</text>
+<text x="1138.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">~0,25 A cada, rodando</text>
+<text x="1138.0" y="188.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">1,0-1,5 A cada, travado</text>
+<rect x="760" y="236.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="760" y="236.0" width="8" height="100.0" rx="4" fill="#e03131"/>
+<text x="778.0" y="256.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Arduino Uno (pino VIN)</text>
+<text x="778.0" y="278.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">regulador interno de 5 V</text>
+<text x="778.0" y="296.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">~0,22 A no 5 V -&gt; ~0,75 W a 8,4 V</text>
+<text x="778.0" y="314.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">esquenta, mas aguenta</text>
+<rect x="1120" y="236.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="1120" y="236.0" width="8" height="100.0" rx="4" fill="#e03131"/>
+<text x="1138.0" y="256.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Barramento 5 V (mini protoboard)</text>
+<text x="1138.0" y="278.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">4 TCRT5000 ~80 mA · 2 TCS34725 ~40 mA</text>
+<text x="1138.0" y="296.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">HC-SR04 15 mA · MPU6050 4 mA</text>
+<text x="1138.0" y="314.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">buzzer ~30 mA</text>
+<rect x="760" y="362.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#c2255c" stroke-width="2"/>
+<rect x="760" y="362.0" width="8" height="82.0" rx="4" fill="#c2255c"/>
+<text x="778.0" y="382.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Step-down 5 V (fase 8)</text>
+<text x="778.0" y="404.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">só se montar a garra</text>
+<text x="778.0" y="422.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">ajuste para 5,0 V antes de ligar</text>
+<rect x="1120" y="362.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#c2255c" stroke-width="2"/>
+<rect x="1120" y="362.0" width="8" height="82.0" rx="4" fill="#c2255c"/>
+<text x="1138.0" y="382.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2 servos da garra</text>
+<text x="1138.0" y="404.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">pico de ~0,7 A cada</text>
+<text x="1138.0" y="422.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">nunca no 5 V do Uno</text>
+</svg>

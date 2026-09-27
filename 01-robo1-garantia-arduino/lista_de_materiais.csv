@@ -1,0 +1,25 @@
+﻿grupo;item;quantidade;origem;preco_unitario_estimado_RS;observacao
+Controle;Arduino Uno R3;1;kit do governo / escola;;com cabo USB
+Controle;Mini protoboard 170 furos;1;kit do governo / escola;;barramento de 5 V e GND no tampo
+Tração;Motor TT amarelo 1:48 (3-6 V);4;kit do governo / escola;;200 rpm a 6 V, 0,8 kgf.cm travado (Adafruit 3777)
+Tração;Roda 65 mm para motor TT;4;kit do governo / escola;;se a da escola for 68 mm, mude R_RODA no gerador 3D
+Tração;Ponte H L298N;1;kit do governo / escola;;jumpers ENA/ENB e 5V no lugar
+Sensores;Módulo TCRT5000 com saída AO (4 pinos);4;kit do governo / escola;;o de 3 pinos (só DO) não serve para PID
+Sensores;Sensor de cor TCS34725;2;kit do governo / escola;30,00;se a escola tiver só 1, comprar outro (~R$ 30)
+Sensores;Acelerômetro/giroscópio MPU6050 (GY-521);1;kit do governo / escola;;rampa, gangorra e giros de 90°
+Sensores;Ultrassom HC-SR04;1;kit do governo / escola;;enxerga obstáculo transparente (laser não)
+Energia;Bateria 18650 Li-ion;2;lista de compras da escola;;"de marca; as de '9900 mAh' do anúncio são falsas"
+Energia;Suporte 2x 18650 (2S);1;kit do governo / escola;;lado a lado (77 x 41 mm): CONFERIR
+Energia;Carregador de 18650 (2 canais);1;comprar;35,00;se a escola ainda não tiver
+Interface;Botão de pulso de painel 16 mm;1;comprar;6,00;o botão INICIAR, bem visível (regra)
+Interface;Chave liga/desliga gangorra KCD11;1;comprar;2,00;furo 13 x 8,5 mm
+Interface;Buzzer ativo 5 V (12 mm);1;kit do governo / escola;;ativo: apita com digitalWrite
+Fiação;Jumpers macho-fêmea e fêmea-fêmea 20 cm;30;kit do governo / escola;;
+Fixação;Parafuso M3 x 8 mm;20;comprar;0,30;kit de 100 sai ~R$ 15
+Fixação;Parafuso M3 x 12 mm (bloco de sensores e L298N);7;comprar;0,35;
+Fixação;Porca M3 (espaçador da L298N: 2 por furo);8;comprar;0,15;
+Fixação;Abraçadeira de nylon 2,5 mm;10;lista de compras da escola;;8 nos motores, 2 na bateria
+Fixação;Fita dupla-face de espuma;1;kit do governo / escola;;MPU6050 e protoboard
+Impressão;Filamento PLA;0.17;kit do governo / escola;100,00;~170 g das peças (preço por kg)
+Opcional (fase 8, garra);Servo SG90 (ou MG90S no braço);2;opcional;15,00;garra do Nível 2
+Opcional (fase 8, garra);Step-down 5 V (LM2596 ou similar);1;lista de compras da escola;;alimenta só os servos

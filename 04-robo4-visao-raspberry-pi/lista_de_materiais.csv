@@ -1,0 +1,37 @@
+﻿grupo;item;quantidade;origem;preco_unitario_estimado_RS;observacao
+Controle;ESP32-S3-DevKitC-1 (N16R8);1;vocês já têm;;grave pelo conector 'UART'
+Controle;Placa ilhada 5 x 7 cm;1;vocês já têm;;
+Controle;Barra de pinos fêmea 1x40;2;comprar;3,00;S3 (2x22) e TB6612 (4x8)
+Tração;Micromotor N20 6 V 300 rpm;4;comprar;30,00;os de 100 e 1000 rpm que vocês têm não formam par
+Tração;Roda 43 mm para N20;4;comprar;10,00;ou pegar 4 das 20 da lista da escola
+Tração;Ponte H TB6612FNG;2;vocês têm 1, falta 1;20,00;comprar 1 (ou pegar 1 das 10 da escola)
+Sensores;Barra QTR-8A (8 sensores, passo 7 mm);1;vocês já têm;;ligar no 3,3 V
+Sensores;Sensor de cor TCS34725;3;comprar;30,00;"2 no chão + 1 na frente; pegar da escola o que der"
+Sensores;Laser VL53L0X (GY-VL53L0XV2);2;comprar;21,00;"R$ 20,90 na Eletrogate (set/2026); laser classe 1"
+Sensores;Multiplexador I2C TCA9548A;1;comprar;25,00;5 sensores com o mesmo endereço
+Sensores;MPU6050 (GY-521);1;kit do governo / escola;;
+Sensores;Ultrassom HC-SR04;1;kit do governo / escola;;do kit (vê obstáculo transparente)
+Garra;Servo MG90S (braço);1;comprar;25,00;engrenagem de metal
+Garra;Servo SG90 (pinça);1;kit do governo / escola;;
+Garra;Microchave com alavanca (KW11);1;comprar;3,00;
+Garra;Fita de cobre adesiva 10 mm;1;comprar;15,00;1 tira em cada mordente, na altura do centro da bola: a vítima prata liga uma na outra, a preta não
+Energia;Step-down 5 V 3 A;1;vocês já têm;;ajustar 5,0 V antes de ligar
+Energia;Carregador de LiPo com balanceador;1;vocês já têm;;LiPo só carrega com balanceador
+Energia;Saco antichama para LiPo;1;opcional;20,00;"o manual recomenda saco de segurança no transporte (p. 14); se vocês ainda não têm"
+Passivos;Resistores 1k (2), 2k2, 10k, 22k;5;kit do governo / escola;;"divisores do ECHO e da bateria; base do transistor"
+Passivos;Transistor NPN BC337 (ou BC547);1;comprar;0,50;"liga o buzzer; pinagem C-B-E (o 2N2222 é E-B-C)"
+Interface;Botão de pulso 16 mm;1;comprar;6,00;INICIAR
+Interface;Chave KCD11;1;comprar;2,00;
+Interface;Buzzer ativo 5 V;1;kit do governo / escola;;
+Fixação;Parafusos M3 e M2 (kit);1;comprar;20,00;
+Impressão;Filamento PLA;0.2;kit do governo / escola;100,00;~200 g (preço por kg)
+Visão;Raspberry Pi 5 (2 GB ou 4 GB);1;comprar;915,00;"RoboCore set/2026: 2 GB R$ 914,90, 4 GB R$ 1.574,90 (esgotados); ou um Pi 4 4 GB da escola"
+Visão;Cooler ativo oficial do Pi 5;1;comprar;49,90;"RoboCore R$ 49,90; sem ele o Pi 5 reduz o clock"
+Visão;Cartão microSD 32 GB A1/A2;1;comprar;40,00;
+Visão;Câmera OV5647 grande-angular 160°;1;comprar;90,00;a Rev 1.3 comum (R$ 49,90) tem lente de ~54°: estreita demais
+Visão;Cabo flat de câmera para Pi 5 (22 -> 15 vias, 200 mm);1;comprar;15,00;o Pi 5 usa o conector estreito
+Energia;LiPo 2S 2200 mAh (25C ou mais);1;comprar;120,00;a de vocês serve para testar, mas dura pouco com o Pi
+Energia;Step-down 5 A com XL4005 (para o Pi);1;comprar;30,00;"entrada de 5 a 32 V; NÃO o XL4015 (pede 8 V ou mais, e a LiPo 2S fica abaixo disso)"
+Energia;Cabo USB-C macho com fios soltos (pigtail);1;comprar;15,00;step-down -> USB-C do Pi
+Fiação;Cabo USB-A -> USB-C curto (20 cm);1;comprar;15,00;Pi -> ESP32-S3
+Fixação;Espaçadores M2,5 x 6 mm + parafusos;4;comprar;4,00;Pi no andar

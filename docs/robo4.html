@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô 4 — Visão (Raspberry Pi 5 + câmera + base do Robô 3) · OBR 2026</title>
+<meta name="description" content="Robô 4 — Visão (Raspberry Pi 5 + câmera + base do Robô 3): projeto completo para a OBR 2026 (Resgate, Nível 2).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='20' width='48' height='26' rx='6' fill='%231baf7a'/%3E%3Ccircle cx='18' cy='48' r='8' fill='%230b0b0b'/%3E%3Ccircle cx='46' cy='48' r='8' fill='%230b0b0b'/%3E%3Cpath d='M22 20V10h20v10' fill='none' stroke='%23eb6834' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="index.html">🤖 OBR 2026 · 4 robôs</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Início</a><a href="robo1.html">Robô 1</a><a href="robo2.html">Robô 2</a><a href="robo3.html">Robô 3</a><a href="robo4.html" aria-current="page">Robô 4</a><a href="regras.html">Regras</a></nav>
+    <a class="gh" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">GitHub</a>
+    <button id="tema" class="tema" type="button">☾ Escuro</button>
+  </div>
+</header>
+<main>
+<section class="heroi" id="inicio" style="--cor: var(--s4)">
+  <div class="olho">Modelo 4 de 4 · para dupla experiente, com Raspberry Pi</div>
+  <h1>Robô 4 — Visão (Raspberry Pi 5 + câmera + base do Robô 3)</h1>
+  <p class="lead">O robô com visão computacional. É o <strong>Robô 3 inteiro</strong> (chassi 4x4, barra QTR-8A, sensores de cor, lasers, garra com engrenagens) com um andar em cima para um <strong>Raspberry Pi 5</strong> e uma <strong>câmera grande-angular de 160°</strong>. O Pi enxerga (linha, marcações, vítimas, triângulos, saída) e decide; o ESP32-S3 continua cuidando do tempo real (motores, giroscópio, servos, sensores). Se a visão falhar num trecho, o robô ainda tem todos os sensores do Robô 3 para seguir em frente.</p>
+  <p class="botoes">
+    <a class="botao primario" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/04-robo4-visao-raspberry-pi" target="_blank" rel="noopener">Arquivos deste robô no GitHub</a>
+    <a class="botao" href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/04-robo4-visao-raspberry-pi/3d/imprimir" target="_blank" rel="noopener">STL para imprimir</a>
+    <a class="botao" href="#montagem">Manual de montagem</a>
+  </p>
+  <div class="v3d" id="v3d">
+    <div class="palco"><img class="fallback" src="arquivos/04-robo4-visao-raspberry-pi/imagens/robo4_iso.png" alt="Robô 4 — Visão (Raspberry Pi 5 + câmera + base do Robô 3) montado"></div>
+    <div class="ctrl">
+      <button type="button" data-acao="girar" class="ativo">⟳ Girar</button>
+      <label>Passo <input type="range" data-acao="passo" min="0" max="9" value="0" aria-label="Passo da montagem"></label>
+      <label>Explodir <input type="range" data-acao="explodir" min="0" max="1.6" step="0.05" value="0" aria-label="Vista explodida"></label>
+    </div>
+    <div class="info3d"><span data-info>Carregando o modelo 3D…</span><span>arraste para girar · role para aproximar</span></div>
+  </div>
+  <div class="tiles"><div class="tile"><div class="rotulo">Massa estimada</div><div class="valor">635 g</div><div class="sub">pelo CAD</div></div><div class="tile"><div class="rotulo">Tamanho</div><div class="valor">157 x 195</div><div class="sub">x 159 mm de altura</div></div><div class="tile"><div class="rotulo">Peças impressas</div><div class="valor">26</div><div class="sub">17 diferentes, ~228 g de PLA</div></div><div class="tile"><div class="rotulo">Raio de giro</div><div class="valor">113,4 mm</div><div class="sub">linha pode estar a 115 mm da parede</div></div><div class="tile"><div class="rotulo">Para comprar</div><div class="valor">R$ 1.720,40</div><div class="sub">o resto vem do kit ou da escola</div></div></div>
+</section>
+<nav class="subnav" aria-label="Seções do robô"><a href="#visao">Visão geral</a><a href="#montagem">Montagem</a><a href="#estrategia">Estratégia</a><a href="#materiais">Materiais</a><a href="#eletrica">Elétrica</a><a href="#pinos">Pinos</a><a href="#calculos">Cálculos</a><a href="#codigo">Código</a><a href="#tresd">Arquivos 3D</a></nav>
+<section id="visao" class="md"><div class="olho">Robô 4</div><h2>Visão geral</h2><h3 id="visao-resumo">Resumo</h3>
+<div class="tabela-wrap"><table>
+
+<tbody>
+<tr>
+<td>Cérebro</td>
+<td>Raspberry Pi 5 (2 GB basta) com cooler ativo, Python + OpenCV</td>
+</tr>
+<tr>
+<td>Tempo real</td>
+<td>ESP32-S3-DevKitC-1, ligado ao Pi por um cabo USB (energia, comandos e gravação)</td>
+</tr>
+<tr>
+<td>Câmera</td>
+<td>OV5647 com lente de 160°, no canto dianteiro esquerdo, 40° para baixo</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>a do Robô 3: 4 N20 300 rpm (4x4), 2 TB6612, QTR-8A, 3 TCS34725, 2 VL53L0X, HC-SR04, MPU6050, TCA9548A</td>
+</tr>
+<tr>
+<td>Garra</td>
+<td>a do Robô 3: braço em U + pinça com dois mordentes engrenados, microchave e cobre</td>
+</tr>
+<tr>
+<td>Energia</td>
+<td>LiPo 2S 2200 mAh; step-down 1 (3 A) para servos e ultrassom; step-down 2 (5 A, XL4005) só para o Pi</td>
+</tr>
+<tr>
+<td>Estrutura</td>
+<td>17 peças diferentes (26 no total), ~228 g de PLA</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>157 x 195 x 159 mm (largura x comprimento x altura, garra recolhida)</td>
+</tr>
+<tr>
+<td>Massa estimada</td>
+<td>~635 g</td>
+</tr>
+<tr>
+<td>Compra</td>
+<td>R$ 1.720,40 comprando tudo; <strong>R$ 1.305,90 a mais que o Robô 3</strong> (Pi, cooler, cartão, câmera, cabos, step-down de 5 A, LiPo maior)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-por-que-o-pi-5-e-não-o-pi-4">Por que o Pi 5, e não o Pi 4</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pi 4 (2 GB)</th>
+<th>Pi 5 (2 GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preço na RoboCore (set/2026)</td>
+<td>R$ 949,90</td>
+<td><strong>R$ 914,90</strong></td>
+</tr>
+<tr>
+<td>Desempenho em OpenCV</td>
+<td>1x</td>
+<td>~2 a 3x</td>
+</tr>
+<tr>
+<td>Portas de câmera</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>O que exige</td>
+<td>fonte 5 V 3 A</td>
+<td><strong>cooler ativo</strong> (R$ 49,90) e fonte 5 V forte; cabo de câmera de 22 vias</td>
+</tr>
+</tbody>
+</table></div>
+<p>O Pi 5 sai mais barato e é bem mais rápido: é o recomendado. Visão sem rede neural roda folgada em 2 GB. Se a escola já tiver um Pi 4, ele serve: o andar tem os furos padrão (58 x 49 mm), a câmera usa o cabo comum de 15 vias, e o resto do robô não muda.</p>
+<h3 id="visao-o-que-ele-faz-na-arena">O que ele faz na arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Desafio</th>
+<th>Como o robô resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seguir linha</td>
+<td>a câmera vê a linha <strong>à frente</strong> (curva chegando, zigue-zague) e o Pi manda a direção; a QTR-8A fica de reserva e para confirmar</td>
+</tr>
+<tr>
+<td>Verde (interseção, beco)</td>
+<td>o Pi acha os quadrados verdes pela cor (HSV) antes do cruzamento e já sabe para onde virar; os TCS34725 do chão confirmam</td>
+</tr>
+<tr>
+<td>Gap, lombada, rampa, gangorra</td>
+<td>mesma mecânica do Robô 3 (4x4, MPU6050); a câmera vê onde a linha volta depois do gap</td>
+</tr>
+<tr>
+<td>Obstáculo</td>
+<td>HC-SR04 (vê transparente) + laser do lado para contornar; a câmera acha a linha depois</td>
+</tr>
+<tr>
+<td>Sala de resgate</td>
+<td>a lente de 160° vê boa parte da sala de uma vez: acha vítimas (círculo prata que brilha / círculo preto), triângulos (verde e vermelho) e a faixa preta da saída</td>
+</tr>
+<tr>
+<td>Resgate</td>
+<td>a garra do Robô 3, com a vítima identificada pela câmera e confirmada pelo cobre; o TCS34725 da frente confirma a cor do triângulo</td>
+</tr>
+<tr>
+<td>Chegada</td>
+<td>vermelho na câmera e nos sensores de cor do chão: para 5 s</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-a-câmera-no-canto-e-não-no-meio">A câmera no canto (e não no meio)</h3>
+<p><img loading="lazy" alt="Câmera no canto" src="arquivos/04-robo4-visao-raspberry-pi/imagens/montagem/robo4_passo_11.png" /></p>
+<p>A garra gira em torno de um eixo na frente do tampo, e a barra do braço em U varre o meio da frente do robô: qualquer câmera entre os braços ficaria no caminho em alguma posição. Por fora do braço esquerdo a garra nunca passa. O gerador 3D confere isso nas 3 posições da garra (pegar, soltar e carregar: livre nas três). Com a lente de 160° a câmera vê a linha e a sala mesmo fora do centro; o programa só precisa saber onde fica o "meio do robô" na imagem (uma calibração).</p>
+<h3 id="visao-arquitetura">Arquitetura</h3>
+<p><img loading="lazy" alt="Arquitetura" src="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg" /></p>
+<ul>
+<li><strong>Pi → ESP32:</strong> comandos curtos (velocidade de cada lado, posição da garra, apitar).</li>
+<li><strong>ESP32 → Pi:</strong> leituras dos sensores (barra, cores, distâncias, ângulos, bateria, botão), ~50 vezes por segundo.</li>
+<li><strong>Segurança:</strong> se o Pi ficar 300 ms sem mandar nada, o ESP32 para os motores sozinho.</li>
+</ul>
+<h3 id="visao-arquivos-desta-pasta">Arquivos desta pasta</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que tem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="robo4.html#montagem">MONTAGEM.md</a></td>
+<td>Os 9 passos do Robô 3 + o andar do Pi e a câmera</td>
+</tr>
+<tr>
+<td><a href="robo4.html#estrategia">ESTRATEGIA.md</a></td>
+<td>O que a câmera resolve, em que ordem desenvolver, e o plano B</td>
+</tr>
+<tr>
+<td><a href="robo4.html#materiais">LISTA_DE_MATERIAIS.md</a> · <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/lista_de_materiais.csv" target="_blank" rel="noopener">.csv</a></td>
+<td>Tudo o que o robô usa e o que custa a mais que o Robô 3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/04-robo4-visao-raspberry-pi/eletrica" target="_blank" rel="noopener">eletrica/</a></td>
+<td><a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg">Arquitetura</a>, <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg">esquema do ESP32-S3</a>, <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg">alimentação</a>, <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/placa_ilhada.svg">placa ilhada</a>, <a href="robo4.html#pinos">pinos</a></td>
+</tr>
+<tr>
+<td><a href="robo4.html#calculos">CALCULOS.md</a></td>
+<td>Contas, com o consumo do Pi (autonomia de ~45 min)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/04-robo4-visao-raspberry-pi/3d" target="_blank" rel="noopener">3d/</a></td>
+<td>STL, robô montado e o gerador (que importa o do Robô 3)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/04-robo4-visao-raspberry-pi/codigo" target="_blank" rel="noopener">codigo/</a></td>
+<td>Roteiro: preparar o Pi, o protocolo Pi–ESP32 e os testes. O código é da equipe</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md</a></td>
+<td>Contexto para continuar o projeto com o Claude</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="visao-decisões-de-projeto-e-o-porquê">Decisões de projeto (e o porquê)</h3>
+<ul>
+<li><strong>Pi decide, ESP32 executa.</strong> Linux não é tempo real: uma pausa de 50 ms do sistema no meio de uma curva tira o robô da linha. O ESP32 fecha as malhas rápidas (PWM, giro) e obedece o Pi.</li>
+<li><strong>Um cabo USB entre os dois.</strong> Leva os 5 V para o ESP32, os comandos (serial) e ainda grava o ESP32 pelo próprio Pi. Por isso o step-down não liga no pino 5V do S3: duas fontes juntas brigam.</li>
+<li><strong>Step-down separado para o Pi, com XL4005.</strong> O Pi 5 puxa picos de 2 a 3 A e não pode ter a tensão derrubada pelos servos. O XL4005 aceita de 5 a 32 V na entrada: funciona com a LiPo até vazia (6,6 V). O XL4015, que parece igual no anúncio, pede 8 V ou mais.</li>
+<li><strong>LiPo de 2200 mAh.</strong> Com o Pi (~7 W vendo), a de 1300 mAh do Robô 3 duraria pouco; a de 2200 dá ~45 min, umas 9 rodadas.</li>
+<li><strong>Botão e chave no andar do Pi</strong>, em cima: o juiz vê de longe, como a regra pede.</li>
+</ul>
+<h3 id="visao-limitações-conhecidas">Limitações conhecidas</h3>
+<ul>
+<li><strong>O Pi demora ~20 a 30 s para ligar.</strong> Na falha de progresso, <strong>não</strong> declare "desligar e ligar" como procedimento: declare "apertar o botão" (o programa recomeça do zero sem reiniciar o Pi).</li>
+<li><strong>Cortar a energia do Pi pode corromper o cartão SD.</strong> Deixe o sistema em modo só leitura (overlay) para a competição.</li>
+<li><strong>Wi-Fi e Bluetooth do Pi precisam ser desligados</strong> e a equipe precisa provar (manual, p. 12): <code>dtoverlay=disable-wifi</code> e <code>dtoverlay=disable-bt</code> no <code>config.txt</code>. Leve o arquivo para mostrar.</li>
+<li><strong>Câmera sem reconhecimento pronto:</strong> a regra proíbe câmeras que já identificam coisas sozinhas (p. 13). A OV5647 só entrega a imagem; quem reconhece é o código de vocês.</li>
+<li><strong>Raio de giro de 113 mm</strong> (a lente da câmera é a peça mais longe): ok no Estadual (115 mm), não na Nacional (100 mm). A câmera foi recuada até caber: a lente de 160° tem 18 mm de altura.</li>
+<li><strong>Mesmo ponto ambíguo do Robô 3</strong> sobre a barra QTR-8A (ver <a href="regras.html#conformidade">CONFORMIDADE</a>); aqui ela é reserva, e o robô segue linha pela câmera se for preciso.</li>
+</ul>
+<h3 id="visao-regras-da-obr-que-o-projeto-atende">Regras da OBR que o projeto atende</h3>
+<p>Alça ✓ · botão de iniciar visível + chave ✓ · rádio desligado e comprovável ✓ · lasers classe 1 com datasheet ✓ · câmera comum, sem identificação pronta ✓ · cabe na passagem ✓. Análise completa em <a href="regras.html#conformidade">../00-regras/CONFORMIDADE.md</a>.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/README.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/README.md</a></p></section><section id="montagem" class="md"><div class="olho">Montagem</div><h2>Manual de montagem do Robô 4 — Visão</h2><p>O Robô 4 é o Robô 3 com um andar para o Raspberry Pi e uma câmera. <strong>Os passos 1 a 9 são os do <a href="robo3.html#montagem">manual do Robô 3</a></strong>, com as diferenças abaixo; os passos 10 e 11 são novos. As peças têm o prefixo R4 (R4-01 = R3-01, e assim por diante), e o tampo R4-05 já vem com os furos das colunas do Pi e da cunha da câmera.</p>
+<p>Tempo: ~8 h de montagem (com a preparação do Pi) + ~13 h de impressão.</p>
+<h3 id="montagem-peças-impressas-a-mais">Peças impressas a mais</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Massa</th>
+<th>Como deitar na mesa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4-15</td>
+<td>Andar do Raspberry Pi</td>
+<td>1</td>
+<td>19 g</td>
+<td>face de baixo na mesa</td>
+</tr>
+<tr>
+<td>R4-16</td>
+<td>Coluna do Pi (35 mm)</td>
+<td>4</td>
+<td>2 g</td>
+<td>em pé (ou espaçador M3 x 35)</td>
+</tr>
+<tr>
+<td>R4-17</td>
+<td>Suporte da câmera (cunha)</td>
+<td>1</td>
+<td>9 g</td>
+<td>deitada de lado (o perfil da cunha na mesa), sem suporte</td>
+</tr>
+</tbody>
+</table></div>
+<p>As outras 14 (R4-01 a R4-14) são iguais às do Robô 3. Total ~228 g de PLA.</p>
+<p><img loading="lazy" alt="Peças para imprimir" src="arquivos/04-robo4-visao-raspberry-pi/imagens/robo4_pecas_para_imprimir.png" /></p>
+<h3 id="montagem-passos-1-a-9--iguais-ao-robô-3-com-3-diferenças">Passos 1 a 9 — iguais ao Robô 3, com 3 diferenças</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>O que muda no Robô 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>A <strong>LiPo é de 2200 mAh</strong> (mais comprida), então o <strong>MPU6050 vai para a esquerda</strong>, na frente do step-down. Entra também o <strong>step-down 2 (5 A, XL4005)</strong>, à direita, atrás do multiplexador: é só do Pi. <strong>Ajuste a saída dele para 5,1 V</strong> antes de ligar o Pi.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A placa ilhada é a mesma, mas <strong>o borne de 5 V fica vazio</strong>: no Robô 4 o ESP32-S3 recebe 5 V pelo cabo USB do Pi (duas fontes no mesmo pino brigam). O <strong>botão e a chave não vão no tampo</strong>: vão no andar do Pi (passo 10).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Igual. A cunha da câmera (passo 11) fica por fora do braço esquerdo da garra, então monte a garra antes e confira que o braço gira livre.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Passo 5 no Robô 4</th>
+<th>Passo 7 no Robô 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" alt="Passo 5" src="arquivos/04-robo4-visao-raspberry-pi/imagens/montagem/robo4_passo_05.png" /></td>
+<td><img loading="lazy" alt="Passo 7" src="arquivos/04-robo4-visao-raspberry-pi/imagens/montagem/robo4_passo_07.png" /></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="montagem-passo-10--andar-do-raspberry-pi">Passo 10 — Andar do Raspberry Pi</h3>
+<p><img loading="lazy" alt="Passo 10" src="arquivos/04-robo4-visao-raspberry-pi/imagens/montagem/robo4_passo_10.png" /></p>
+<ol>
+<li><strong>4 colunas de 35 mm</strong> (R4-16) nos furos do tampo, presas por baixo com M3 x 8.</li>
+<li><strong>Raspberry Pi 5 com o cooler ativo</strong> encaixado (o cooler oficial prende nos furos da própria placa e liga no conector FAN). Sem cooler, o Pi 5 esquenta e reduz a velocidade no meio da rodada.</li>
+<li>Pi no andar (R4-15) com <strong>4 espaçadores M2,5 x 6 mm</strong>, girado de modo que as portas USB e Ethernet fiquem para trás (fáceis de alcançar). A grelha embaixo do cooler deixa o ar passar.</li>
+<li><strong>Botão INICIAR</strong> (esquerda) e <strong>chave liga/desliga</strong> (direita) nos furos de trás do andar: no alto, bem visíveis para o juiz.</li>
+<li>Andar nas colunas com 4 parafusos M3 x 8. Os cabos (USB para o ESP32, alimentação do Pi, cabo da câmera) passam pelas aberturas do andar.</li>
+</ol>
+<h3 id="montagem-passo-11--câmera">Passo 11 — Câmera</h3>
+<p><img loading="lazy" alt="Passo 11" src="arquivos/04-robo4-visao-raspberry-pi/imagens/montagem/robo4_passo_11.png" /></p>
+<ol>
+<li><strong>Câmera OV5647 160°</strong> na face inclinada da cunha (R4-17), com 4 parafusos M2. Os furos seguem o desenho da Seeed para o módulo de 160° (21 x 13,5 mm): <strong>CONFERIR no seu módulo</strong>. Se não baterem, 2 furos bastam, ou fita dupla-face de espuma + um ponto de cola.</li>
+<li><strong>Cabo flat</strong> de 22 para 15 vias (o Pi 5 usa o conector estreito): lado largo na câmera, lado estreito na porta CAM do Pi. Contatos virados do jeito certo nos dois lados, senão a câmera não aparece.</li>
+<li>Cunha no canto dianteiro esquerdo do tampo, com <strong>1 parafuso M3 vindo de baixo</strong> + um ponto de cola. Ela fica por fora do braço esquerdo da garra: o gerador 3D confere que a garra passa livre nas 3 posições.</li>
+</ol>
+<p><strong>Confira:</strong> gire a garra à mão de "pegar" a "carregar" com a câmera montada. Nada pode encostar na lente.</p>
+<p><img loading="lazy" alt="Robô montado, vista explodida" src="arquivos/04-robo4-visao-raspberry-pi/imagens/robo4_explodida.png" /></p>
+<h3 id="montagem-fiação-o-que-muda-em-relação-ao-robô-3">Fiação (o que muda em relação ao Robô 3)</h3>
+<p>Siga a <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg">arquitetura</a>, a <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg">alimentação</a>, o <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg">esquema do ESP32-S3</a> e a <a href="robo4.html#pinos">tabela de pinos</a>.</p>
+<ol>
+<li>LiPo → chave → TB6612 (VM), step-down 1 (servos, HC-SR04, buzzer), step-down 2 (Pi) e o divisor da bateria.</li>
+<li><strong>Step-down 2 (5,1 V) → cabo USB-C "pigtail" → entrada USB-C do Pi.</strong> Fio curto e grosso (20 AWG ou mais grosso): o Pi 5 puxa picos de 2 a 3 A e reinicia se a tensão cair.</li>
+<li><strong>Cabo USB curto: Pi → conector "UART" do ESP32-S3.</strong> Leva energia, comandos e grava o ESP32 pelo Pi.</li>
+<li><strong>Não ligue</strong> o step-down no pino 5V do ESP32-S3.</li>
+<li>GND comum entre os dois step-downs, as pontes H e a placa ilhada.</li>
+</ol>
+<h3 id="montagem-preparar-o-raspberry-pi-antes-de-montar">Preparar o Raspberry Pi (antes de montar)</h3>
+<p>Roteiro completo em <a href="robo4.html#codigo">codigo/LEIA-ME.md</a>: gravar o Raspberry Pi OS Lite (64 bits) no cartão, testar a câmera, desligar Wi-Fi e Bluetooth, e deixar o sistema em modo só leitura para aguentar a chave ser desligada.</p>
+<h3 id="montagem-primeira-vez-que-liga-checklist">Primeira vez que liga (checklist)</h3>
+<ul>
+<li>☐ LiPo 2200 cheia no balanceador: <strong>8,2 a 8,4 V</strong>, células iguais.</li>
+<li>☐ <strong>Sem o Pi e sem o S3</strong>, liga a chave: <strong>5,0 V</strong> no step-down 1 e <strong>5,1 V</strong> no step-down 2.</li>
+<li>☐ Desliga, liga o Pi: o LED verde pisca (lendo o cartão) e não aparece aviso de subtensão (<code>vcgencmd get_throttled</code> deve dar <code>throttled=0x0</code>).</li>
+<li>☐ Liga o cabo USB no S3: ele acende sem precisar do step-down.</li>
+<li>☐ Teste da câmera no Pi (<code>rpicam-hello --list-cameras</code> mostra a OV5647).</li>
+<li>☐ Robô <strong>em cima de um apoio</strong>: o Pi manda andar, o S3 obedece. Desconecte o USB: <strong>o robô para em até 300 ms</strong> (segurança do protocolo).</li>
+<li>☐ Só depois: robô no chão.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/MONTAGEM.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/MONTAGEM.md</a></p></section><section id="estrategia" class="md"><div class="olho">Estratégia</div><h2>Estratégia do Robô 4 — visão computacional sem perder o que já funciona</h2><p>Tudo aqui vem do Manual de Regras da OBR 2026 (v1.1) e do Manual de Construção da Arena (v1.2). Resumo das regras em <a href="regras.html#resumo">../00-regras/RESUMO_REGRAS_2026.md</a>; a pontuação e a ordem das fases do percurso são as mesmas do <a href="robo3.html#estrategia">Robô 3</a>.</p>
+<h3 id="estrategia-a-ideia">A ideia</h3>
+<p>A câmera é mais forte onde os sensores do Robô 3 são fracos: <strong>ver à frente</strong> (curva chegando, verde antes do cruzamento, linha depois do gap) e <strong>ver longe</strong> (vítimas e triângulos na sala inteira). Nos trechos em que um sensor simples resolve bem (linha logo embaixo do robô, parede ao lado, rampa), o robô continua usando o sensor. Assim a visão soma pontos sem virar um ponto único de falha.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>Quem resolve</th>
+<th>Quem confirma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seguir linha</td>
+<td>câmera (olha à frente)</td>
+<td>QTR-8A (embaixo)</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td>câmera (vê a marcação antes de chegar)</td>
+<td>TCS34725 do chão</td>
+</tr>
+<tr>
+<td>Gap</td>
+<td>câmera (vê onde a linha volta)</td>
+<td>QTR-8A</td>
+</tr>
+<tr>
+<td>Obstáculo</td>
+<td>HC-SR04 + laser do lado</td>
+<td>câmera acha a linha depois</td>
+</tr>
+<tr>
+<td>Rampa, gangorra</td>
+<td>MPU6050</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vítimas</td>
+<td>câmera (sala inteira)</td>
+<td>laser da frente (distância) e cobre (viva/morta)</td>
+</tr>
+<tr>
+<td>Triângulos</td>
+<td>câmera (verde e vermelho de longe)</td>
+<td>TCS34725 da frente (encostado)</td>
+</tr>
+<tr>
+<td>Saída da sala</td>
+<td>câmera (faixa preta na abertura)</td>
+<td>QTR-8A</td>
+</tr>
+<tr>
+<td>Chegada</td>
+<td>TCS34725 do chão</td>
+<td>câmera</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="estrategia-ordem-de-desenvolvimento">Ordem de desenvolvimento</h3>
+<h4 id="estrategia-fase-0--o-robô-burro-primeiro">Fase 0 — o robô "burro" primeiro</h4>
+<ol>
+<li>Prepare o Pi (sistema, câmera, OpenCV, porta serial) pelo <a href="robo4.html#codigo">codigo/LEIA-ME.md</a>.</li>
+<li>Programe o <strong>ESP32-S3 como executor</strong>: recebe comandos, lê todos os sensores, manda as leituras para o Pi e <strong>para os motores se o Pi calar por 300 ms</strong>.</li>
+<li>No Pi, um programa de teste que manda andar e mostra as leituras que chegam.
+<strong>Pronto quando:</strong> o Pi faz o robô andar, girar e mexer a garra, e puxar o cabo USB para o robô em menos de 300 ms.</li>
+</ol>
+<h4 id="estrategia-fase-1--seguir-linha-pela-qtr-como-o-robô-3">Fase 1 — seguir linha pela QTR (como o Robô 3)</h4>
+<p>Com a barra e o controle no Pi ou no S3. É o plano B do robô inteiro: se a câmera der problema no dia, ainda dá para fazer o percurso.
+<strong>Pronto quando:</strong> cumpre as fases 1 a 6 do Robô 3 (linha, gap, verde, chegada, obstáculo, rampa).</p>
+<h4 id="estrategia-fase-2--linha-pela-câmera">Fase 2 — linha pela câmera</h4>
+<ul>
+<li>Use imagem pequena (320 x 240) e o canal de brilho (V do HSV ou tons de cinza).</li>
+<li><strong>Máscara:</strong> a parte de baixo da imagem mostra a frente do próprio robô; recorte fora.</li>
+<li>Divida a região útil em 3 faixas horizontais (perto, meio, longe) e ache o centro da linha em cada uma. A faixa de perto dá o erro; a de longe avisa a curva, e o robô reduz antes.</li>
+<li>A câmera está no canto esquerdo: calibre o "meio do robô" na imagem com o robô parado em cima de uma reta.</li>
+<li><strong>Tempo:</strong> quadro de 33 ms (30 quadros/s) + processamento ~10 ms = o robô anda ~13 mm a 0,3 m/s antes de reagir. Por isso a câmera olha à frente.
+<strong>Pronto quando:</strong> segue a pista de testes mais rápido que pela QTR, sem sair.</li>
+</ul>
+<h4 id="estrategia-fase-3--verde-gap-e-chegada-pela-câmera">Fase 3 — verde, gap e chegada pela câmera</h4>
+<ul>
+<li>Verde: máscara HSV do verde; um quadrado de ~25 mm antes do cruzamento, do lado de dentro. A câmera vê a marcação <strong>antes</strong> de o robô chegar: decida com antecedência e confirme com os TCS34725 do chão.</li>
+<li>Gap: quando a linha some na faixa de perto mas aparece na de longe, siga reto até ela.</li>
+<li>Chegada: faixa vermelha atravessando a pista; pare com o TCS34725 do chão em cima dela.
+<strong>Pronto quando:</strong> 10 de 10 cruzamentos certos na velocidade de competição.</li>
+</ul>
+<h4 id="estrategia-fase-4--sala-de-resgate-pela-câmera">Fase 4 — sala de resgate pela câmera</h4>
+<ul>
+<li><strong>Entrada:</strong> fita prata (brilho alto e reflexo). Reflexo engana câmera: confirme com a QTR.</li>
+<li><strong>Vítimas:</strong></li>
+<li>morta (preta): círculo escuro no piso branco, fácil (limiar + formato redondo);</li>
+<li>viva (prata): esfera que reflete a sala; procure contorno redondo e ponto de brilho forte (reflexo da luz), e confirme a distância com o laser da frente.</li>
+<li><strong>Triângulos:</strong> áreas grandes verde e vermelha (HSV), nos cantos sem entrada/saída. Anote a direção de cada um pelo giroscópio.</li>
+<li><strong>Saída:</strong> faixa preta na abertura de uma parede.</li>
+<li><strong>Plano:</strong> gire parado olhando a sala → vá na vítima mais perto → pegue (fase 8 do Robô 3) → confirme viva/morta pelo cobre → leve ao triângulo da cor certa → solte → repita → saia.</li>
+<li>As áreas podem trocar de canto depois de uma falha de progresso (p. 41): refaça a varredura.
+<strong>Pronto quando:</strong> 3 vítimas certas e a saída em menos de 2 min 30 s, 3 de 5 vezes, com a luz do ginásio (teste com luz diferente da sala de aula).</li>
+</ul>
+<h4 id="estrategia-fase-5--robustez">Fase 5 — robustez</h4>
+<ul>
+<li>Teste com luz forte, luz fraca, sombra do próprio robô e reflexos no piso.</li>
+<li>Meça o tempo de cada quadro no Pi; se passar de 40 ms, reduza a imagem.</li>
+<li>Grave vídeos das rodadas de treino (no Pi, com o sistema gravável) e ajuste os limiares com eles.</li>
+</ul>
+<h3 id="estrategia-no-dia-da-competição">No dia da competição</h3>
+<ul>
+<li><strong>Ligue o robô antes da sua vez:</strong> o Pi leva ~20 a 30 s para iniciar. Deixe o programa iniciar sozinho no boot e esperando o botão.</li>
+<li><strong>Procedimento de falha de progresso:</strong> declare <strong>"aperto o botão"</strong> (o programa volta ao começo sem reiniciar o Pi). Desligar e ligar custaria 30 s de rodada.</li>
+<li><strong>Wi-Fi e Bluetooth:</strong> leve o <code>config.txt</code> com <code>dtoverlay=disable-wifi</code> e <code>dtoverlay=disable-bt</code> para mostrar, e o resultado de <code>ip link</code> sem <code>wlan0</code> (manual, p. 12: a equipe precisa provar).</li>
+<li><strong>Câmera:</strong> a regra proíbe câmera com reconhecimento pronto (p. 13). A OV5647 só entrega a imagem; tenha o código aberto para mostrar que o reconhecimento é de vocês. Não use modelo de reconhecimento treinado por outras pessoas: o trabalho tem que ser da equipe.</li>
+<li><strong>Calibração (2 min):</strong> limiares de cor da câmera (branco, preto, verde, vermelho, prata) e dos sensores, com a luz da arena.</li>
+<li><strong>Leve:</strong> LiPo carregada + carregador + saco antichama, cartão SD reserva <strong>com a imagem do sistema já pronta</strong>, cabo USB e cabo flat reserva, lente limpa (pano de óculos).</li>
+</ul>
+<h3 id="estrategia-se-outra-equipe-também-montar-este-modelo">Se outra equipe também montar este modelo</h3>
+<p>Semelhança de 50 % ou mais entre robôs ou códigos pode desclassificar (p. 8 e p. 56). Este modelo herda os parâmetros do Robô 3 e acrescenta os seus no topo de <code>3d/gerar_robo4.py</code>: altura do andar do Pi (<code>ALT_COLUNA_PI</code>), posição e inclinação da câmera (<code>CAM_POS</code>, <code>CAM_INCL</code>), posição do botão e da chave no andar. A estratégia de visão (o que a câmera faz e o que fica com os sensores) também é uma escolha da equipe.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/ESTRATEGIA.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/ESTRATEGIA.md</a></p></section><section id="materiais" class="md"><div class="olho">Materiais</div><h2>Lista de materiais do Robô 4 - Visão</h2><p>Gerada a partir de <code>especificacao.py</code>. Preço é estimativa de set/2026 para planejar: confira no dia da compra. "Origem" diz de onde a peça vem.</p>
+<h3 id="materiais-controle">Controle</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-S3-DevKitC-1 (N16R8)</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>grave pelo conector 'UART'</td>
+</tr>
+<tr>
+<td>Placa ilhada 5 x 7 cm</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Barra de pinos fêmea 1x40</td>
+<td>2</td>
+<td>comprar</td>
+<td>R$ 3,00</td>
+<td>S3 (2x22) e TB6612 (4x8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-tração">Tração</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micromotor N20 6 V 300 rpm</td>
+<td>4</td>
+<td>comprar</td>
+<td>R$ 30,00</td>
+<td>os de 100 e 1000 rpm que vocês têm não formam par</td>
+</tr>
+<tr>
+<td>Roda 43 mm para N20</td>
+<td>4</td>
+<td>comprar</td>
+<td>R$ 10,00</td>
+<td>ou pegar 4 das 20 da lista da escola</td>
+</tr>
+<tr>
+<td>Ponte H TB6612FNG</td>
+<td>2</td>
+<td>vocês têm 1, falta 1</td>
+<td>R$ 20,00</td>
+<td>comprar 1 (ou pegar 1 das 10 da escola)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-sensores">Sensores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra QTR-8A (8 sensores, passo 7 mm)</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>ligar no 3,3 V</td>
+</tr>
+<tr>
+<td>Sensor de cor TCS34725</td>
+<td>3</td>
+<td>comprar</td>
+<td>R$ 30,00</td>
+<td>2 no chão + 1 na frente; pegar da escola o que der</td>
+</tr>
+<tr>
+<td>Laser VL53L0X (GY-VL53L0XV2)</td>
+<td>2</td>
+<td>comprar</td>
+<td>R$ 21,00</td>
+<td>R$ 20,90 na Eletrogate (set/2026); laser classe 1</td>
+</tr>
+<tr>
+<td>Multiplexador I2C TCA9548A</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 25,00</td>
+<td>5 sensores com o mesmo endereço</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Ultrassom HC-SR04</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>do kit (vê obstáculo transparente)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-garra">Garra</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo MG90S (braço)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 25,00</td>
+<td>engrenagem de metal</td>
+</tr>
+<tr>
+<td>Servo SG90 (pinça)</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>Microchave com alavanca (KW11)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 3,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Fita de cobre adesiva 10 mm</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 15,00</td>
+<td>1 tira em cada mordente, na altura do centro da bola: a vítima prata liga uma na outra, a preta não</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-energia">Energia</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step-down 5 V 3 A</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>ajustar 5,0 V antes de ligar</td>
+</tr>
+<tr>
+<td>Carregador de LiPo com balanceador</td>
+<td>1</td>
+<td>vocês já têm</td>
+<td>-</td>
+<td>LiPo só carrega com balanceador</td>
+</tr>
+<tr>
+<td>Saco antichama para LiPo</td>
+<td>1</td>
+<td>opcional</td>
+<td>R$ 20,00</td>
+<td>o manual recomenda saco de segurança no transporte (p. 14); se vocês ainda não têm</td>
+</tr>
+<tr>
+<td>LiPo 2S 2200 mAh (25C ou mais)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 120,00</td>
+<td>a de vocês serve para testar, mas dura pouco com o Pi</td>
+</tr>
+<tr>
+<td>Step-down 5 A com XL4005 (para o Pi)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 30,00</td>
+<td>entrada de 5 a 32 V; NÃO o XL4015 (pede 8 V ou mais, e a LiPo 2S fica abaixo disso)</td>
+</tr>
+<tr>
+<td>Cabo USB-C macho com fios soltos (pigtail)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 15,00</td>
+<td>step-down -&gt; USB-C do Pi</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-passivos">Passivos</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistores 1k (2), 2k2, 10k, 22k</td>
+<td>5</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td>divisores do ECHO e da bateria; base do transistor</td>
+</tr>
+<tr>
+<td>Transistor NPN BC337 (ou BC547)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 0,50</td>
+<td>liga o buzzer; pinagem C-B-E (o 2N2222 é E-B-C)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-interface">Interface</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botão de pulso 16 mm</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 6,00</td>
+<td>INICIAR</td>
+</tr>
+<tr>
+<td>Chave KCD11</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 2,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V</td>
+<td>1</td>
+<td>kit do governo / escola</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-fixação">Fixação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parafusos M3 e M2 (kit)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 20,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Espaçadores M2,5 x 6 mm + parafusos</td>
+<td>4</td>
+<td>comprar</td>
+<td>R$ 4,00</td>
+<td>Pi no andar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-impressão">Impressão</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filamento PLA</td>
+<td>200 g</td>
+<td>kit do governo / escola</td>
+<td>R$ 100,00</td>
+<td>~200 g (preço por kg)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-visão">Visão</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 5 (2 GB ou 4 GB)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 915,00</td>
+<td>RoboCore set/2026: 2 GB R$ 914,90, 4 GB R$ 1.574,90 (esgotados); ou um Pi 4 4 GB da escola</td>
+</tr>
+<tr>
+<td>Cooler ativo oficial do Pi 5</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 49,90</td>
+<td>RoboCore R$ 49,90; sem ele o Pi 5 reduz o clock</td>
+</tr>
+<tr>
+<td>Cartão microSD 32 GB A1/A2</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 40,00</td>
+<td></td>
+</tr>
+<tr>
+<td>Câmera OV5647 grande-angular 160°</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 90,00</td>
+<td>a Rev 1.3 comum (R$ 49,90) tem lente de ~54°: estreita demais</td>
+</tr>
+<tr>
+<td>Cabo flat de câmera para Pi 5 (22 -&gt; 15 vias, 200 mm)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 15,00</td>
+<td>o Pi 5 usa o conector estreito</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-fiação">Fiação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qtd</th>
+<th>Origem</th>
+<th>Preço unit. (estim.)</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabo USB-A -&gt; USB-C curto (20 cm)</td>
+<td>1</td>
+<td>comprar</td>
+<td>R$ 15,00</td>
+<td>Pi -&gt; ESP32-S3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="materiais-quanto-sai">Quanto sai</h3>
+<ul>
+<li><strong>Para comprar agora:</strong> R$ 1.720,40 (itens marcados "comprar"; o que vier da escola ou do kit não entra na conta).</li>
+<li><strong>Opcional:</strong> R$ 20,00.</li>
+<li><strong>A mais em relação ao Robô 3:</strong> R$ 1.305,90 (quem já montou o Robô 3 compra só o Pi, a câmera, o step-down de 5 A, a LiPo maior e os cabos). Com um Pi 4 emprestado da escola, tire o preço do Pi 5 dessa conta.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/LISTA_DE_MATERIAIS.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/LISTA_DE_MATERIAIS.md</a></p></section><section id="eletrica"><div class="olho">Elétrica</div><h2>Diagramas elétricos</h2><p class="nota">Gerados de <code>especificacao.py</code>. Clique para abrir em tamanho grande. A tabela de pinos está na <a href="#pinos">próxima seção</a>.</p><div class="pilha"><figure class="cartao fig"><a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg" alt="Arquitetura: quem decide e quem executa"></a><figcaption>Arquitetura: quem decide e quem executa · <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/arquitetura.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg" alt="Esquema de ligações: cada pino da placa até o componente"></a><figcaption>Esquema de ligações: cada pino da placa até o componente · <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg" alt="Alimentação: da bateria até cada placa"></a><figcaption>Alimentação: da bateria até cada placa · <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure><figure class="cartao fig"><a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/placa_ilhada.svg" target="_blank" rel="noopener"><img loading="lazy" src="arquivos/04-robo4-visao-raspberry-pi/eletrica/placa_ilhada.svg" alt="Placa ilhada: onde soldar cada coisa"></a><figcaption>Placa ilhada: onde soldar cada coisa · <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/placa_ilhada.svg" target="_blank" rel="noopener">abrir em tamanho grande</a></figcaption></figure></div></section><section id="pinos" class="md"><div class="olho">Pinos</div><h2>Pinos do Robô 4 - Visão</h2><p>Placa: <strong>ESP32-S3-DevKitC-1</strong>. Arquivo gerado a partir de <code>especificacao.py</code> (mude lá e rode <code>05-comum/gerar_documentos.py</code>).</p>
+<p>Desenho: <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/esquema_ligacoes.svg">esquema_ligacoes.svg</a> · alimentação: <a href="arquivos/04-robo4-visao-raspberry-pi/eletrica/alimentacao.svg">alimentacao.svg</a></p>
+<h3 id="pinos-por-pino-da-placa">Por pino da placa</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pino da placa</th>
+<th>Componente</th>
+<th>Pino do componente</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO 4</td>
+<td>Barra QTR-8A</td>
+<td>OUT4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 5</td>
+<td>Barra QTR-8A</td>
+<td>OUT5</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 6</td>
+<td>Barra QTR-8A</td>
+<td>OUT6</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 7</td>
+<td>Barra QTR-8A</td>
+<td>OUT7</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 15</td>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>SDA</td>
+<td>I2C0</td>
+</tr>
+<tr>
+<td>GPIO 16</td>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 17</td>
+<td>MPU6050 (GY-521)</td>
+<td>SDA</td>
+<td>I2C1 sozinho, 0x68</td>
+</tr>
+<tr>
+<td>GPIO 18</td>
+<td>MPU6050 (GY-521)</td>
+<td>SCL</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 8</td>
+<td>Barra QTR-8A</td>
+<td>OUT8</td>
+<td>ponta direita</td>
+</tr>
+<tr>
+<td>GPIO 3</td>
+<td>Barra QTR-8A</td>
+<td>OUT3</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 9</td>
+<td>Contatos de cobre (vítima viva)</td>
+<td>tira do mordente direito</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 10</td>
+<td>Divisor da bateria</td>
+<td>meio do divisor</td>
+<td>22k do BAT, 10k ao GND</td>
+</tr>
+<tr>
+<td>GPIO 11</td>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AIN1+BIN1</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 12</td>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AIN2+BIN2</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 13</td>
+<td>TB6612 direita (canais juntos)</td>
+<td>AIN1+BIN1</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 14</td>
+<td>TB6612 direita (canais juntos)</td>
+<td>AIN2+BIN2</td>
+<td>PWM</td>
+</tr>
+<tr>
+<td>GPIO 1</td>
+<td>Barra QTR-8A</td>
+<td>OUT1</td>
+<td>ponta esquerda</td>
+</tr>
+<tr>
+<td>GPIO 2</td>
+<td>Barra QTR-8A</td>
+<td>OUT2</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 41</td>
+<td>Microchave (bola na garra)</td>
+<td>NA</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 40</td>
+<td>Servo da pinça (SG90)</td>
+<td>sinal</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 39</td>
+<td>Servo do braço (MG90S)</td>
+<td>sinal</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO 45</td>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>base do BC337</td>
+<td>1 kΩ em série; fica em 0 no boot</td>
+</tr>
+<tr>
+<td>GPIO 48</td>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 1</td>
+<td>INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>GPIO 47</td>
+<td>HC-SR04 frente</td>
+<td>ECHO</td>
+<td>divisor 1k/2k2</td>
+</tr>
+<tr>
+<td>GPIO 21</td>
+<td>HC-SR04 frente</td>
+<td>TRIG</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pinos livres: 46, TX/43, RX/44, 42, 38, 37, 36, 35, 0, 20, 19.</p>
+<h3 id="pinos-alimentação-de-cada-componente">Alimentação de cada componente</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Pino</th>
+<th>Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra QTR-8A</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Barra QTR-8A</td>
+<td>LEDON</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Barra QTR-8A</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>PWMA+PWMB, STBY</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>VM</td>
+<td>BAT (LiPo 2S depois da chave)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 esquerda (canais juntos)</td>
+<td>AO1+BO1 / AO2+BO2</td>
+<td>2 N20 esquerdos</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>PWMA+PWMB, STBY</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>VM</td>
+<td>BAT (LiPo 2S depois da chave)</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>TB6612 direita (canais juntos)</td>
+<td>AO1+BO1 / AO2+BO2</td>
+<td>2 N20 direitos</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>VIN</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 0</td>
+<td>TCS34725 chão esquerdo</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 1</td>
+<td>TCS34725 chão direito</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 2</td>
+<td>TCS34725 frente (triângulo)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 3</td>
+<td>VL53L0X frente (vítima)</td>
+</tr>
+<tr>
+<td>Multiplexador TCA9548A (0x70)</td>
+<td>canal 4</td>
+<td>VL53L0X lado (parede)</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>VCC</td>
+<td>3,3V (pino 3V3 do ESP32-S3 (sensores))</td>
+</tr>
+<tr>
+<td>MPU6050 (GY-521)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>HC-SR04 frente</td>
+<td>VCC</td>
+<td>5V (step-down 1 (HC-SR04). O S3 é alimentado pelo USB do Pi)</td>
+</tr>
+<tr>
+<td>HC-SR04 frente</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Servo do braço (MG90S)</td>
+<td>V+</td>
+<td>5V servos (mesmo step-down, fio grosso até os servos)</td>
+</tr>
+<tr>
+<td>Servo do braço (MG90S)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Servo da pinça (SG90)</td>
+<td>V+</td>
+<td>5V servos (mesmo step-down, fio grosso até os servos)</td>
+</tr>
+<tr>
+<td>Servo da pinça (SG90)</td>
+<td>GND</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Microchave (bola na garra)</td>
+<td>COM</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Contatos de cobre (vítima viva)</td>
+<td>tira do mordente esquerdo</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Botão INICIAR (16 mm)</td>
+<td>terminal 2</td>
+<td>GND (terra comum)</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>+ do buzzer</td>
+<td>5V (step-down 1 (HC-SR04). O S3 é alimentado pelo USB do Pi)</td>
+</tr>
+<tr>
+<td>Buzzer ativo 5 V + transistor BC337</td>
+<td>emissor do BC337</td>
+<td>GND (terra comum)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pinos-cuidados">Cuidados</h3>
+<ul>
+<li>NÃO ligue o step-down no pino 5V do ESP32-S3: ele já recebe 5 V pelo cabo USB do Pi. Duas fontes juntas brigam.</li>
+<li>O cabo USB (Pi -&gt; conector 'UART' do S3) leva energia, os comandos e serve para gravar o ESP32 pelo próprio Pi.</li>
+<li>Cada TB6612 comanda um lado com os 2 canais em paralelo (AIN1+BIN1, AIN2+BIN2, AO1+BO1, AO2+BO2): até 2,4 A por lado.</li>
+<li>5 sensores I2C têm o mesmo endereço (0x29): ficam atrás do TCA9548A. O MPU6050 fica sozinho no segundo I2C (giro rápido).</li>
+<li>GPIO 35, 36 e 37 são da PSRAM (placa N16R8): não usar. GPIO 19 e 20 são o USB nativo: grave pelo conector 'UART'.</li>
+<li>LED RGB da placa: GPIO 38 (v1.1) ou 48 (v1.0 e vários clones). Se o seu for no 48, passe o botão para o GPIO 42.</li>
+<li>QTR-8A e sensores no 3,3 V. ECHO com divisor 1 kΩ/2,2 kΩ (5 V vira 3,4 V). Bateria: 22 kΩ/10 kΩ (8,4 V vira 2,6 V).</li>
+<li>Buzzer de 5 V pelo transistor BC337 (base no GPIO 45 por 1 kΩ): direto no pino de 3,3 V ele apita fraco (ou nem apita) e puxa ~20 mA do pino.</li>
+</ul><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/eletrica/PINOS.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/eletrica/PINOS.md</a></p></section><section id="calculos" class="md"><div class="olho">Cálculos</div><h2>Memória de cálculo do Robô 4 - Visão</h2><p>Contas que decidem o projeto, com fórmula, números e fonte. Refaça com as medidas do robô montado (massa na balança, tensão da bateria no multímetro). Gerado por <code>05-comum/gerar_documentos.py</code>.</p>
+<h3 id="calculos-1-dados-de-entrada">1. Dados de entrada</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Valor</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Massa do robô</td>
+<td>635 g</td>
+<td>estimada pelo CAD (impressas pelo volume, compradas pelo catálogo)</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>N20 300 rpm (6 V): 300 rpm e 1,7 kgf.cm travado a 6 V</td>
+<td>RoboCore, micro motor 6 V 300 rpm (100:1)</td>
+</tr>
+<tr>
+<td>Motores</td>
+<td>4</td>
+<td>projeto</td>
+</tr>
+<tr>
+<td>Roda</td>
+<td>Ø 43 mm</td>
+<td>anúncio / kit</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>TB6612FNG (canais em paralelo)</td>
+<td>Toshiba TB6612FNG: 1,2 A por canal; em paralelo, 2,4 A</td>
+</tr>
+<tr>
+<td>Bateria</td>
+<td>LiPo 2S 2200 mAh: 8,4 V cheia, 7,4 V nominal, 6,6 V vazia</td>
+<td>química Li-ion/LiPo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="calculos-2-tensão-que-chega-no-motor">2. Tensão que chega no motor</h3>
+<p>A TB6612FNG (canais em paralelo) usa MOSFET: perde pouco (0,25 Ω). A bateria passa quase inteira.</p>
+<ul>
+<li>Motor de 6 V com bateria cheia (8,4 V): <strong>PWM máximo 71 %</strong> (= 6 / 8,4). Na nominal (7,4 V), 81 %.</li>
+<li>Acima disso o motor gira mais rápido, mas esquenta e gasta a caixa de redução mais cedo. É um teto no código, não uma peça.</li>
+<li>No fim da bateria (6,6 V) o teto sobe sozinho: a compensação é <code>duty = duty_ref × V_ref / V_bat</code> (proporcional, porque a queda do MOSFET é pequena).</li>
+</ul>
+<h3 id="calculos-3-subir-a-rampa-de-25-a-regra-dá-1-conta-com-26">3. Subir a rampa de 25° (a regra dá ±1°: conta com 26°)</h3>
+<pre><code>F = m·g·(sen θ + Crr·cos θ) = 0,635 × 9,81 × (sen 26° + 0,03 × cos 26°) = 2,90 N
+torque por motor = F × r / n = 2,90 × 21,5 mm / 4 = 15,6 mN.m (0,16 kgf.cm)
+torque travado a 6,0 V = 1,7 × 6,0/6 = 1,70 kgf.cm
+uso = 9 % do torque travado
+velocidade na rampa ≈ 272 rpm × π × 43 mm = 0,61 m/s
+corrente por motor na rampa ≈ 0,26 A
+aderência disponível (μ ≈ 0,8, as 4 rodas tracionando) = 4,48 N  contra 2,90 N pedidos
+</code></pre>
+<p><strong>Resultado:</strong> sobe com folga (9 % do torque travado; bom é ficar abaixo de ~50 %). A aderência sobra (1,5 vezes a força pedida).</p>
+<p>Crr = 0,03 é a resistência ao rolamento de borracha em MDF (estimativa); μ = 0,8 é borracha em MDF limpo (estimativa: meça inclinando o ladrilho até o robô escorregar, μ = tan do ângulo).</p>
+<h3 id="calculos-4-velocidade-no-plano">4. Velocidade no plano</h3>
+<ul>
+<li>Máxima teórica (sem carga, PWM no teto): 300 rpm × π × 43 mm = <strong>0,68 m/s</strong>.</li>
+<li>Seguindo linha, o normal é 30 a 60 % disso. O percurso tem uns 3 a 5 m de linha: com 0,25 m/s são 12 a 20 s andando, e o resto dos 5 minutos vai em verde, obstáculo, rampa e resgate.</li>
+</ul>
+<h3 id="calculos-5-correntes-e-reguladores">5. Correntes e reguladores</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Carga no 5 V</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HC-SR04</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2 servos parados</td>
+<td>20</td>
+</tr>
+<tr>
+<td>buzzer (quando apita)</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Total contínuo</strong></td>
+<td><strong>65</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>step-down 5 V 3 A: pico de 1,47 A no 5 V (servos movendo). Um step-down de 3 A aguenta. Na bateria isso vira ~1,16 A (eficiência ~85 %).</li>
+</ul>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Carga no 3,3 V</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-S3 sem Wi-Fi</td>
+<td>100</td>
+</tr>
+<tr>
+<td>QTR-8A a 3,3 V</td>
+<td>60</td>
+</tr>
+<tr>
+<td>3 TCS34725 com LED</td>
+<td>45</td>
+</tr>
+<tr>
+<td>2 VL53L0X medindo</td>
+<td>40</td>
+</tr>
+<tr>
+<td>MPU6050 + TCA9548A</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>251</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>O regulador de 3,3 V da placa dá ~600 mA a 1 A: 251 mA cabem.</p>
+</li>
+<li>
+<p>Motores: ~0,13 A cada andando reto no plano (resistência ao rolamento), ~0,26 A cada na rampa, 1,60 A travado. Arrancada e curva no lugar puxam mais que o plano, por isso a autonomia abaixo usa a corrente da rampa (conta pessimista).</p>
+</li>
+<li>Por canal do driver (2 motor(es)): travado = 3,20 A contra 2,4 A contínuos. Travar é exceção (empurrando parede); o código deve cortar o motor se a roda parar por mais de 1 s.</li>
+</ul>
+<h3 id="calculos-6-quanto-a-bateria-dura">6. Quanto a bateria dura</h3>
+<pre><code>corrente média ≈ 2,37 A (motores com a corrente da rampa + eletrônica + Pi 1,28 A)
+autonomia ≈ 2.200 mAh × 0,8 / 2.375 mA = 44 minutos
+</code></pre>
+<p>Uma rodada da OBR tem 5 minutos: dá ~9 rodadas contínuas por carga. Leve bateria carregada para cada rodada e meça a tensão antes (não largue com a bateria perto do vazio).</p>
+<h3 id="calculos-7-servo-do-braço-da-garra">7. Servo do braço da garra</h3>
+<pre><code>momento com o braço na horizontal = vítima 80 g × 7,15 cm + garra ~30 g × 5,5 cm
+= 572 + 165 = 737 gf.cm = 0,74 kgf.cm
+MG90S no braço: 1,8 kgf.cm a 4,8 V -&gt; uso de 41 %
+</code></pre>
+<p>A vítima pesa no máximo 80 g (manual, p. 42). O MG90S e o SG90 têm o mesmo torque a 4,8 V; o MG90S vai no braço porque a engrenagem de metal não espana quando a garra bate em algo.</p>
+<h3 id="calculos-8-divisores-de-tensão-placas-de-33-v">8. Divisores de tensão (placas de 3,3 V)</h3>
+<ul>
+<li>ECHO do HC-SR04 (5 V) no ESP32: <code>5 V × 2,2k / (1k + 2,2k) = 3,44 V</code> (entrada aguenta 3,6 V).</li>
+<li>Bateria no ADC: <code>8,4 V × 10k / (22k + 10k) = 2,62 V</code> com ela cheia; vazia (6,6 V) vira 2,06 V. Fica na faixa em que o ADC do ESP32 é linear (até ~2,9 V com atenuação de 11 dB). Corrente no divisor: 0,26 mA, nada para a bateria.</li>
+</ul>
+<h3 id="calculos-9-tamanho-contra-a-arena">9. Tamanho contra a arena</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Robô</th>
+<th>Limite</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largura</td>
+<td>157 mm</td>
+<td>passagem ~230 mm livres (meta 190)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Altura</td>
+<td>159 mm</td>
+<td>passagem ~240 mm livres, ponte 250 mm (meta 200)</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Comprimento</td>
+<td>195 mm</td>
+<td>sem limite, mas cabe no ladrilho de 300 mm</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Raio de giro</td>
+<td>113 mm (Câmera OV5647 160°)</td>
+<td>linha a 115 mm da parede (100 na Nacional)</td>
+<td>ok</td>
+</tr>
+</tbody>
+</table></div>
+<p>O raio de giro é a maior distância de uma peça até o centro do giro no lugar. Se ele passa de 115 mm, fazer curva de 90° girando parado perto de uma parede pode raspar. Saída no código: girar andando (uma roda mais rápida que a outra) quando o ultrassom lateral indicar parede perto.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/CALCULOS.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/CALCULOS.md</a></p></section><section id="codigo" class="md"><div class="olho">Código</div><h2>Código do Robô 4 — roteiro (o programa é da equipe)</h2><p>Esta pasta ainda não tem código, de propósito: o manual da OBR diz que a programação deve ser <strong>fruto do trabalho dos estudantes da equipe</strong> (p. 8 e p. 56), e proíbe câmeras com reconhecimento pronto (p. 13). Aqui está o caminho. São dois programas: um em Python no Raspberry Pi (visão e decisão) e um sketch da Arduino IDE no ESP32-S3 (motores, sensores, garra).</p>
+<h3 id="codigo-1-preparar-o-raspberry-pi">1. Preparar o Raspberry Pi</h3>
+<ol>
+<li><strong>Sistema:</strong> no Raspberry Pi Imager, grave o <strong>Raspberry Pi OS Lite (64 bits)</strong> num cartão de 32 GB. Nas opções do Imager, crie usuário e senha e ligue o SSH.</li>
+<li><strong>Acesso para programar:</strong> cabo de rede direto do notebook ao Pi (SSH em <code>ssh usuario@nome-do-pi.local</code>) ou monitor e teclado. Wi-Fi só em casa ou na escola, <strong>nunca</strong> no cartão de competição.</li>
+<li><strong>Pacotes:</strong>
+   <code>sudo apt update &amp;&amp; sudo apt full-upgrade
+   sudo apt install python3-picamera2 --no-install-recommends
+   sudo apt install python3-opencv python3-numpy python3-serial</code></li>
+<li><strong>Câmera:</strong> <code>rpicam-hello --list-cameras</code> tem que listar a OV5647. No Pi 5 o cabo vai na porta CAM (conector estreito, cabo de 22 vias).</li>
+<li><strong>Energia sem fonte oficial</strong> (o Pi é alimentado pelo step-down 2 via cabo USB-C sem negociação): em <code>/boot/firmware/config.txt</code> acrescente <code>usb_max_current_enable=1</code>, e com <code>sudo rpi-eeprom-config --edit</code> acrescente <code>PSU_MAX_CURRENT=5000</code>. Depois confira <code>vcgencmd get_throttled</code> → <code>throttled=0x0</code> com o robô andando.</li>
+<li><strong>Rádio desligado (obrigatório na competição):</strong> no mesmo <code>config.txt</code>,
+   <code>dtoverlay=disable-wifi
+   dtoverlay=disable-bt</code>
+   Reinicie e confira: <code>ip link</code> sem <code>wlan0</code> e <code>rfkill list</code> sem nenhum Wi-Fi ou Bluetooth. É isso que se mostra ao juiz (p. 12).</li>
+<li><strong>Iniciar sozinho:</strong> um serviço do systemd que roda o programa no boot e espera o botão.</li>
+<li><strong>Modo só leitura:</strong> <code>sudo raspi-config</code> → Performance Options → Overlay File System → ligar. Assim, desligar a chave no meio não corrompe o cartão. Para atualizar o programa, desligue o overlay, atualize e ligue de novo.</li>
+<li><strong>Cartão reserva:</strong> depois que tudo funcionar, copie a imagem do cartão (Win32 Disk Imager ou <code>dd</code>) para outro cartão.</li>
+</ol>
+<h3 id="codigo-2-preparar-o-esp32-s3">2. Preparar o ESP32-S3</h3>
+<p>Igual ao <a href="robo3.html#codigo">Robô 3</a> (placa "ESP32S3 Dev Module", 16 MB, OPI PSRAM, USB CDC On Boot desligado). Grave pelo notebook com a <strong>Arduino IDE</strong>, com o cabo no conector "UART" do S3. Com o robô montado, dá para gravar pelo próprio Pi: exporte o binário (Sketch → Exportar binário compilado) e use <code>esptool</code> no Pi.</p>
+<h3 id="codigo-3-o-protocolo-entre-o-pi-e-o-esp32">3. O protocolo entre o Pi e o ESP32</h3>
+<p>Pelo cabo USB, como porta serial (no Pi, <code>/dev/ttyUSB0</code> ou <code>/dev/ttyACM0</code>, conforme o chip USB da placa; use o nome fixo de <code>/dev/serial/by-id/</code>). Linhas de texto são fáceis de depurar; comece assim e só otimize se precisar.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Direção</th>
+<th>Exemplo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pi → S3</td>
+<td><code>M 350 -120</code></td>
+<td>velocidade esquerda e direita (−1000 a 1000)</td>
+</tr>
+<tr>
+<td>Pi → S3</td>
+<td><code>G P</code></td>
+<td>garra: P pegar, S soltar, C carregar, A abrir, F fechar</td>
+</tr>
+<tr>
+<td>Pi → S3</td>
+<td><code>B 2</code></td>
+<td>apitar 2 vezes</td>
+</tr>
+<tr>
+<td>Pi → S3</td>
+<td><code>Z</code></td>
+<td>zerar o ângulo do giroscópio</td>
+</tr>
+<tr>
+<td>S3 → Pi</td>
+<td><code>S ...</code> (a cada 20 ms)</td>
+<td>barra (8 valores), cores (chão e frente), lasers, ultrassom, ângulos, bateria, botão, microchave, cobre</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regra de segurança no S3:</strong> se passar <strong>300 ms</strong> sem nenhum comando do Pi, pare os motores. O Pi manda pelo menos um <code>M</code> a cada 100 ms, mesmo parado (<code>M 0 0</code>). Teste puxando o cabo com o robô no apoio.</p>
+<h3 id="codigo-4-visão-como-começar">4. Visão: como começar</h3>
+<ul>
+<li><code>Picamera2</code> com um stream pequeno (320 x 240, formato YUV420 ou RGB888) a 30 quadros/s ou mais. Converta para HSV só a região que interessa.</li>
+<li><strong>Linha:</strong> limiar no brilho (V do HSV), máscara da parte de baixo da imagem (frente do robô), centro da linha em 3 faixas horizontais.</li>
+<li><strong>Cores (verde, vermelho, prata):</strong> limiares em HSV <strong>calibrados na arena</strong>. Guarde os limiares num arquivo e tenha uma rotina de calibração pelo botão.</li>
+<li><strong>Vítimas:</strong> preta = contorno escuro redondo (<code>cv2.findContours</code> + circularidade); prata = contorno redondo com brilho forte. <code>cv2.HoughCircles</code> ajuda, mas é mais lento: meça.</li>
+<li><strong>Lente de 160°:</strong> a imagem é curva nas bordas. Para seguir linha dá para usar como está. Para medir posição na sala, calibre a lente uma vez (<code>cv2.fisheye.calibrate</code> com um tabuleiro de xadrez impresso) e guarde os parâmetros.</li>
+<li><strong>Meça o tempo</strong> de cada etapa (<code>time.perf_counter()</code>). O quadro inteiro tem que ficar abaixo de ~40 ms.</li>
+<li><strong>Reconhecimento é de vocês:</strong> OpenCV com regras que vocês escreveram. Não use modelo treinado por outras pessoas (regra de autoria, p. 8, e de câmera sem reconhecimento pronto, p. 13).</li>
+</ul>
+<h3 id="codigo-5-testes-por-peça-fase-0">5. Testes por peça (fase 0)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Onde</th>
+<th>O que conferir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>teste_camera.py</code></td>
+<td>Pi</td>
+<td>imagem ao vivo por SSH (salve quadros em arquivo), 30 quadros/s</td>
+</tr>
+<tr>
+<td><code>teste_serial.py</code></td>
+<td>Pi</td>
+<td>recebe as linhas <code>S</code> do S3 e manda <code>M</code></td>
+</tr>
+<tr>
+<td><code>teste_parada</code></td>
+<td>S3 + Pi</td>
+<td>puxar o USB para o robô em até 300 ms</td>
+</tr>
+<tr>
+<td><code>teste_cores.py</code></td>
+<td>Pi</td>
+<td>limiares de verde, vermelho, preto e prata na luz da sala</td>
+</tr>
+<tr>
+<td><code>teste_vitimas.py</code></td>
+<td>Pi</td>
+<td>acha bola preta e prata a 20, 50 e 80 cm</td>
+</tr>
+<tr>
+<td>os testes do Robô 3</td>
+<td>S3</td>
+<td>motores, barra, cores, lasers, garra</td>
+</tr>
+</tbody>
+</table></div><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/codigo/LEIA-ME.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/codigo/LEIA-ME.md</a></p></section><section id="tresd" class="md"><div class="olho">Arquivos 3D</div><h2>3D do Robô 4</h2><div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pasta / arquivo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imprimir/</code></td>
+<td>as 17 peças em STL (R4-01 a R4-14 = peças do Robô 3; R4-15 a R4-17 = andar do Pi, colunas e cunha da câmera)</td>
+</tr>
+<tr>
+<td><code>montagem/robo4_montado.glb</code></td>
+<td>robô inteiro colorido (abre no Visualizador 3D do Windows e no site)</td>
+</tr>
+<tr>
+<td><code>montagem/robo4_montado.stl</code></td>
+<td>robô inteiro num STL só</td>
+</tr>
+<tr>
+<td><code>montagem/robo4_pecas.json</code></td>
+<td>lista das peças com passo da montagem (usada pelo site)</td>
+</tr>
+<tr>
+<td><code>conferencia.json</code></td>
+<td>tamanho, massa, centro de massa, raio de giro, peças fechadas e interferências</td>
+</tr>
+<tr>
+<td><code>gerar_robo4.py</code></td>
+<td>o gerador: importa <code>../../03-robo3-avancado-esp32s3/3d/gerar_robo3.py</code> e acrescenta o Pi e a câmera</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-como-imprimir">Como imprimir</h3>
+<p>PLA, bico 0,4 mm, camada 0,2 mm, 4 paredes, 25 % de preenchimento. As peças R4-01 a R4-14 seguem a <a href="robo3.html#tresd">tabela do Robô 3</a> (o tampo R4-05 tem 4 furos a mais para as colunas do Pi e 1 para a cunha). As novas:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd</th>
+<th>Tamanho na mesa (mm)</th>
+<th>Massa</th>
+<th>Orientação</th>
+<th>Suporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4-15 Andar do Raspberry Pi</td>
+<td>1</td>
+<td>96 x 86 x 5</td>
+<td>19 g</td>
+<td>face de baixo na mesa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R4-16 Coluna do Pi</td>
+<td>4</td>
+<td>9 x 9 x 35</td>
+<td>2 g</td>
+<td>em pé</td>
+<td>não</td>
+</tr>
+<tr>
+<td>R4-17 Suporte da câmera (cunha)</td>
+<td>1</td>
+<td>37 x 34 x 25</td>
+<td>9 g</td>
+<td>deitada de lado (perfil na mesa)</td>
+<td>não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total do robô ~228 g de PLA.</p>
+<h3 id="tresd-cotas-para-conferir">Cotas para CONFERIR</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Valor no projeto</th>
+<th>Onde muda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Câmera OV5647 160°</td>
+<td>placa 25 x 24 mm, lente a 8,5 mm da borda, furos a 21 x 13,5 mm, 18 mm de altura (desenho da Seeed, HBV-RPI1509B-160)</td>
+<td><code>componentes.camera_pi</code> e <code>furos_cam</code> em <code>suporte_camera()</code></td>
+</tr>
+<tr>
+<td>LiPo 2S 2200 mAh</td>
+<td>105 x 34 x 18 mm, 120 g</td>
+<td><code>LIPO_R4</code></td>
+</tr>
+<tr>
+<td>Step-down de 5 A (XL4005)</td>
+<td>~54 x 23,5 x 18 mm</td>
+<td><code>componentes.buck_5a</code></td>
+</tr>
+<tr>
+<td>Raspberry Pi 5 + cooler</td>
+<td>furos 58 x 49 mm (desenho oficial)</td>
+<td><code>componentes.raspberry_pi</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tresd-as-conferências-deste-robô">As conferências deste robô</h3>
+<p>Além das do Robô 3 (peças fechadas, interferências, garra nas posições de pegar e soltar), o gerador confere a <strong>câmera contra a garra</strong> nas 3 posições (carregar, pegar, soltar). E o raio de giro: com a lente de 18 mm, a câmera é a peça mais longe do centro (113,4 mm). Ela foi recuada até ficar abaixo dos 115 mm da regra; se mudar <code>CAM_POS</code> para a frente, confira o raio de giro no <code>conferencia.json</code>.</p>
+<h3 id="tresd-gerar-de-novo">Gerar de novo</h3>
+<pre><code>cd 04-robo4-visao-raspberry-pi/3d
+python gerar_robo4.py            (tudo)
+python gerar_robo4.py --rapido   (sem imagens)
+</code></pre>
+<h3 id="tresd-coordenadas">Coordenadas</h3>
+<p>As do Robô 3. Andar do Pi em cima de colunas de 35 mm apoiadas no tampo; centro da lente da câmera em (−60, 74, 92) mm, inclinada 40° para baixo.</p><p class="fonte">Arquivo: <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/blob/main/04-robo4-visao-raspberry-pi/3d/LEIA-ME.md" target="_blank" rel="noopener">04-robo4-visao-raspberry-pi/3d/LEIA-ME.md</a></p></section><script type="module">
+import { iniciarRobo } from "./assets/visualizador3d.js";
+iniciarRobo(document.getElementById("v3d"), { glb: "arquivos/04-robo4-visao-raspberry-pi/3d/montagem/robo4_montado.glb", pecas: "arquivos/04-robo4-visao-raspberry-pi/3d/montagem/robo4_pecas.json" })
+  .catch((e) => { console.warn(e); document.getElementById("v3d").classList.add("sem3d"); });
+</script>
+</main>
+<footer>
+  <p>Todos os arquivos (STL, 3D montado, esquemas, listas e geradores) estão no repositório:
+  <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">github.com/murilo999-666/OBR-seguidor-de-linha</a>.</p>
+  <p class="pequeno">Página gerada por <code>05-comum/gerar_site.py</code> a partir dos Markdown do repositório.
+  Regras: Manual de Regras OBR 2026 v1.1 (julho/2026).</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

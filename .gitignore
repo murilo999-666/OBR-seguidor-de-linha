@@ -3,3 +3,11 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Python
+__pycache__/
+*.pyc
+
+# ficam só no computador: bibliotecas de terceiros (o LEIA-ME diz de onde baixar) e rascunhos
+06-codigo-2026/bibliotecas/
+06-codigo-2026/rascunhos-maio-junho/

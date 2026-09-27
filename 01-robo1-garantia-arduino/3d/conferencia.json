@@ -1,0 +1,139 @@
+{
+ "robo": "Robô 1 - Garantia (Arduino)",
+ "dimensoes_mm": {
+  "largura": 166.0,
+  "comprimento": 191.5,
+  "altura": 134.1
+ },
+ "massa_estimada_g": 607.0,
+ "centro_de_massa_mm": [
+  -0.4,
+  3.3,
+  48.1
+ ],
+ "raio_de_giro_mm": {
+  "valor": 122.8,
+  "peca_mais_longe": "Roda dianteiro esquerdo",
+  "pivo": [
+   0.0,
+   0.0
+  ]
+ },
+ "menor_altura_ao_chao_mm": {
+  "valor": 4.0,
+  "peca": "Bloco de sensores"
+ },
+ "regras": {
+  "cabe_na_passagem_230x240": 1.0,
+  "dentro_da_meta_190x200": 1.0,
+  "gira_sem_raspar_parede_a_115mm": false,
+  "gira_sem_raspar_parede_a_100mm": false
+ },
+ "pecas_impressas": [
+  {
+   "codigo": "R1-01",
+   "nome": "Placa base",
+   "quantidade": 1,
+   "dim_mm": [
+    112.0,
+    185.0,
+    23.1
+   ],
+   "volume_cm3": 72.5,
+   "massa_g": 67.1,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir de cabeça para baixo (berços para cima), sem suporte. 4 paredes, 25%."
+  },
+  {
+   "codigo": "R1-02",
+   "nome": "Bloco de sensores",
+   "quantidade": 1,
+   "dim_mm": [
+    66.0,
+    74.0,
+    40.1
+   ],
+   "volume_cm3": 37.8,
+   "massa_g": 29.6,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir com o patim (fundo) na mesa. Sem suporte."
+  },
+  {
+   "codigo": "R1-05",
+   "nome": "Suporte do ultrassom",
+   "quantidade": 1,
+   "dim_mm": [
+    52.0,
+    27.9,
+    14.0
+   ],
+   "volume_cm3": 4.9,
+   "massa_g": 5.0,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitado, com a face da frente na mesa."
+  },
+  {
+   "codigo": "R1-06",
+   "nome": "Coluna",
+   "quantidade": 4,
+   "dim_mm": [
+    9.0,
+    9.0,
+    32.0
+   ],
+   "volume_cm3": 1.9,
+   "massa_g": 1.6,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir em pé. Pode trocar por espaçador M3 x 30."
+  },
+  {
+   "codigo": "R1-03",
+   "nome": "Tampo",
+   "quantidade": 1,
+   "dim_mm": [
+    112.0,
+    160.0,
+    7.0
+   ],
+   "volume_cm3": 49.2,
+   "massa_g": 44.3,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir com a face de baixo na mesa."
+  },
+  {
+   "codigo": "R1-04",
+   "nome": "Alça",
+   "quantidade": 1,
+   "dim_mm": [
+    106.0,
+    52.0,
+    12.0
+   ],
+   "volume_cm3": 14.1,
+   "massa_g": 10.3,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitada (arco na mesa), sem suporte."
+  }
+ ],
+ "interferencias": [],
+ "arquivos_stl": [
+  "R1-01_placa_base.stl",
+  "R1-02_bloco_de_sensores.stl",
+  "R1-05_suporte_do_ultrassom.stl",
+  "R1-06_coluna_x4.stl",
+  "R1-03_tampo.stl",
+  "R1-04_alca.stl"
+ ]
+}

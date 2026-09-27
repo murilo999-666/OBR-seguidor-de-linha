@@ -1,0 +1,672 @@
+{
+ "robo": "Robô 1 - Garantia (Arduino)",
+ "etapas": {
+  "1": "Motores TT nos berços da placa base, 2 abraçadeiras por motor",
+  "2": "Rodas",
+  "3": "Sensores de chão no bloco e bloco embaixo da placa base",
+  "4": "Suporte do ultrassom e HC-SR04",
+  "5": "Ponte H L298N, bateria (2x 18650) e MPU6050 em cima da base",
+  "6": "Colunas",
+  "7": "Tampo com Arduino Uno, mini protoboard, botão, chave e buzzer",
+  "8": "Alça"
+ },
+ "itens": [
+  {
+   "nome": "Placa base",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R1-01",
+   "explode": [
+    0.0,
+    0.0,
+    -35.0
+   ],
+   "nos": [
+    "i000_0"
+   ],
+   "centro": [
+    0.0,
+    8.5,
+    35.55
+   ]
+  },
+  {
+   "nome": "Motor TT dianteiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    -40.0,
+    0.0,
+    -40.0
+   ],
+   "nos": [
+    "i001_0",
+    "i001_1",
+    "i001_2",
+    "i001_3"
+   ],
+   "centro": [
+    -45.6,
+    39.1,
+    32.5
+   ]
+  },
+  {
+   "nome": "Roda dianteiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    -70.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i002_0",
+    "i002_1"
+   ],
+   "centro": [
+    -70.0,
+    58.0,
+    32.5
+   ]
+  },
+  {
+   "nome": "Motor TT dianteiro direito",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    40.0,
+    0.0,
+    -40.0
+   ],
+   "nos": [
+    "i003_0",
+    "i003_1",
+    "i003_2",
+    "i003_3"
+   ],
+   "centro": [
+    45.6,
+    39.1,
+    32.5
+   ]
+  },
+  {
+   "nome": "Roda dianteiro direito",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    70.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i004_0",
+    "i004_1"
+   ],
+   "centro": [
+    70.0,
+    58.0,
+    32.5
+   ]
+  },
+  {
+   "nome": "Motor TT traseiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    -40.0,
+    0.0,
+    -40.0
+   ],
+   "nos": [
+    "i005_0",
+    "i005_1",
+    "i005_2",
+    "i005_3"
+   ],
+   "centro": [
+    -45.6,
+    -39.1,
+    32.5
+   ]
+  },
+  {
+   "nome": "Roda traseiro esquerdo",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    -70.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i006_0",
+    "i006_1"
+   ],
+   "centro": [
+    -70.0,
+    -58.0,
+    32.5
+   ]
+  },
+  {
+   "nome": "Motor TT traseiro direito",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    40.0,
+    0.0,
+    -40.0
+   ],
+   "nos": [
+    "i007_0",
+    "i007_1",
+    "i007_2",
+    "i007_3"
+   ],
+   "centro": [
+    45.6,
+    -39.1,
+    32.5
+   ]
+  },
+  {
+   "nome": "Roda traseiro direito",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    70.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i008_0",
+    "i008_1"
+   ],
+   "centro": [
+    70.0,
+    -58.0,
+    32.5
+   ]
+  },
+  {
+   "nome": "Bloco de sensores",
+   "tipo": "impressa",
+   "etapa": 3,
+   "codigo": "R1-02",
+   "explode": [
+    0.0,
+    20.0,
+    -70.0
+   ],
+   "nos": [
+    "i009_0"
+   ],
+   "centro": [
+    0.0,
+    62.0,
+    24.05
+   ]
+  },
+  {
+   "nome": "TCRT5000 1",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i010_0",
+    "i010_1",
+    "i010_2",
+    "i010_3"
+   ],
+   "centro": [
+    -21.75,
+    73.0,
+    13.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 2",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i011_0",
+    "i011_1",
+    "i011_2",
+    "i011_3"
+   ],
+   "centro": [
+    -7.25,
+    73.0,
+    13.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 3",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i012_0",
+    "i012_1",
+    "i012_2",
+    "i012_3"
+   ],
+   "centro": [
+    7.25,
+    73.0,
+    13.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 4",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i013_0",
+    "i013_1",
+    "i013_2",
+    "i013_3"
+   ],
+   "centro": [
+    21.75,
+    73.0,
+    13.55
+   ]
+  },
+  {
+   "nome": "TCS34725 esquerdo",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i014_0",
+    "i014_1",
+    "i014_2",
+    "i014_3"
+   ],
+   "centro": [
+    -18.5,
+    45.0,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "TCS34725 direito",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    20.0,
+    -45.0
+   ],
+   "nos": [
+    "i015_0",
+    "i015_1",
+    "i015_2",
+    "i015_3"
+   ],
+   "centro": [
+    18.5,
+    45.0,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "Suporte do ultrassom",
+   "tipo": "impressa",
+   "etapa": 4,
+   "codigo": "R1-05",
+   "explode": [
+    0.0,
+    45.0,
+    10.0
+   ],
+   "nos": [
+    "i016_0"
+   ],
+   "centro": [
+    0.0,
+    78.0,
+    61.05
+   ]
+  },
+  {
+   "nome": "HC-SR04",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    10.0
+   ],
+   "nos": [
+    "i017_0",
+    "i017_1",
+    "i017_2",
+    "i017_3"
+   ],
+   "centro": [
+    0.0,
+    83.2,
+    62.0
+   ]
+  },
+  {
+   "nome": "Ponte H L298N",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    35.0
+   ],
+   "nos": [
+    "i018_0",
+    "i018_1",
+    "i018_2",
+    "i018_3"
+   ],
+   "centro": [
+    0.0,
+    38.0,
+    65.4
+   ]
+  },
+  {
+   "nome": "Bateria 2x18650",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    -10.0,
+    35.0
+   ],
+   "nos": [
+    "i019_0",
+    "i019_1"
+   ],
+   "centro": [
+    0.0,
+    -40.0,
+    57.2
+   ]
+  },
+  {
+   "nome": "MPU6050",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    35.0
+   ],
+   "nos": [
+    "i020_0",
+    "i020_1",
+    "i020_2"
+   ],
+   "centro": [
+    0.0,
+    8.0,
+    53.150000000000006
+   ]
+  },
+  {
+   "nome": "Coluna 1",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R1-06",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i021_0"
+   ],
+   "centro": [
+    -48.0,
+    76.0,
+    63.099999999999994
+   ]
+  },
+  {
+   "nome": "Coluna 2",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R1-06",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i022_0"
+   ],
+   "centro": [
+    -48.0,
+    -70.0,
+    63.099999999999994
+   ]
+  },
+  {
+   "nome": "Coluna 3",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R1-06",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i023_0"
+   ],
+   "centro": [
+    48.0,
+    76.0,
+    63.099999999999994
+   ]
+  },
+  {
+   "nome": "Coluna 4",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R1-06",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i024_0"
+   ],
+   "centro": [
+    48.0,
+    -70.0,
+    63.099999999999994
+   ]
+  },
+  {
+   "nome": "Tampo",
+   "tipo": "impressa",
+   "etapa": 7,
+   "codigo": "R1-03",
+   "explode": [
+    0.0,
+    0.0,
+    75.0
+   ],
+   "nos": [
+    "i025_0"
+   ],
+   "centro": [
+    0.0,
+    4.0,
+    82.6
+   ]
+  },
+  {
+   "nome": "Arduino Uno R3",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i026_0",
+    "i026_1",
+    "i026_2",
+    "i026_3"
+   ],
+   "centro": [
+    1.7763568394002505e-15,
+    -30.800000000000004,
+    92.39999999999999
+   ]
+  },
+  {
+   "nome": "Mini protoboard",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i027_0"
+   ],
+   "centro": [
+    0.0,
+    34.0,
+    86.35
+   ]
+  },
+  {
+   "nome": "Botão INICIAR 16 mm",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i028_0",
+    "i028_1",
+    "i028_2"
+   ],
+   "centro": [
+    -36.0,
+    66.0,
+    77.0
+   ]
+  },
+  {
+   "nome": "Chave liga/desliga",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i029_0",
+    "i029_1"
+   ],
+   "centro": [
+    36.0,
+    66.0,
+    78.6
+   ]
+  },
+  {
+   "nome": "Buzzer",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    95.0
+   ],
+   "nos": [
+    "i030_0"
+   ],
+   "centro": [
+    0.0,
+    64.0,
+    86.85
+   ]
+  },
+  {
+   "nome": "Alça",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R1-04",
+   "explode": [
+    0.0,
+    0.0,
+    120.0
+   ],
+   "nos": [
+    "i031_0"
+   ],
+   "centro": [
+    0.0,
+    -6.0,
+    108.1
+   ]
+  }
+ ]
+}

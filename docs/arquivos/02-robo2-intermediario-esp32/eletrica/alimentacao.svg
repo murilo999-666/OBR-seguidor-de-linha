@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 546" width="1860" height="546">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<text x="40.0" y="40.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:22px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Robô 2 - Intermediário: alimentação</text>
+<text x="40.0" y="70.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">Da bateria até cada componente. Tensões nominais; correntes típicas.</text>
+<path d="M290.0,151.0 H326.0 V142.0 H398.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="392.0" y="132.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">BAT</text>
+<path d="M650.0,138.0 H686.0 V160.0 H758.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="752.0" y="150.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">7,4 V</text>
+<path d="M650.0,146.0 H694.0 V286.0 H758.0" fill="none" stroke="#7b2cbf" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="752.0" y="276.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#7b2cbf" text-anchor="end" dominant-baseline="middle">7,4 V</text>
+<path d="M1010.0,160.0 H1046.0 V151.0 H1118.0" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="141.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e8590c" text-anchor="end" dominant-baseline="middle">PWM</text>
+<path d="M1010.0,278.0 H1046.0 V259.0 H1118.0" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="249.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e03131" text-anchor="end" dominant-baseline="middle">5 V</text>
+<path d="M1010.0,286.0 H1054.0 V358.0 H1118.0" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="348.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e03131" text-anchor="end" dominant-baseline="middle">5 V</text>
+<path d="M1010.0,294.0 H1062.0 V448.0 H1118.0" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1112.0" y="438.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#e03131" text-anchor="end" dominant-baseline="middle">5 V</text>
+<path d="M1370.0,259.0 H1406.0 V160.0 H1478.0" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text x="1472.0" y="150.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:700" fill="#f08c00" text-anchor="end" dominant-baseline="middle">3,3 V</text>
+<rect x="40" y="110.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="40" y="110.0" width="8" height="82.0" rx="4" fill="#7b2cbf"/>
+<text x="58.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2x 18650 em série (2S)</text>
+<text x="58.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">7,4 V nominal · 8,4 V cheia</text>
+<text x="58.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">6,0 V vazia</text>
+<rect x="400" y="110.0" width="250" height="64.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="400" y="110.0" width="8" height="64.0" rx="4" fill="#7b2cbf"/>
+<text x="418.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Chave liga/desliga</text>
+<text x="418.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">no fio + da bateria</text>
+<rect x="760" y="110.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="760" y="110.0" width="8" height="100.0" rx="4" fill="#7b2cbf"/>
+<text x="778.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">TB6612FNG (VM)</text>
+<text x="778.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">perde pouco (0,5 Ω)</text>
+<text x="778.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">N20 é de 6 V: PWM máx. ~71 %</text>
+<text x="778.0" y="188.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">com a bateria cheia</text>
+<rect x="1120" y="110.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#e8590c" stroke-width="2"/>
+<rect x="1120" y="110.0" width="8" height="82.0" rx="4" fill="#e8590c"/>
+<text x="1138.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2 motores N20 300 rpm</text>
+<text x="1138.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">120 mA em vazio</text>
+<text x="1138.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">1,6 A travado (6 V)</text>
+<rect x="760" y="236.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="760" y="236.0" width="8" height="100.0" rx="4" fill="#e03131"/>
+<text x="778.0" y="256.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Step-down 5 V (&gt;= 2 A)</text>
+<text x="778.0" y="278.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">regulador da lista: CONFERIR</text>
+<text x="778.0" y="296.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">se for linear (7805), não serve</text>
+<text x="778.0" y="314.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">ajuste 5,0 V antes de ligar</text>
+<rect x="1120" y="218.0" width="250" height="82.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="1120" y="218.0" width="8" height="82.0" rx="4" fill="#e03131"/>
+<text x="1138.0" y="238.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">ESP32 (pino VIN)</text>
+<text x="1138.0" y="260.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">~120 mA sem Wi-Fi</text>
+<text x="1138.0" y="278.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">regulador 3,3 V interno</text>
+<rect x="1120" y="326.0" width="250" height="64.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="1120" y="326.0" width="8" height="64.0" rx="4" fill="#e03131"/>
+<text x="1138.0" y="346.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2 servos da garra</text>
+<text x="1138.0" y="368.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">até ~0,7 A cada no pico</text>
+<rect x="1120" y="416.0" width="250" height="64.0" rx="10" fill="#fbfbfc" stroke="#e03131" stroke-width="2"/>
+<rect x="1120" y="416.0" width="8" height="64.0" rx="4" fill="#e03131"/>
+<text x="1138.0" y="436.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">2 HC-SR04</text>
+<text x="1138.0" y="458.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">15 mA cada</text>
+<rect x="1480" y="110.0" width="250" height="100.0" rx="10" fill="#fbfbfc" stroke="#f08c00" stroke-width="2"/>
+<rect x="1480" y="110.0" width="8" height="100.0" rx="4" fill="#f08c00"/>
+<text x="1498.0" y="130.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13.5px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Sensores no 3,3 V</text>
+<text x="1498.0" y="152.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">5 TCRT5000 ~50 mA</text>
+<text x="1498.0" y="170.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">2 TCS34725 ~30 mA · MPU 4 mA</text>
+<text x="1498.0" y="188.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">lógica do TB6612 ~2 mA</text>
+</svg>

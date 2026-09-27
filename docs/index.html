@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBR 2026 · 4 robôs para a Robótica de Resgate</title>
+<meta name="description" content="Quatro projetos completos de robô para a OBR 2026 (Resgate, Nível 2): 3D, elétrica, materiais, contas, montagem e estratégia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='20' width='48' height='26' rx='6' fill='%231baf7a'/%3E%3Ccircle cx='18' cy='48' r='8' fill='%230b0b0b'/%3E%3Ccircle cx='46' cy='48' r='8' fill='%230b0b0b'/%3E%3Cpath d='M22 20V10h20v10' fill='none' stroke='%23eb6834' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="index.html">🤖 OBR 2026 · 4 robôs</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html" aria-current="page">Início</a><a href="robo1.html">Robô 1</a><a href="robo2.html">Robô 2</a><a href="robo3.html">Robô 3</a><a href="robo4.html">Robô 4</a><a href="regras.html">Regras</a></nav>
+    <a class="gh" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">GitHub</a>
+    <button id="tema" class="tema" type="button">☾ Escuro</button>
+  </div>
+</header>
+<main>
+<section class="heroi">
+  <div class="olho">OBR 2026 · Modalidade Prática · Resgate · Nível 2</div>
+  <h1>OBR 2026 — Robótica de Resgate: 4 modelos de robô</h1>
+  <p class="lead">Quatro projetos completos de robô para a <strong>OBR 2026, Modalidade Prática – Resgate, Nível 2</strong>, pensados para as equipes do colégio: do robô "de garantia", feito só com o kit que a escola já tem, até um robô com visão computacional em Raspberry Pi. Cada modelo tem 3D para imprimir (paramétrico), esquema elétrico, lista de materiais com preços, contas de engenharia, manual de montagem com imagens e estratégia para a arena.</p>
+  <p class="botoes">
+    <a class="botao primario" href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">Ver todos os arquivos no GitHub</a>
+    <a class="botao" href="#modelos">Os 4 modelos</a>
+    <a class="botao" href="regras.html">Regras e conformidade</a>
+  </p>
+  <div class="heroi-img"><img src="arquivos/imagens/familia_4_robos.png" alt="Os 4 robôs lado a lado, do mais simples ao com visão"></div>
+  <p class="legenda">Da esquerda para a direita: Robô 1 (Arduino), Robô 2 (ESP32), Robô 3 (ESP32-S3) e Robô 4 (Raspberry Pi), na mesma escala.</p>
+</section>
+<section id="modelos">
+  <div class="olho">Escolha um</div>
+  <h2>Os 4 modelos</h2>
+  <div class="grade-robos"><article class="cartao robo" style="--cor: var(--s2)">
+  <a href="robo1.html" class="robo-img"><img loading="lazy" src="arquivos/01-robo1-garantia-arduino/imagens/robo1_iso.png" alt="Robô 1 — Garantia"></a>
+  <div class="olho">Para equipe começando agora</div>
+  <h3><a href="robo1.html">Robô 1 — Garantia</a></h3>
+  <p class="nota">Arduino Uno + kit do governo</p>
+  <ul class="limpa"><li>Arduino Uno e ponte H L298N</li><li>4 motores TT (4x4)</li><li>4 TCRT5000 + 2 sensores de cor</li><li>garra do Nível 2 fica para a fase 8</li></ul>
+  <p class="nota">~607 g · comprar: <b>R$ 52,65</b></p>
+  <a class="botao" href="robo1.html">Abrir o Robô 1 →</a>
+</article><article class="cartao robo" style="--cor: var(--s1)">
+  <a href="robo2.html" class="robo-img"><img loading="lazy" src="arquivos/02-robo2-intermediario-esp32/imagens/robo2_iso.png" alt="Robô 2 — Intermediário"></a>
+  <div class="olho">Para equipe que já passou do básico</div>
+  <h3><a href="robo2.html">Robô 2 — Intermediário</a></h3>
+  <p class="nota">ESP32 + motores N20 + garra</p>
+  <ul class="limpa"><li>ESP32 e ponte H TB6612</li><li>2 motores N20 + patim</li><li>5 TCRT5000, 2 sensores de cor, 2 ultrassons</li><li>garra que passa a vítima por cima da parede de 6 cm</li></ul>
+  <p class="nota">~458 g · comprar: <b>R$ 110,70</b></p>
+  <a class="botao" href="robo2.html">Abrir o Robô 2 →</a>
+</article><article class="cartao robo" style="--cor: var(--s3)">
+  <a href="robo3.html" class="robo-img"><img loading="lazy" src="arquivos/03-robo3-avancado-esp32s3/imagens/robo3_iso.png" alt="Robô 3 — Avançado"></a>
+  <div class="olho">Para dupla experiente, sem Raspberry Pi</div>
+  <h3><a href="robo3.html">Robô 3 — Avançado</a></h3>
+  <p class="nota">ESP32-S3, sem câmera</p>
+  <ul class="limpa"><li>ESP32-S3 e 2 pontes H TB6612</li><li>4 motores N20 (4x4)</li><li>barra QTR-8A, 3 sensores de cor, 2 lasers</li><li>garra com engrenagens e leitura da cor do triângulo</li></ul>
+  <p class="nota">~472 g · comprar: <b>R$ 355 a 415</b></p>
+  <a class="botao" href="robo3.html">Abrir o Robô 3 →</a>
+</article><article class="cartao robo" style="--cor: var(--s4)">
+  <a href="robo4.html" class="robo-img"><img loading="lazy" src="arquivos/04-robo4-visao-raspberry-pi/imagens/robo4_iso.png" alt="Robô 4 — Visão"></a>
+  <div class="olho">Para dupla experiente, com Raspberry Pi</div>
+  <h3><a href="robo4.html">Robô 4 — Visão</a></h3>
+  <p class="nota">Raspberry Pi 5 + câmera 160°</p>
+  <ul class="limpa"><li>Robô 3 inteiro + andar do Raspberry Pi 5</li><li>câmera grande-angular no canto</li><li>Python + OpenCV decidem, ESP32-S3 executa</li><li>para sozinho se o Pi calar 300 ms</li></ul>
+  <p class="nota">~635 g · comprar: <b>R$ 1.720,40</b></p>
+  <a class="botao" href="robo4.html">Abrir o Robô 4 →</a>
+</article></div>
+</section>
+<section class="md" id="detalhes"><h3 id="inicio-comparação-dos-4-modelos">Comparação dos 4 modelos</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><a href="robo1.html">Robô 1 — Garantia</a></th>
+<th><a href="robo2.html">Robô 2 — Intermediário</a></th>
+<th><a href="robo3.html">Robô 3 — Avançado</a></th>
+<th><a href="robo4.html">Robô 4 — Visão</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para quem</td>
+<td>equipe começando agora</td>
+<td>equipe que já passou do básico</td>
+<td>dupla experiente, sem Raspberry Pi</td>
+<td>dupla experiente, com Raspberry Pi</td>
+</tr>
+<tr>
+<td>Placa</td>
+<td>Arduino Uno R3</td>
+<td>ESP32 DevKit V1</td>
+<td>ESP32-S3</td>
+<td>Raspberry Pi 5 + ESP32-S3</td>
+</tr>
+<tr>
+<td>Tração</td>
+<td>4 motores TT (4x4), L298N</td>
+<td>2 N20 300 rpm + patim, TB6612</td>
+<td>4 N20 300 rpm (4x4), 2 TB6612</td>
+<td>igual ao Robô 3</td>
+</tr>
+<tr>
+<td>Linha</td>
+<td>4 TCRT5000</td>
+<td>5 TCRT5000</td>
+<td>barra QTR-8A (8)</td>
+<td>câmera 160° + QTR-8A</td>
+</tr>
+<tr>
+<td>Cor</td>
+<td>2 TCS34725</td>
+<td>2 TCS34725</td>
+<td>3 TCS34725 (1 lê o triângulo)</td>
+<td>câmera + 3 TCS34725</td>
+</tr>
+<tr>
+<td>Distância</td>
+<td>1 ultrassom</td>
+<td>2 ultrassons</td>
+<td>2 lasers + 1 ultrassom</td>
+<td>2 lasers + 1 ultrassom</td>
+</tr>
+<tr>
+<td>Garra (Nível 2)</td>
+<td>fase 8, opcional</td>
+<td>braço em U + pinça</td>
+<td>braço em U + pinça com engrenagens</td>
+<td>igual ao Robô 3</td>
+</tr>
+<tr>
+<td>Resgate</td>
+<td>—</td>
+<td>x1,72 em média (não vê a cor do triângulo)</td>
+<td><strong>x2,20</strong> (3 vítimas certas)</td>
+<td><strong>x2,20</strong></td>
+</tr>
+<tr>
+<td>Energia</td>
+<td>2x 18650</td>
+<td>2x 18650 + step-down</td>
+<td>LiPo 2S + step-down</td>
+<td>LiPo 2S 2200 + 2 step-downs</td>
+</tr>
+<tr>
+<td>Peças impressas</td>
+<td>9 (~163 g)</td>
+<td>17 (~197 g)</td>
+<td>20 (~192 g)</td>
+<td>26 (~228 g)</td>
+</tr>
+<tr>
+<td>Tamanho (L x C x A)</td>
+<td>166 x 192 x 134 mm</td>
+<td>157 x 192 x 159 mm</td>
+<td>157 x 195 x 159 mm</td>
+<td>157 x 195 x 159 mm</td>
+</tr>
+<tr>
+<td>Massa estimada</td>
+<td>~607 g</td>
+<td>~458 g</td>
+<td>~472 g</td>
+<td>~635 g</td>
+</tr>
+<tr>
+<td>Compra (set/2026)</td>
+<td><strong>~R$ 53</strong></td>
+<td><strong>~R$ 111</strong></td>
+<td>R$ 355 a 415</td>
+<td>R$ 1.306 a mais que o Robô 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os preços contam só o que falta comprar: o que vem do kit do governo, da lista de compras da escola ou do que a dupla já tem não entra. Detalhes na lista de materiais de cada robô.</p>
+<h3 id="inicio-como-distribuir-entre-as-4-equipes">Como distribuir entre as 4 equipes</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Equipe</th>
+<th>Modelo sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iniciante A</td>
+<td>Robô 1</td>
+</tr>
+<tr>
+<td>Iniciante B</td>
+<td>Robô 1 <strong>com mudanças</strong> (ou Robô 2, se houver material)</td>
+</tr>
+<tr>
+<td>Intermediária</td>
+<td>Robô 2</td>
+</tr>
+<tr>
+<td>Dupla da visão</td>
+<td>Robô 4 se o Raspberry Pi chegar; senão, Robô 3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regra dos 50 %:</strong> o manual diz que robôs ou códigos com semelhança de 50 % ou mais podem ser desclassificados, e que cada equipe precisa ter o próprio robô e o próprio código (p. 8, p. 14, p. 56). Se duas equipes montarem o mesmo modelo, <strong>cada uma muda a estrutura e escreve o próprio programa</strong>: o ESTRATEGIA.md de cada robô lista o que dá para mudar sem estragar o projeto. Os Robôs 3 e 4 são alternativas para a <strong>mesma</strong> dupla, não para duas equipes.</p>
+<p><strong>Nenhum robô traz código de competição</strong>, de propósito: a programação tem que ser das equipes (p. 8 e p. 56). Cada pasta <code>codigo/</code> tem o roteiro: preparar a IDE, um teste por peça e a estrutura sugerida.</p>
+<h3 id="inicio-o-que-tem-em-cada-pasta-de-robô">O que tem em cada pasta de robô</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>visão geral, decisões de projeto e limitações</td>
+</tr>
+<tr>
+<td><code>MONTAGEM.md</code></td>
+<td>manual passo a passo com uma imagem por passo</td>
+</tr>
+<tr>
+<td><code>ESTRATEGIA.md</code></td>
+<td>onde estão os pontos, ordem de desenvolvimento, dia da competição</td>
+</tr>
+<tr>
+<td><code>LISTA_DE_MATERIAIS.md</code> / <code>.csv</code></td>
+<td>peças, origem (kit, escola, comprar) e preços</td>
+</tr>
+<tr>
+<td><code>CALCULOS.md</code></td>
+<td>rampa, aderência, correntes, bateria, servo, tamanho contra a arena</td>
+</tr>
+<tr>
+<td><code>eletrica/</code></td>
+<td>esquema de ligações, alimentação, placa ilhada e tabela de pinos</td>
+</tr>
+<tr>
+<td><code>3d/</code></td>
+<td>STL para imprimir, robô montado (GLB e STL) e o gerador paramétrico</td>
+</tr>
+<tr>
+<td><code>imagens/</code></td>
+<td>vistas, explodida e passos da montagem</td>
+</tr>
+<tr>
+<td><code>codigo/</code></td>
+<td>roteiro de programação (o código é da equipe)</td>
+</tr>
+<tr>
+<td><code>especificacao.py</code></td>
+<td>fonte única de peças, pinos e dados das contas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="inicio-pastas-gerais">Pastas gerais</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr>
+<th>Pasta</th>
+<th>O que tem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/00-regras" target="_blank" rel="noopener">00-regras/</a></td>
+<td>manuais oficiais 2026, <a href="regras.html#resumo">resumo das regras</a> e <a href="regras.html#conformidade">conformidade dos 4 robôs</a> com o rascunho de e-mail para a OBR</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/05-comum" target="_blank" rel="noopener">05-comum/</a></td>
+<td>a biblioteca que gera tudo: CAD paramétrico em Python, desenhos elétricos, listas e contas</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/06-codigo-2026" target="_blank" rel="noopener">06-codigo-2026/</a></td>
+<td>o código que a dupla escreveu em maio e junho de 2026 (seguidor PID, desvio de obstáculo, verde)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/murilo999-666/OBR-seguidor-de-linha/tree/main/docs" target="_blank" rel="noopener">docs/</a></td>
+<td>o site de apresentação (GitHub Pages)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="inicio-como-foi-feito-e-como-mudar">Como foi feito (e como mudar)</h3>
+<ul>
+<li><strong>3D paramétrico em Python</strong> (<a href="https://github.com/elalish/manifold" target="_blank" rel="noopener">manifold3d</a>): cada robô tem um gerador com as cotas no topo. Mudou uma medida (roda de 68 mm em vez de 65, outro módulo), roda o script e saem STL, GLB e imagens novas.</li>
+<li><strong>O gerador confere o projeto sozinho:</strong> peças fechadas e de um corpo só, cabendo na mesa de 25 x 25 cm, nenhuma peça atravessando outra, garra sem bater nas posições de pegar e soltar, câmera fora do caminho da garra, raio de giro e tamanho contra a arena.</li>
+<li><strong>Uma fonte só por robô</strong> (<code>especificacao.py</code>): a elétrica, a lista de materiais e as contas são geradas dela, então não ficam uma diferente da outra.</li>
+<li><strong>Regerar tudo:</strong> <code>python 05-comum/gerar_tudo.py</code> (Python 3.11 com <code>manifold3d</code>, <code>trimesh</code>, <code>numpy</code> e <code>pyvista</code>).</li>
+</ul>
+<h3 id="inicio-situação">Situação</h3>
+<ul>
+<li>Os 4 projetos estão completos no papel e no 3D, <strong>nada foi impresso nem montado ainda</strong>.</li>
+<li>Medidas de módulos genéricos (TCRT5000, L298N, suporte de 18650, câmera, etc.) estão marcadas <strong>CONFERIR</strong>: meça com paquímetro antes de imprimir.</li>
+<li>Pontos de regra que só a organização resolve estão em <a href="regras.html#conformidade">00-regras/CONFORMIDADE.md</a>.</li>
+</ul></section>
+</main>
+<footer>
+  <p>Todos os arquivos (STL, 3D montado, esquemas, listas e geradores) estão no repositório:
+  <a href="https://github.com/murilo999-666/OBR-seguidor-de-linha" target="_blank" rel="noopener">github.com/murilo999-666/OBR-seguidor-de-linha</a>.</p>
+  <p class="pequeno">Página gerada por <code>05-comum/gerar_site.py</code> a partir dos Markdown do repositório.
+  Regras: Manual de Regras OBR 2026 v1.1 (julho/2026).</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

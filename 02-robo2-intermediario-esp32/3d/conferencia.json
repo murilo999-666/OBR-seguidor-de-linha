@@ -1,0 +1,241 @@
+{
+ "robo": "Robô 2 - Intermediário (ESP32)",
+ "dimensoes_mm": {
+  "largura": 157.0,
+  "comprimento": 192.0,
+  "altura": 159.4
+ },
+ "massa_estimada_g": 458.0,
+ "centro_de_massa_mm": [
+  -1.4,
+  -1.1,
+  45.0
+ ],
+ "raio_de_giro_mm": {
+  "valor": 114.7,
+  "peca_mais_longe": "Tampo",
+  "pivo": [
+   0.0,
+   -10.0
+  ]
+ },
+ "menor_altura_ao_chao_mm": {
+  "valor": 5.0,
+  "peca": "TCRT5000 1"
+ },
+ "regras": {
+  "cabe_na_passagem_230x240": 1.0,
+  "dentro_da_meta_190x200": 1.0,
+  "gira_sem_raspar_parede_a_115mm": true,
+  "gira_sem_raspar_parede_a_100mm": false
+ },
+ "pecas_impressas": [
+  {
+   "codigo": "R2-01",
+   "nome": "Placa base",
+   "quantidade": 1,
+   "dim_mm": [
+    118.0,
+    184.0,
+    27.8
+   ],
+   "volume_cm3": 75.0,
+   "massa_g": 60.2,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir de cabeça para baixo (berços para cima), sem suporte."
+  },
+  {
+   "codigo": "R2-02",
+   "nome": "Presilha do N20",
+   "quantidade": 2,
+   "dim_mm": [
+    28.5,
+    22.6,
+    2.4
+   ],
+   "volume_cm3": 1.5,
+   "massa_g": 1.8,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir com a face de baixo na mesa."
+  },
+  {
+   "codigo": "R2-03",
+   "nome": "Bloco de sensores",
+   "quantidade": 1,
+   "dim_mm": [
+    87.0,
+    62.6,
+    26.8
+   ],
+   "volume_cm3": 46.2,
+   "massa_g": 28.2,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir com o patim na mesa. Sem suporte."
+  },
+  {
+   "codigo": "R2-04",
+   "nome": "Suporte do ultrassom",
+   "quantidade": 2,
+   "dim_mm": [
+    52.0,
+    28.2,
+    14.0
+   ],
+   "volume_cm3": 4.9,
+   "massa_g": 5.0,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitado, com a face da frente na mesa. Imprimir 2."
+  },
+  {
+   "codigo": "R2-11",
+   "nome": "Coluna",
+   "quantidade": 4,
+   "dim_mm": [
+    9.0,
+    9.0,
+    32.0
+   ],
+   "volume_cm3": 1.9,
+   "massa_g": 1.6,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir em pé. Pode trocar por espaçador M3 x 30."
+  },
+  {
+   "codigo": "R2-06",
+   "nome": "Tampo",
+   "quantidade": 1,
+   "dim_mm": [
+    114.0,
+    190.0,
+    8.0
+   ],
+   "volume_cm3": 59.6,
+   "massa_g": 53.5,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Face de baixo na mesa."
+  },
+  {
+   "codigo": "R2-07",
+   "nome": "Suporte do servo de elevação",
+   "quantidade": 1,
+   "dim_mm": [
+    25.2,
+    40.0,
+    14.0
+   ],
+   "volume_cm3": 3.4,
+   "massa_g": 3.6,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitado (placa vertical na mesa)."
+  },
+  {
+   "codigo": "R2-08",
+   "nome": "Mancal do braço",
+   "quantidade": 1,
+   "dim_mm": [
+    22.2,
+    26.0,
+    9.5
+   ],
+   "volume_cm3": 2.7,
+   "massa_g": 2.4,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitado."
+  },
+  {
+   "codigo": "R2-09",
+   "nome": "Garra: braço em U",
+   "quantidade": 1,
+   "dim_mm": [
+    94.0,
+    64.3,
+    35.8
+   ],
+   "volume_cm3": 15.0,
+   "massa_g": 11.2,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Plano do U na mesa. Suporte só embaixo da plataforma do servo da pinça."
+  },
+  {
+   "codigo": "R2-13",
+   "nome": "Garra: mordente fixo",
+   "quantidade": 1,
+   "dim_mm": [
+    11.2,
+    30.0,
+    43.0
+   ],
+   "volume_cm3": 4.3,
+   "massa_g": 3.9,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Aba na mesa, placa em pé. Sem suporte."
+  },
+  {
+   "codigo": "R2-10",
+   "nome": "Garra: mordente móvel",
+   "quantidade": 1,
+   "dim_mm": [
+    12.5,
+    42.8,
+    32.0
+   ],
+   "volume_cm3": 4.6,
+   "massa_g": 4.0,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Em pé, borda de baixo na mesa. Sem suporte."
+  },
+  {
+   "codigo": "R2-12",
+   "nome": "Alça",
+   "quantidade": 1,
+   "dim_mm": [
+    106.0,
+    48.0,
+    12.0
+   ],
+   "volume_cm3": 13.5,
+   "massa_g": 9.9,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitada (arco na mesa)."
+  }
+ ],
+ "interferencias": [],
+ "arquivos_stl": [
+  "R2-01_placa_base.stl",
+  "R2-02_presilha_do_n20_x2.stl",
+  "R2-03_bloco_de_sensores.stl",
+  "R2-04_suporte_do_ultrassom_x2.stl",
+  "R2-11_coluna_x4.stl",
+  "R2-06_tampo.stl",
+  "R2-07_suporte_do_servo_de_elevacao.stl",
+  "R2-08_mancal_do_braco.stl",
+  "R2-09_garra_braco_em_u.stl",
+  "R2-13_garra_mordente_fixo.stl",
+  "R2-10_garra_mordente_movel.stl",
+  "R2-12_alca.stl"
+ ]
+}
