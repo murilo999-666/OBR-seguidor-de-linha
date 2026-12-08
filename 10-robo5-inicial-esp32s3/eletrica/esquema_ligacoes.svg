@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1672" width="1480" height="1672">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40.0" y="40.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:24px;font-weight:700" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">Robô 5 - Inicial: ligações do ESP32-S3</text>
+<text x="40.0" y="72.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">ESP32-S3-DevKitC-1 + TB6612FNG + 2 N20 12 V + 5 TCRT5000 + 2 TCS34725 + MPU6050 + 2 HC-SR04; 3S nos motores, 2S + regulador na eletrônica.</text>
+<path d="M625.0,277.0 H555.0 V239.0 H385.0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="277.0" r="3.2" fill="#1c7ed6"/>
+<path d="M625.0,301.0 H545.0 V261.0 H385.0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="301.0" r="3.2" fill="#1c7ed6"/>
+<path d="M625.0,325.0 H535.0 V283.0 H385.0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="325.0" r="3.2" fill="#1c7ed6"/>
+<path d="M625.0,349.0 H555.0 V431.0 H385.0" fill="none" stroke="#5c940d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="349.0" r="3.2" fill="#5c940d"/>
+<rect x="454.0" y="425.0" width="32" height="12" rx="2" fill="#fff" stroke="#5c940d" stroke-width="1.8"/>
+<text x="470.0" y="416.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700" fill="#5c940d" text-anchor="middle" dominant-baseline="middle">47k/10k</text>
+<path d="M625.0,373.0 H545.0 V513.0 H385.0" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="373.0" r="3.2" fill="#2b8a3e"/>
+<path d="M625.0,373.0 H535.0 V683.0 H385.0" fill="none" stroke="#ae3ec9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="373.0" r="3.2" fill="#ae3ec9"/>
+<path d="M625.0,397.0 H525.0 V535.0 H385.0" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="397.0" r="3.2" fill="#2b8a3e"/>
+<path d="M625.0,397.0 H515.0 V705.0 H385.0" fill="none" stroke="#ae3ec9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="397.0" r="3.2" fill="#ae3ec9"/>
+<path d="M625.0,421.0 H505.0 V831.0 H385.0" fill="none" stroke="#d9480f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="421.0" r="3.2" fill="#d9480f"/>
+<path d="M625.0,445.0 H555.0 V853.0 H385.0" fill="none" stroke="#d9480f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="445.0" r="3.2" fill="#d9480f"/>
+<path d="M625.0,565.0 H545.0 V1001.0 H385.0" fill="none" stroke="#6741d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="565.0" r="3.2" fill="#6741d9"/>
+<path d="M625.0,589.0 H525.0 V1105.0 H385.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="589.0" r="3.2" fill="#e8590c"/>
+<path d="M625.0,613.0 H495.0 V1127.0 H385.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="613.0" r="3.2" fill="#e8590c"/>
+<path d="M625.0,637.0 H485.0 V1149.0 H385.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="637.0" r="3.2" fill="#e8590c"/>
+<path d="M625.0,661.0 H475.0 V1171.0 H385.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.0" cy="661.0" r="3.2" fill="#e8590c"/>
+<path d="M855.0,277.0 H925.0 V195.0 H135.0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="277.0" r="3.2" fill="#1c7ed6"/>
+<path d="M855.0,349.0 H935.0 V195.0 H1095.0" fill="none" stroke="#c2255c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="349.0" r="3.2" fill="#c2255c"/>
+<path d="M855.0,301.0 H945.0 V217.0 H135.0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="301.0" r="3.2" fill="#1c7ed6"/>
+<path d="M855.0,325.0 H955.0 V217.0 H1095.0" fill="none" stroke="#c2255c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="325.0" r="3.2" fill="#c2255c"/>
+<rect x="1009.0" y="211.0" width="32" height="12" rx="2" fill="#fff" stroke="#c2255c" stroke-width="1.8"/>
+<text x="1025.0" y="202.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700" fill="#c2255c" text-anchor="middle" dominant-baseline="middle">1k/2k2</text>
+<path d="M855.0,397.0 H925.0 V343.0 H1095.0" fill="none" stroke="#0b7285" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="397.0" r="3.2" fill="#0b7285"/>
+<path d="M855.0,373.0 H935.0 V365.0 H1095.0" fill="none" stroke="#0b7285" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="373.0" r="3.2" fill="#0b7285"/>
+<rect x="999.0" y="359.0" width="32" height="12" rx="2" fill="#fff" stroke="#0b7285" stroke-width="1.8"/>
+<text x="1015.0" y="350.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700" fill="#0b7285" text-anchor="middle" dominant-baseline="middle">1k/2k2</text>
+<path d="M855.0,589.0 H925.0 V1215.0 H135.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="589.0" r="3.2" fill="#e8590c"/>
+<path d="M855.0,613.0 H935.0 V1193.0 H135.0" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="855.0" cy="613.0" r="3.2" fill="#e8590c"/>
+<rect x="625.0" y="150.0" width="230" height="598.0" rx="10" fill="#1f2328"/>
+<text x="740.0" y="174.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">ESP32-S3-DevKitC-1</text>
+<rect x="620.0" y="200.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="205.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="start" dominant-baseline="middle">3V3</text>
+<line x1="625.0" y1="205.0" x2="611.0" y2="205.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="573.0" y="197.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="592.0" y="205.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<rect x="620.0" y="224.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="229.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="start" dominant-baseline="middle">3V3</text>
+<line x1="625.0" y1="229.0" x2="611.0" y2="229.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="573.0" y="221.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="592.0" y="229.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<rect x="620.0" y="248.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="253.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="start" dominant-baseline="middle">RST</text>
+<rect x="620.0" y="272.0" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="637.0" y="277.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">4</text>
+<rect x="620.0" y="296.0" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="637.0" y="301.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">5</text>
+<rect x="620.0" y="320.0" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="637.0" y="325.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">6</text>
+<rect x="620.0" y="344.0" width="10" height="10" rx="2" fill="#5c940d"/>
+<text x="637.0" y="349.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">7</text>
+<rect x="620.0" y="368.0" width="10" height="10" rx="2" fill="#ae3ec9"/>
+<text x="637.0" y="373.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">15</text>
+<rect x="620.0" y="392.0" width="10" height="10" rx="2" fill="#ae3ec9"/>
+<text x="637.0" y="397.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">16</text>
+<rect x="620.0" y="416.0" width="10" height="10" rx="2" fill="#d9480f"/>
+<text x="637.0" y="421.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">17</text>
+<rect x="620.0" y="440.0" width="10" height="10" rx="2" fill="#d9480f"/>
+<text x="637.0" y="445.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">18</text>
+<rect x="620.0" y="464.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="469.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="start" dominant-baseline="middle">8</text>
+<rect x="620.0" y="488.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="493.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="start" dominant-baseline="middle">3</text>
+<rect x="620.0" y="512.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="517.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="start" dominant-baseline="middle">46</text>
+<rect x="620.0" y="536.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="541.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="start" dominant-baseline="middle">9</text>
+<rect x="620.0" y="560.0" width="10" height="10" rx="2" fill="#6741d9"/>
+<text x="637.0" y="565.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">10</text>
+<rect x="620.0" y="584.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="637.0" y="589.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">11</text>
+<rect x="620.0" y="608.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="637.0" y="613.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">12</text>
+<rect x="620.0" y="632.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="637.0" y="637.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">13</text>
+<rect x="620.0" y="656.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="637.0" y="661.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="start" dominant-baseline="middle">14</text>
+<rect x="620.0" y="680.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="685.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="start" dominant-baseline="middle">5V</text>
+<line x1="625.0" y1="685.0" x2="611.0" y2="685.0" stroke="#e03131" stroke-width="2"/>
+<rect x="587.0" y="677.0" width="24.0" height="16" rx="8" fill="#e03131"/>
+<text x="599.0" y="685.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">5V</text>
+<rect x="620.0" y="704.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="637.0" y="709.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="start" dominant-baseline="middle">GND</text>
+<line x1="625.0" y1="709.0" x2="611.0" y2="709.0" stroke="#212529" stroke-width="2"/>
+<rect x="580.0" y="701.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="595.5" y="709.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="850.0" y="200.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="205.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="end" dominant-baseline="middle">GND</text>
+<line x1="855.0" y1="205.0" x2="869.0" y2="205.0" stroke="#212529" stroke-width="2"/>
+<rect x="869.0" y="197.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="884.5" y="205.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="850.0" y="224.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="229.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">TX/43</text>
+<rect x="850.0" y="248.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="253.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">RX/44</text>
+<rect x="850.0" y="272.0" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="843.0" y="277.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">1</text>
+<rect x="850.0" y="296.0" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="843.0" y="301.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">2</text>
+<rect x="850.0" y="320.0" width="10" height="10" rx="2" fill="#c2255c"/>
+<text x="843.0" y="325.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">42</text>
+<rect x="850.0" y="344.0" width="10" height="10" rx="2" fill="#c2255c"/>
+<text x="843.0" y="349.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">41</text>
+<rect x="850.0" y="368.0" width="10" height="10" rx="2" fill="#0b7285"/>
+<text x="843.0" y="373.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">40</text>
+<rect x="850.0" y="392.0" width="10" height="10" rx="2" fill="#0b7285"/>
+<text x="843.0" y="397.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">39</text>
+<rect x="850.0" y="416.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="421.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">38</text>
+<rect x="850.0" y="440.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="445.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">37</text>
+<rect x="850.0" y="464.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="469.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">36</text>
+<rect x="850.0" y="488.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="493.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">35</text>
+<rect x="850.0" y="512.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="517.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">0</text>
+<rect x="850.0" y="536.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="541.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">45</text>
+<rect x="850.0" y="560.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="565.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">48</text>
+<rect x="850.0" y="584.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="843.0" y="589.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">47</text>
+<rect x="850.0" y="608.0" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="843.0" y="613.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#ffffff" text-anchor="end" dominant-baseline="middle">21</text>
+<rect x="850.0" y="632.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="637.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">20</text>
+<rect x="850.0" y="656.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="661.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#9da1a8" text-anchor="end" dominant-baseline="middle">19</text>
+<rect x="850.0" y="680.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="685.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="end" dominant-baseline="middle">GND</text>
+<line x1="855.0" y1="685.0" x2="869.0" y2="685.0" stroke="#212529" stroke-width="2"/>
+<rect x="869.0" y="677.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="884.5" y="685.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="850.0" y="704.0" width="10" height="10" rx="2" fill="#8a8d93"/>
+<text x="843.0" y="709.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:400" fill="#ffffff" text-anchor="end" dominant-baseline="middle">GND</text>
+<line x1="855.0" y1="709.0" x2="869.0" y2="709.0" stroke="#212529" stroke-width="2"/>
+<rect x="869.0" y="701.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="884.5" y="709.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="135" y="150.0" width="250" height="218.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="150.0" width="250" height="28" rx="8" fill="#1c7ed6"/>
+<rect x="135" y="168.0" width="250" height="10" fill="#1c7ed6"/>
+<text x="147.0" y="165.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">5x TCRT5000 (saída AO)</text>
+<circle cx="385.0" cy="195.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="195.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO 1</text>
+<text x="145.0" y="195.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">ponta esquerda</text>
+<circle cx="385.0" cy="217.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="217.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO 2</text>
+<circle cx="385.0" cy="239.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="239.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO 3</text>
+<text x="145.0" y="239.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">centro</text>
+<circle cx="385.0" cy="261.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="261.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO 4</text>
+<circle cx="385.0" cy="283.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="283.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO 5</text>
+<text x="145.0" y="283.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">ponta direita</text>
+<text x="147.0" y="305.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VCC (x5)</text>
+<line x1="135.0" y1="305.0" x2="121.0" y2="305.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="297.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="305.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="327.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">GND (x5)</text>
+<line x1="135.0" y1="327.0" x2="121.0" y2="327.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="319.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="327.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<circle cx="385.0" cy="349.0" r="3.6" fill="#1c7ed6"/>
+<text x="373.0" y="349.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">DO (x5)</text>
+<text x="145.0" y="349.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">não usa (saída digital do LM393)</text>
+<rect x="135" y="386.0" width="250" height="64.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="386.0" width="250" height="28" rx="8" fill="#5c940d"/>
+<rect x="135" y="404.0" width="250" height="10" fill="#5c940d"/>
+<text x="147.0" y="401.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">Divisor da bateria dos motores</text>
+<circle cx="385.0" cy="431.0" r="3.6" fill="#5c940d"/>
+<text x="373.0" y="431.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">meio do divisor</text>
+<text x="145.0" y="431.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">47k do BAT, 10k ao GND</text>
+<rect x="135" y="468.0" width="250" height="152.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="468.0" width="250" height="28" rx="8" fill="#2b8a3e"/>
+<rect x="135" y="486.0" width="250" height="10" fill="#2b8a3e"/>
+<text x="147.0" y="483.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">TCS34725 esquerdo</text>
+<circle cx="385.0" cy="513.0" r="3.6" fill="#2b8a3e"/>
+<text x="373.0" y="513.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SDA</text>
+<text x="145.0" y="513.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">I2C0 (Wire), 0x29</text>
+<circle cx="385.0" cy="535.0" r="3.6" fill="#2b8a3e"/>
+<text x="373.0" y="535.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SCL</text>
+<text x="147.0" y="557.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VIN</text>
+<line x1="135.0" y1="557.0" x2="121.0" y2="557.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="549.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="557.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="579.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">GND</text>
+<line x1="135.0" y1="579.0" x2="121.0" y2="579.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="571.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="579.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<circle cx="385.0" cy="601.0" r="3.6" fill="#2b8a3e"/>
+<text x="373.0" y="601.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">LED</text>
+<text x="145.0" y="601.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">solto = LED aceso</text>
+<rect x="135" y="638.0" width="250" height="130.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="638.0" width="250" height="28" rx="8" fill="#ae3ec9"/>
+<rect x="135" y="656.0" width="250" height="10" fill="#ae3ec9"/>
+<text x="147.0" y="653.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">MPU6050 (GY-521)</text>
+<circle cx="385.0" cy="683.0" r="3.6" fill="#ae3ec9"/>
+<text x="373.0" y="683.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SDA</text>
+<text x="145.0" y="683.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">I2C0 (Wire), 0x68</text>
+<circle cx="385.0" cy="705.0" r="3.6" fill="#ae3ec9"/>
+<text x="373.0" y="705.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SCL</text>
+<text x="147.0" y="727.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VCC</text>
+<line x1="135.0" y1="727.0" x2="121.0" y2="727.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="719.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="727.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="749.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">GND</text>
+<line x1="135.0" y1="749.0" x2="121.0" y2="749.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="741.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="749.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="135" y="786.0" width="250" height="152.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="786.0" width="250" height="28" rx="8" fill="#d9480f"/>
+<rect x="135" y="804.0" width="250" height="10" fill="#d9480f"/>
+<text x="147.0" y="801.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">TCS34725 direito</text>
+<circle cx="385.0" cy="831.0" r="3.6" fill="#d9480f"/>
+<text x="373.0" y="831.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SDA</text>
+<text x="145.0" y="831.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">I2C1 (Wire1), 0x29</text>
+<circle cx="385.0" cy="853.0" r="3.6" fill="#d9480f"/>
+<text x="373.0" y="853.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">SCL</text>
+<text x="147.0" y="875.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VIN</text>
+<line x1="135.0" y1="875.0" x2="121.0" y2="875.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="867.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="875.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="897.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">GND</text>
+<line x1="135.0" y1="897.0" x2="121.0" y2="897.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="889.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="897.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<circle cx="385.0" cy="919.0" r="3.6" fill="#d9480f"/>
+<text x="373.0" y="919.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">LED</text>
+<text x="145.0" y="919.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">solto = LED aceso</text>
+<rect x="135" y="956.0" width="250" height="86.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="956.0" width="250" height="28" rx="8" fill="#6741d9"/>
+<rect x="135" y="974.0" width="250" height="10" fill="#6741d9"/>
+<text x="147.0" y="971.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">Botão INICIAR</text>
+<circle cx="385.0" cy="1001.0" r="3.6" fill="#6741d9"/>
+<text x="373.0" y="1001.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">terminal 1</text>
+<text x="145.0" y="1001.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">INPUT_PULLUP</text>
+<text x="147.0" y="1023.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">terminal 2</text>
+<line x1="135.0" y1="1023.0" x2="121.0" y2="1023.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="1015.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="1023.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="135" y="1060.0" width="250" height="306.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="135" y="1060.0" width="250" height="28" rx="8" fill="#e8590c"/>
+<rect x="135" y="1078.0" width="250" height="10" fill="#e8590c"/>
+<text x="147.0" y="1075.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">Ponte H TB6612FNG</text>
+<circle cx="385.0" cy="1105.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1105.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">PWMA</text>
+<text x="145.0" y="1105.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">PWM do motor esquerdo (20 kHz)</text>
+<circle cx="385.0" cy="1127.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1127.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AIN1</text>
+<text x="145.0" y="1127.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">sentido do motor esquerdo</text>
+<circle cx="385.0" cy="1149.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1149.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AIN2</text>
+<text x="145.0" y="1149.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">sentido do motor esquerdo</text>
+<circle cx="385.0" cy="1171.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1171.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">PWMB</text>
+<text x="145.0" y="1171.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">PWM do motor direito (20 kHz)</text>
+<circle cx="385.0" cy="1193.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1193.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">BIN1</text>
+<text x="145.0" y="1193.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">sentido do motor direito</text>
+<circle cx="385.0" cy="1215.0" r="3.6" fill="#e8590c"/>
+<text x="373.0" y="1215.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">BIN2</text>
+<text x="145.0" y="1215.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">sentido do motor direito</text>
+<text x="147.0" y="1237.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">STBY</text>
+<line x1="135.0" y1="1237.0" x2="121.0" y2="1237.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="1229.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="1237.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="1259.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VCC</text>
+<line x1="135.0" y1="1259.0" x2="121.0" y2="1259.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="83.0" y="1251.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="102.0" y="1259.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="147.0" y="1281.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">VM</text>
+<line x1="135.0" y1="1281.0" x2="121.0" y2="1281.0" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="34.0" y="1273.0" width="87.0" height="16" rx="8" fill="#7b2cbf"/>
+<text x="77.5" y="1281.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">BAT motores</text>
+<text x="147.0" y="1303.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">GND</text>
+<line x1="135.0" y1="1303.0" x2="121.0" y2="1303.0" stroke="#212529" stroke-width="2"/>
+<rect x="90.0" y="1295.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="105.5" y="1303.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<text x="373.0" y="1325.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">AO1 / AO2</text>
+<text x="145.0" y="1325.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">motor N20 esquerdo</text>
+<text x="373.0" y="1347.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">BO1 / BO2</text>
+<text x="145.0" y="1347.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;font-weight:400;font-style:italic" fill="#55565b" text-anchor="start" dominant-baseline="middle">motor N20 direito</text>
+<rect x="1095" y="150.0" width="250" height="130.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="1095" y="150.0" width="250" height="28" rx="8" fill="#c2255c"/>
+<rect x="1095" y="168.0" width="250" height="10" fill="#c2255c"/>
+<text x="1107.0" y="165.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">HC-SR04 lado direito</text>
+<circle cx="1095.0" cy="195.0" r="3.6" fill="#c2255c"/>
+<text x="1107.0" y="195.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">TRIG</text>
+<circle cx="1095.0" cy="217.0" r="3.6" fill="#c2255c"/>
+<text x="1107.0" y="217.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">ECHO</text>
+<text x="1333.0" y="239.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">VCC</text>
+<line x1="1345.0" y1="239.0" x2="1359.0" y2="239.0" stroke="#e03131" stroke-width="2"/>
+<rect x="1359.0" y="231.0" width="24.0" height="16" rx="8" fill="#e03131"/>
+<text x="1371.0" y="239.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">5V</text>
+<text x="1333.0" y="261.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">GND</text>
+<line x1="1345.0" y1="261.0" x2="1359.0" y2="261.0" stroke="#212529" stroke-width="2"/>
+<rect x="1359.0" y="253.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="1374.5" y="261.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<rect x="1095" y="298.0" width="250" height="130.0" rx="8" fill="#fbfbfc" stroke="#c9cad0" stroke-width="1.2"/>
+<rect x="1095" y="298.0" width="250" height="28" rx="8" fill="#0b7285"/>
+<rect x="1095" y="316.0" width="250" height="10" fill="#0b7285"/>
+<text x="1107.0" y="313.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:700" fill="#ffffff" text-anchor="start" dominant-baseline="middle">HC-SR04 frente</text>
+<circle cx="1095.0" cy="343.0" r="3.6" fill="#0b7285"/>
+<text x="1107.0" y="343.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">TRIG</text>
+<circle cx="1095.0" cy="365.0" r="3.6" fill="#0b7285"/>
+<text x="1107.0" y="365.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">ECHO</text>
+<text x="1333.0" y="387.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">VCC</text>
+<line x1="1345.0" y1="387.0" x2="1359.0" y2="387.0" stroke="#e03131" stroke-width="2"/>
+<rect x="1359.0" y="379.0" width="24.0" height="16" rx="8" fill="#e03131"/>
+<text x="1371.0" y="387.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">5V</text>
+<text x="1333.0" y="409.0" style="font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;font-weight:600" fill="#1d1d1f" text-anchor="end" dominant-baseline="middle">GND</text>
+<line x1="1345.0" y1="409.0" x2="1359.0" y2="409.0" stroke="#212529" stroke-width="2"/>
+<rect x="1359.0" y="401.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="1374.5" y="409.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<line x1="40" y1="1386.0" x2="1440" y2="1386.0" stroke="#c9cad0"/>
+<text x="40.0" y="1406.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">Etiquetas de alimentação (não viram fio no desenho: cada uma liga no barramento de mesmo nome):</text>
+<line x1="40.0" y1="1434.0" x2="54.0" y2="1434.0" stroke="#7b2cbf" stroke-width="2"/>
+<rect x="54.0" y="1426.0" width="87.0" height="16" rx="8" fill="#7b2cbf"/>
+<text x="97.5" y="1434.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">BAT motores</text>
+<text x="151.0" y="1434.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">bateria 3S dos motores depois da chave (9,0 a 12,6 V)</text>
+<line x1="520.2" y1="1434.0" x2="534.2" y2="1434.0" stroke="#e03131" stroke-width="2"/>
+<rect x="534.2" y="1426.0" width="24.0" height="16" rx="8" fill="#e03131"/>
+<text x="546.2" y="1434.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">5V</text>
+<text x="568.2" y="1434.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">saída do regulador (bateria 2S da eletrônica) no pino 5V do ESP32-S3</text>
+<line x1="40.0" y1="1460.0" x2="54.0" y2="1460.0" stroke="#f08c00" stroke-width="2"/>
+<rect x="54.0" y="1452.0" width="38.0" height="16" rx="8" fill="#f08c00"/>
+<text x="73.0" y="1460.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">3,3V</text>
+<text x="102.0" y="1460.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">pino 3V3 do ESP32-S3 (sensores e lógica da TB6612)</text>
+<line x1="452.0" y1="1460.0" x2="466.0" y2="1460.0" stroke="#212529" stroke-width="2"/>
+<rect x="466.0" y="1452.0" width="31.0" height="16" rx="8" fill="#212529"/>
+<text x="481.5" y="1460.5" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">GND</text>
+<text x="507.0" y="1460.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:400" fill="#55565b" text-anchor="start" dominant-baseline="middle">terra comum: o negativo das DUAS baterias ligado junto</text>
+<text x="40.0" y="1492.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• GND comum: o negativo da bateria 3S (motores) e o da 2S (eletrônica) vão no mesmo GND. Sem isso a TB6612 não enxerga os sinais do ESP32-S3 e os motores não andam (ou andam sozinhos).</text>
+<text x="40.0" y="1512.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• Uma chave só (regra p. 14): use uma chave de 2 polos (DPDT, 6 terminais). Um polo corta o + da 3S e o outro o + da 2S, com uma alavanca só.</text>
+<text x="40.0" y="1532.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• TB6612 no modo padrão: AIN1/AIN2 dão o sentido e o PWM vai no PWMA. Com PWMA baixo a ponte freia (freio curto), então a velocidade fica proporcional ao duty. STBY e VCC no 3,3 V.</text>
+<text x="40.0" y="1552.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• ECHO do HC-SR04 sai com 5 V e o ESP32-S3 aguenta 3,6 V: divisor 1 kΩ em série + 2,2 kΩ para o GND = 3,4 V.</text>
+<text x="40.0" y="1572.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• Bateria dos motores no GPIO 7: 47 kΩ do + da 3S + 10 kΩ ao GND. Cheia (12,6 V) dá 2,21 V no pino. Serve para o código compensar a velocidade quando a bateria cai. Opcional: sem ele o código assume 11,1 V.</text>
+<text x="40.0" y="1592.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• TCRT5000 e sensores I2C no 3,3 V: com 5 V a saída analógica passa de 3,3 V e pode danificar o ADC.</text>
+<text x="40.0" y="1612.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• Os 2 TCS34725 têm o mesmo endereço (0x29): um em cada barramento I2C (Wire e Wire1). O MPU6050 (0x68) divide o barramento do TCS esquerdo.</text>
+<text x="40.0" y="1632.0" style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12.5px;font-weight:400" fill="#1d1d1f" text-anchor="start" dominant-baseline="middle">• Nada nos GPIO 0, 3, 45 e 46: eles decidem o modo de boot. GPIO 19/20 são o USB e 43/44 a Serial.</text>
+</svg>

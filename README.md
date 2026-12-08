@@ -26,6 +26,10 @@ Quatro projetos completos de robô para a **OBR 2026, Modalidade Prática – Re
 
 Os preços contam só o que falta comprar: o que vem do kit do governo, da lista de compras da escola ou do que a dupla já tem não entra. Detalhes na lista de materiais de cada robô.
 
+## Robô 5 — Inicial (dez/2026)
+
+[Robô 5](10-robo5-inicial-esp32s3/) é um robô para **começar os testes** só com peças que já existem: ESP32-S3, TB6612FNG, 2 N20 12 V 200 rpm, 5 TCRT5000, 2 TCS34725, 2 HC-SR04 e MPU6050, com 3 x 18650 nos motores e 2 x 18650 + step-down na eletrônica. Segue linha, vira no verde, atravessa gap, passa lombada e rampa, desvia de obstáculo e para no vermelho; ainda sem resgate. Roda boba de 1" (a dos kits 2WD) na frente; 153 x 184 x 98 mm, ~583 g, ~122 g de PLA, ~R$ 40 de compra. Raio de giro de 109 mm: cabe no Regional; para o Nacional, o gerador tem a versão com patim (`--patim`). **É o único que traz um programa**, e ele é uma base de estudo: a equipe tem que entender e reescrever (regra dos 50 %, abaixo). Testado só no simulador.
+
 ## Como distribuir entre as 4 equipes
 
 | Equipe | Modelo sugerido |
@@ -37,7 +41,7 @@ Os preços contam só o que falta comprar: o que vem do kit do governo, da lista
 
 **Regra dos 50 %:** o manual diz que robôs ou códigos com semelhança de 50 % ou mais podem ser desclassificados, e que cada equipe precisa ter o próprio robô e o próprio código (p. 8, p. 14, p. 56). Se duas equipes montarem o mesmo modelo, **cada uma muda a estrutura e escreve o próprio programa**: o ESTRATEGIA.md de cada robô lista o que dá para mudar sem estragar o projeto. Os Robôs 3 e 4 são alternativas para a **mesma** dupla, não para duas equipes.
 
-**Nenhum robô traz código de competição**, de propósito: a programação tem que ser das equipes (p. 8 e p. 56). Cada pasta `codigo/` tem o roteiro: preparar a IDE, um teste por peça e a estrutura sugerida.
+**Os Robôs 1 a 4 não trazem código de competição**, de propósito: a programação tem que ser das equipes (p. 8 e p. 56). Cada pasta `codigo/` tem o roteiro: preparar a IDE, um teste por peça e a estrutura sugerida.
 
 ## O que tem em cada pasta de robô
 

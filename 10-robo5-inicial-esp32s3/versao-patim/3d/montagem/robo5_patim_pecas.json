@@ -1,0 +1,1309 @@
+{
+ "robo": "Robô 5 - Inicial (ESP32-S3)",
+ "etapas": {
+  "1": "Motores N20 nos berços e presilhas (2 parafusos M3 x 10 cada)",
+  "2": "Rodas de 43 mm",
+  "3": "Sensores encaixados no bloco (SEM parafuso) e bloco embaixo da base (2 M3 x 12 atrás)",
+  "4": "Ultrassom do lado direito no suporte (pinos dobrados para trás)",
+  "5": "Placa ilhada: ESP32-S3, TB6612, MPU6050 e regulador",
+  "6": "Colunas (as da frente presas junto com o bloco), tampo e ultrassom da frente",
+  "7": "Baterias 3S e 2S, chave DPDT e botão INICIAR",
+  "8": "Alça"
+ },
+ "itens": [
+  {
+   "nome": "Placa base",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R5-01",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i000_0"
+   ],
+   "centro": [
+    0.0,
+    18.0,
+    27.724999999999998
+   ]
+  },
+  {
+   "nome": "Motor N20 esquerdo",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    -30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i001_0",
+    "i001_1",
+    "i001_2",
+    "i001_3"
+   ],
+   "centro": [
+    -47.75,
+    -1.3322676295501878e-15,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda esquerdo",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i002_0",
+    "i002_1"
+   ],
+   "centro": [
+    -67.0,
+    0.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Motor N20 direito",
+   "tipo": "comprada",
+   "etapa": 1,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    -25.0
+   ],
+   "nos": [
+    "i003_0",
+    "i003_1",
+    "i003_2",
+    "i003_3"
+   ],
+   "centro": [
+    47.75,
+    0.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Roda direito",
+   "tipo": "comprada",
+   "etapa": 2,
+   "codigo": "",
+   "explode": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i004_0",
+    "i004_1"
+   ],
+   "centro": [
+    67.0,
+    0.0,
+    21.5
+   ]
+  },
+  {
+   "nome": "Presilha do N20 1",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R5-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i005_0"
+   ],
+   "centro": [
+    -42.75,
+    0.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Presilha do N20 2",
+   "tipo": "impressa",
+   "etapa": 1,
+   "codigo": "R5-02",
+   "explode": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "nos": [
+    "i006_0"
+   ],
+   "centro": [
+    42.75,
+    0.0,
+    15.150000000000002
+   ]
+  },
+  {
+   "nome": "Bloco de sensores",
+   "tipo": "impressa",
+   "etapa": 3,
+   "codigo": "R5-03",
+   "explode": [
+    0.0,
+    25.0,
+    -60.0
+   ],
+   "nos": [
+    "i007_0"
+   ],
+   "centro": [
+    0.0,
+    63.49999999999999,
+    15.225000000000001
+   ]
+  },
+  {
+   "nome": "TCRT5000 1",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i008_0",
+    "i008_1",
+    "i008_2",
+    "i008_3"
+   ],
+   "centro": [
+    -31.2,
+    73.0,
+    14.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 2",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i009_0",
+    "i009_1",
+    "i009_2",
+    "i009_3"
+   ],
+   "centro": [
+    -15.599999999999998,
+    73.0,
+    14.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 3",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i010_0",
+    "i010_1",
+    "i010_2",
+    "i010_3"
+   ],
+   "centro": [
+    1.7763568394002505e-15,
+    73.0,
+    14.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 4",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i011_0",
+    "i011_1",
+    "i011_2",
+    "i011_3"
+   ],
+   "centro": [
+    15.6,
+    73.0,
+    14.55
+   ]
+  },
+  {
+   "nome": "TCRT5000 5",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i012_0",
+    "i012_1",
+    "i012_2",
+    "i012_3"
+   ],
+   "centro": [
+    31.200000000000003,
+    73.0,
+    14.55
+   ]
+  },
+  {
+   "nome": "TCS34725 esquerdo",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i013_0",
+    "i013_1",
+    "i013_2",
+    "i013_3"
+   ],
+   "centro": [
+    -22.000000000000004,
+    45.19999999999999,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "TCS34725 direito",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -40.0
+   ],
+   "nos": [
+    "i014_0",
+    "i014_1",
+    "i014_2",
+    "i014_3"
+   ],
+   "centro": [
+    22.0,
+    45.19999999999999,
+    13.149999999999999
+   ]
+  },
+  {
+   "nome": "Arruela cônica do patim",
+   "tipo": "impressa",
+   "etapa": 3,
+   "codigo": "R5-09",
+   "explode": [
+    0.0,
+    25.0,
+    -64.0
+   ],
+   "nos": [
+    "i015_0"
+   ],
+   "centro": [
+    0.0,
+    82.0,
+    2.65
+   ]
+  },
+  {
+   "nome": "Parafuso-patim M3 x 8",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -70.0
+   ],
+   "nos": [
+    "i016_0"
+   ],
+   "centro": [
+    -2.220446049250313e-16,
+    82.0,
+    4.825
+   ]
+  },
+  {
+   "nome": "Conector do TCRT 1",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i017_0",
+    "i017_1"
+   ],
+   "centro": [
+    -31.200000000000003,
+    82.65,
+    25.6
+   ]
+  },
+  {
+   "nome": "Conector do TCRT 2",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i018_0",
+    "i018_1"
+   ],
+   "centro": [
+    -15.6,
+    82.65,
+    25.6
+   ]
+  },
+  {
+   "nome": "Conector do TCRT 3",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i019_0",
+    "i019_1"
+   ],
+   "centro": [
+    0.0,
+    82.65,
+    25.6
+   ]
+  },
+  {
+   "nome": "Conector do TCRT 4",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i020_0",
+    "i020_1"
+   ],
+   "centro": [
+    15.6,
+    82.65,
+    25.6
+   ]
+  },
+  {
+   "nome": "Conector do TCRT 5",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i021_0",
+    "i021_1"
+   ],
+   "centro": [
+    31.2,
+    82.65,
+    25.6
+   ]
+  },
+  {
+   "nome": "Conector do TCS esquerdo",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i022_0",
+    "i022_1"
+   ],
+   "centro": [
+    -22.0,
+    50.349999999999994,
+    21.4
+   ]
+  },
+  {
+   "nome": "Conector do TCS direito",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    25.0,
+    -20.0
+   ],
+   "nos": [
+    "i023_0",
+    "i023_1"
+   ],
+   "centro": [
+    22.0,
+    50.349999999999994,
+    21.4
+   ]
+  },
+  {
+   "nome": "Suporte do ultrassom do lado",
+   "tipo": "impressa",
+   "etapa": 4,
+   "codigo": "R5-04",
+   "explode": [
+    40.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i024_0"
+   ],
+   "centro": [
+    46.0,
+    46.0,
+    41.4
+   ]
+  },
+  {
+   "nome": "HC-SR04 lado direito",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i025_0",
+    "i025_1",
+    "i025_2",
+    "i025_3"
+   ],
+   "centro": [
+    51.2,
+    46.0,
+    41.5
+   ]
+  },
+  {
+   "nome": "Conector do HC-SR04 lado",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "nos": [
+    "i026_0",
+    "i026_1"
+   ],
+   "centro": [
+    30.4,
+    46.0,
+    33.0
+   ]
+  },
+  {
+   "nome": "Placa ilhada 7x9",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i027_0"
+   ],
+   "centro": [
+    0.0,
+    -5.0,
+    34.599999999999994
+   ]
+  },
+  {
+   "nome": "ESP32-S3-DevKitC-1",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i028_0",
+    "i028_1",
+    "i028_2",
+    "i028_3"
+   ],
+   "centro": [
+    -20.0,
+    -16.925000000000004,
+    42.05
+   ]
+  },
+  {
+   "nome": "Ponte H TB6612FNG",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "nos": [
+    "i029_0",
+    "i029_1",
+    "i029_2"
+   ],
+   "centro": [
+    19.0,
+    25.0,
+    41.2
+   ]
+  },
+  {
+   "nome": "MPU6050",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "nos": [
+    "i030_0",
+    "i030_1",
+    "i030_2"
+   ],
+   "centro": [
+    19.0,
+    4.0,
+    42.95
+   ]
+  },
+  {
+   "nome": "Regulador 5 V (step-down)",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "nos": [
+    "i031_0",
+    "i031_1",
+    "i031_2"
+   ],
+   "centro": [
+    19.0,
+    -27.0,
+    42.7
+   ]
+  },
+  {
+   "nome": "Coluna 1",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-05",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i032_0"
+   ],
+   "centro": [
+    -46.0,
+    -46.0,
+    42.4
+   ]
+  },
+  {
+   "nome": "Coluna 2",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-05",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i033_0"
+   ],
+   "centro": [
+    46.0,
+    -46.0,
+    42.4
+   ]
+  },
+  {
+   "nome": "Coluna 3",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-05",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i034_0"
+   ],
+   "centro": [
+    -44.0,
+    80.0,
+    42.4
+   ]
+  },
+  {
+   "nome": "Coluna 4",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-05",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "nos": [
+    "i035_0"
+   ],
+   "centro": [
+    44.0,
+    80.0,
+    42.4
+   ]
+  },
+  {
+   "nome": "Tampo",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-06",
+   "explode": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "nos": [
+    "i036_0"
+   ],
+   "centro": [
+    0.0,
+    10.5,
+    60.25
+   ]
+  },
+  {
+   "nome": "Suporte do ultrassom da frente",
+   "tipo": "impressa",
+   "etapa": 6,
+   "codigo": "R5-08",
+   "explode": [
+    0.0,
+    30.0,
+    50.0
+   ],
+   "nos": [
+    "i037_0"
+   ],
+   "centro": [
+    0.0,
+    89.44999999999999,
+    45.15
+   ]
+  },
+  {
+   "nome": "HC-SR04 frente",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    50.0
+   ],
+   "nos": [
+    "i038_0",
+    "i038_1",
+    "i038_2",
+    "i038_3"
+   ],
+   "centro": [
+    0.0,
+    85.8,
+    44.8
+   ]
+  },
+  {
+   "nome": "Conector do HC-SR04 frente",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    30.0,
+    50.0
+   ],
+   "nos": [
+    "i039_0",
+    "i039_1"
+   ],
+   "centro": [
+    0.0,
+    65.0,
+    36.3
+   ]
+  },
+  {
+   "nome": "Bateria 3S (motores)",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    -20.0,
+    0.0,
+    40.0
+   ],
+   "nos": [
+    "i040_0",
+    "i040_1"
+   ],
+   "centro": [
+    -21.5,
+    45.0,
+    68.1
+   ]
+  },
+  {
+   "nome": "Bateria 2S (eletrônica)",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    20.0,
+    0.0,
+    40.0
+   ],
+   "nos": [
+    "i041_0",
+    "i041_1"
+   ],
+   "centro": [
+    31.0,
+    45.0,
+    68.1
+   ]
+  },
+  {
+   "nome": "Chave liga/desliga DPDT",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "nos": [
+    "i042_0",
+    "i042_1",
+    "i042_2"
+   ],
+   "centro": [
+    34.0,
+    -64.0,
+    48.75
+   ]
+  },
+  {
+   "nome": "Botão INICIAR 16 mm",
+   "tipo": "comprada",
+   "etapa": 7,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "nos": [
+    "i043_0",
+    "i043_1",
+    "i043_2"
+   ],
+   "centro": [
+    8.0,
+    -64.0,
+    52.9
+   ]
+  },
+  {
+   "nome": "Alça",
+   "tipo": "impressa",
+   "etapa": 8,
+   "codigo": "R5-07",
+   "explode": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "nos": [
+    "i044_0"
+   ],
+   "centro": [
+    0.0,
+    -22.0,
+    78.0
+   ]
+  },
+  {
+   "nome": "Parafuso do bloco de cima 1",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i045_0"
+   ],
+   "centro": [
+    -44.0,
+    50.0,
+    25.009999999999998
+   ]
+  },
+  {
+   "nome": "Parafuso do bloco de cima 2",
+   "tipo": "comprada",
+   "etapa": 3,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i046_0"
+   ],
+   "centro": [
+    44.0,
+    50.0,
+    25.009999999999998
+   ]
+  },
+  {
+   "nome": "Parafuso do bloco e coluna da frente 1",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i047_0"
+   ],
+   "centro": [
+    -44.0,
+    80.0,
+    21.29
+   ]
+  },
+  {
+   "nome": "Parafuso do bloco e coluna da frente 2",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i048_0"
+   ],
+   "centro": [
+    44.0,
+    80.0,
+    21.29
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna de trás embaixo 1",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i049_0"
+   ],
+   "centro": [
+    -46.0,
+    -46.0,
+    29.59
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna de trás em cima 1",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i050_0"
+   ],
+   "centro": [
+    -46.0,
+    -46.0,
+    55.21
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna de trás embaixo 2",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i051_0"
+   ],
+   "centro": [
+    46.0,
+    -46.0,
+    29.59
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna de trás em cima 2",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i052_0"
+   ],
+   "centro": [
+    46.0,
+    -46.0,
+    55.21
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna da frente em cima 1",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i053_0"
+   ],
+   "centro": [
+    -44.0,
+    80.0,
+    54.0
+   ]
+  },
+  {
+   "nome": "Parafuso da coluna da frente em cima 2",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i054_0"
+   ],
+   "centro": [
+    44.0,
+    80.0,
+    54.0
+   ]
+  },
+  {
+   "nome": "Parafuso do suporte do lado 1",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i055_0"
+   ],
+   "centro": [
+    45.0,
+    27.0,
+    30.009999999999998
+   ]
+  },
+  {
+   "nome": "Parafuso do suporte do lado 2",
+   "tipo": "comprada",
+   "etapa": 4,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i056_0"
+   ],
+   "centro": [
+    45.0,
+    65.0,
+    30.009999999999998
+   ]
+  },
+  {
+   "nome": "Parafuso da placa ilhada 1",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i057_0"
+   ],
+   "centro": [
+    -32.0,
+    -47.0,
+    32.61
+   ]
+  },
+  {
+   "nome": "Parafuso da placa ilhada 2",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i058_0"
+   ],
+   "centro": [
+    -32.0,
+    37.0,
+    32.61
+   ]
+  },
+  {
+   "nome": "Parafuso da placa ilhada 3",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i059_0"
+   ],
+   "centro": [
+    32.0,
+    -47.0,
+    32.61
+   ]
+  },
+  {
+   "nome": "Parafuso da placa ilhada 4",
+   "tipo": "comprada",
+   "etapa": 5,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i060_0"
+   ],
+   "centro": [
+    32.0,
+    37.0,
+    32.61
+   ]
+  },
+  {
+   "nome": "Parafuso do ultrassom da frente 1",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i061_0"
+   ],
+   "centro": [
+    -25.0,
+    90.5,
+    54.21
+   ]
+  },
+  {
+   "nome": "Parafuso do ultrassom da frente 2",
+   "tipo": "comprada",
+   "etapa": 6,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "nos": [
+    "i062_0"
+   ],
+   "centro": [
+    25.0,
+    90.5,
+    54.21
+   ]
+  },
+  {
+   "nome": "Parafuso da alça 1",
+   "tipo": "comprada",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i063_0"
+   ],
+   "centro": [
+    -47.0,
+    -22.0,
+    58.79
+   ]
+  },
+  {
+   "nome": "Parafuso da alça 2",
+   "tipo": "comprada",
+   "etapa": 8,
+   "codigo": "",
+   "explode": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "nos": [
+    "i064_0"
+   ],
+   "centro": [
+    47.0,
+    -22.0,
+    58.79
+   ]
+  }
+ ]
+}

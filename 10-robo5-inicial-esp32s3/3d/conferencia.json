@@ -1,0 +1,190 @@
+{
+ "robo": "Robô 5 - Inicial (ESP32-S3)",
+ "dimensoes_mm": {
+  "largura": 153.0,
+  "comprimento": 184.0,
+  "altura": 98.0
+ },
+ "massa_estimada_g": 583.0,
+ "centro_de_massa_mm": [
+  1.7,
+  31.2,
+  49.3
+ ],
+ "raio_de_giro_mm": {
+  "valor": 109.2,
+  "peca_mais_longe": "Placa base",
+  "pivo": [
+   0.0,
+   0.0
+  ]
+ },
+ "menor_altura_ao_chao_mm": {
+  "valor": 14.0,
+  "peca": "Presilha do N20 1"
+ },
+ "regras": {
+  "cabe_na_passagem_230x240": 1.0,
+  "dentro_da_meta_190x200": 1.0,
+  "gira_sem_raspar_parede_a_115mm": true,
+  "gira_sem_raspar_parede_a_100mm": false
+ },
+ "pecas_impressas": [
+  {
+   "codigo": "R5-01",
+   "nome": "Placa base",
+   "quantidade": 1,
+   "dim_mm": [
+    114.0,
+    160.0,
+    12.1
+   ],
+   "volume_cm3": 36.9,
+   "massa_g": 35.0,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir de cabeça para baixo (berços para cima), sem suporte."
+  },
+  {
+   "codigo": "R5-02",
+   "nome": "Presilha do N20",
+   "quantidade": 2,
+   "dim_mm": [
+    28.5,
+    22.6,
+    2.4
+   ],
+   "volume_cm3": 1.5,
+   "massa_g": 1.8,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir com a face de baixo na mesa."
+  },
+  {
+   "codigo": "R5-10",
+   "nome": "Calço da roda boba",
+   "quantidade": 1,
+   "dim_mm": [
+    38.0,
+    32.0,
+    2.4
+   ],
+   "volume_cm3": 1.0,
+   "massa_g": 1.2,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Face de baixo na mesa. 2.4 mm de espessura para a roda boba de 33.5 mm: meça a de vocês e mude RB_ALTURA."
+  },
+  {
+   "codigo": "R5-03",
+   "nome": "Bloco de sensores",
+   "quantidade": 1,
+   "dim_mm": [
+    95.2,
+    56.8,
+    23.1
+   ],
+   "volume_cm3": 21.4,
+   "massa_g": 21.6,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Fundo na mesa, sem suporte. 3 paredes (as linguetas têm 1,2 mm), 15 % de preenchimento."
+  },
+  {
+   "codigo": "R5-04",
+   "nome": "Suporte do ultrassom do lado",
+   "quantidade": 1,
+   "dim_mm": [
+    14.0,
+    23.2,
+    52.0
+   ],
+   "volume_cm3": 3.3,
+   "massa_g": 3.9,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitado, com a face da frente na mesa, sem suporte."
+  },
+  {
+   "codigo": "R5-05",
+   "nome": "Coluna",
+   "quantidade": 4,
+   "dim_mm": [
+    9.0,
+    9.0,
+    25.2
+   ],
+   "volume_cm3": 1.5,
+   "massa_g": 1.3,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir em pé. Pode trocar por espaçador M3 de 25 mm."
+  },
+  {
+   "codigo": "R5-06",
+   "nome": "Tampo",
+   "quantidade": 1,
+   "dim_mm": [
+    108.0,
+    173.0,
+    10.5
+   ],
+   "volume_cm3": 41.1,
+   "massa_g": 40.0,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Face de baixo na mesa, sem suporte."
+  },
+  {
+   "codigo": "R5-08",
+   "nome": "Suporte do ultrassom da frente",
+   "quantidade": 1,
+   "dim_mm": [
+    58.0,
+    9.7,
+    19.7
+   ],
+   "volume_cm3": 2.3,
+   "massa_g": 2.7,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "De cabeça para baixo (aba na mesa), sem suporte: o alto dos 2 furos grandes faz ponte curta."
+  },
+  {
+   "codigo": "R5-07",
+   "nome": "Alça",
+   "quantidade": 1,
+   "dim_mm": [
+    100.0,
+    40.0,
+    12.0
+   ],
+   "volume_cm3": 11.9,
+   "massa_g": 8.8,
+   "fechada": true,
+   "corpos": 1,
+   "cabe_na_mesa": true,
+   "notas": "Imprimir deitada (arco na mesa)."
+  }
+ ],
+ "interferencias": [],
+ "arquivos_stl": [
+  "R5-01_placa_base.stl",
+  "R5-02_presilha_do_n20_x2.stl",
+  "R5-10_calco_da_roda_boba.stl",
+  "R5-03_bloco_de_sensores.stl",
+  "R5-04_suporte_do_ultrassom_do_lado.stl",
+  "R5-05_coluna_x4.stl",
+  "R5-06_tampo.stl",
+  "R5-08_suporte_do_ultrassom_da_frente.stl",
+  "R5-07_alca.stl"
+ ]
+}
